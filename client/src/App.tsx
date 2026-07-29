@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import * as React from 'react'
 
 // Local imports
@@ -89,6 +89,10 @@ function App() {
 
   const blocklyRef = useRef<BlocklyHandle>(null);
   const [goalsPanelWidth, setGoalsPanelWidth] = useState(300);
+  // Resize whole layout on goals panel resize
+  useLayoutEffect(() => {
+    window.dispatchEvent(new Event('resize'));
+  }, [goalsPanelWidth]);
   const [nav, setNav] = useState<NavigationState>(() => parseHash(location.hash));
   const navRef = useRef(nav);
   navRef.current = nav;
@@ -144,8 +148,8 @@ function App() {
     const sel = selectionRef.current;
     const prevKey: Pill | null =
       sel?.kind === 'pill' ? { blockId: sel.blockId, target: sel.target }
-      : sel?.kind === 'leaf' ? (leafPillsRef.current[sel.index] ?? null)
-      : null;
+        : sel?.kind === 'leaf' ? (leafPillsRef.current[sel.index] ?? null)
+          : null;
 
     // Recompute per-pill proof statuses and the leaf-goal → pill mapping.
     markerSeqRef.current++;
@@ -416,9 +420,9 @@ function App() {
         // which keeps switching between pills fast.
         const [info, convTargets] = g
           ? await Promise.all([
-              ev.goalInfoForGoal(g),
-              isConv ? ev.convTargetsForGoal(g) : Promise.resolve(undefined),
-            ])
+            ev.goalInfoForGoal(g),
+            isConv ? ev.convTargetsForGoal(g) : Promise.resolve(undefined),
+          ])
           : [null, undefined];
         if (markerSeqRef.current !== seq) return;
         // Commit all user-visible state together. React batches these into one
