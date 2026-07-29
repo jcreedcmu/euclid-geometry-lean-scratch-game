@@ -68,3 +68,17 @@ A GitHub personal access token is stored in `.env` as `GH_TOKEN`. To use it with
 ```bash
 source .env && gh <command>
 ```
+
+## How to Write and Carry out Plans
+
+Give steps/phases in a plan memorable *names* instead of numbers.
+Leave end-of-phase testing and validation to the user. Explain precisely what the user should do to test.
+When modifying a plan, don't leave behind breadcrumbs of how the plan *used* to work.
+For example, imagine a plan file contains
+   "Use a red-black tree for the widget set."
+and the user requests: "Let's use an AVL tree instead for the widget set."
+
+Bad new plan text: "Use an AVL tree AND NOT A RED BLACK TREE for the widget set."
+Good new plan text: "Use an AVL tree for the widget set."
+
+A good plan should focus on what we want to do.
