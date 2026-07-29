@@ -1,4 +1,5 @@
 import * as blockly from 'blockly';
+import { noArgTactics } from './tacticData';
 
 /*
 Adapted from https://github.com/aneilmac/blockly-plugin-lean under the Apache 2.0 license
@@ -127,6 +128,42 @@ const LeanTacticsCategory: CategoryItem = {
       kind: 'block',
       type: 'tactic_exact',
     },
+    // Corpus-coverage tactic vocabulary (see TOOLBOX_COVERAGE.md).
+    {
+      kind: 'block',
+      type: 'tactic_change',
+      inputs: { ARG: { shadow: { type: 'prop', fields: { PROP_NAME: 'h' } } } },
+    },
+    {
+      kind: 'block',
+      type: 'tactic_exact_mod_cast',
+      inputs: { ARG: { shadow: { type: 'prop', fields: { PROP_NAME: 'h' } } } },
+    },
+    {
+      kind: 'block',
+      type: 'tactic_by_cases',
+      inputs: { PROP: { shadow: { type: 'prop', fields: { PROP_NAME: 'P' } } } },
+    },
+    {
+      kind: 'block',
+      type: 'tactic_by_contra',
+    },
+    {
+      kind: 'block',
+      type: 'tactic_let',
+      inputs: { VALUE: { shadow: { type: 'prop', fields: { PROP_NAME: 'e' } } } },
+    },
+    {
+      kind: 'block',
+      type: 'tactic_set',
+      inputs: { VALUE: { shadow: { type: 'prop', fields: { PROP_NAME: 'e' } } } },
+    },
+    {
+      kind: 'block',
+      type: 'tactic_clear',
+    },
+    // No-arg family (literal closers + plain no-arg), generated from the same list.
+    ...noArgTactics.map((t) => ({ kind: 'block' as const, type: `tactic_${t.name}` })),
   ],
 };
 

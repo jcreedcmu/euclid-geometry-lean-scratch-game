@@ -4,6 +4,7 @@ import { attachAbbreviationRewriter } from './abbreviations';
 import './FieldProofStatus';
 import './FieldGoalMarker';
 import { applyBeforePills } from './beforePills';
+import { noArgTactics } from './tacticData';
 
 /*
 Adapted from https://github.com/aneilmac/blockly-plugin-lean under the Apache 2.0 license
@@ -153,9 +154,100 @@ export function defineBlocks() {
   defineProposition();
   defineTactics();
   defineMisc();
+  defineExtraTactics();
   defineSpecialize();
   defineTermTheorems();
   defineCalc();
+}
+
+/** Blocks for the corpus-coverage tactic vocabulary (see TOOLBOX_COVERAGE.md):
+ * the data-driven no-arg family plus a few tactics whose name/binding fields
+ * don't fit the `singleArgTactics` factory. Single-arg tactics that *do* fit
+ * (`change`, `exact_mod_cast`) live in `singleArgTactics` instead. */
+function defineExtraTactics() {
+  // No-arg tactic blocks (literal closers + plain no-arg), generated from data.
+  // Each emits its bare name; codegen is the shared path in `workspaceToLean`.
+  defineBlocksWithBeforePills(noArgTactics.map((t) => ({
+    'type': `tactic_${t.name}`,
+    'message0': t.msg ?? t.name,
+    'previousStatement': 'tactic',
+    'nextStatement': 'tactic',
+    'style': 'logic_blocks',
+    'tooltip': t.tooltip,
+    'helpUrl': t.name,
+  })));
+
+  defineBlocksWithBeforePills([
+    {
+      // `by_contra h`
+      'type': 'tactic_by_contra',
+      'message0': 'by_contra %1',
+      'args0': [{ 'type': 'field_monospace_input', 'name': 'NAME', 'text': 'h' }],
+      'inputsInline': true,
+      'previousStatement': 'tactic',
+      'nextStatement': 'tactic',
+      'style': 'logic_blocks',
+      'tooltip': 'by_contra introduces a hypothesis negating the goal.',
+      'helpUrl': 'by_contra',
+    },
+    {
+      // `clear h1 h2 …` — the field holds space-separated hypothesis names.
+      'type': 'tactic_clear',
+      'message0': 'clear %1',
+      'args0': [{ 'type': 'field_monospace_input', 'name': 'NAMES', 'text': 'h' }],
+      'inputsInline': true,
+      'previousStatement': 'tactic',
+      'nextStatement': 'tactic',
+      'style': 'logic_blocks',
+      'tooltip': 'clear removes hypotheses from the context.',
+      'helpUrl': 'clear',
+    },
+    {
+      // `by_cases h : P`
+      'type': 'tactic_by_cases',
+      'message0': 'by_cases %1 : %2',
+      'args0': [
+        { 'type': 'field_monospace_input', 'name': 'NAME', 'text': 'h' },
+        { 'type': 'input_value', 'name': 'PROP', 'check': 'proposition', 'align': 'LEFT' },
+      ],
+      'inputsInline': true,
+      'previousStatement': 'tactic',
+      'nextStatement': 'tactic',
+      'style': 'logic_blocks',
+      'tooltip': 'by_cases splits on whether a proposition holds.',
+      'helpUrl': 'by_cases',
+    },
+    {
+      // `let x := e` — NAME may carry a type annotation, e.g. `σ : ℕ → ℕ`.
+      'type': 'tactic_let',
+      'message0': 'let %1 := %2',
+      'args0': [
+        { 'type': 'field_monospace_input', 'name': 'NAME', 'text': 'x' },
+        { 'type': 'input_value', 'name': 'VALUE', 'check': 'proposition', 'align': 'LEFT' },
+      ],
+      'inputsInline': true,
+      'previousStatement': 'tactic',
+      'nextStatement': 'tactic',
+      'style': 'logic_blocks',
+      'tooltip': 'let introduces a local definition.',
+      'helpUrl': 'let',
+    },
+    {
+      // `set x := e`
+      'type': 'tactic_set',
+      'message0': 'set %1 := %2',
+      'args0': [
+        { 'type': 'field_monospace_input', 'name': 'NAME', 'text': 'x' },
+        { 'type': 'input_value', 'name': 'VALUE', 'check': 'proposition', 'align': 'LEFT' },
+      ],
+      'inputsInline': true,
+      'previousStatement': 'tactic',
+      'nextStatement': 'tactic',
+      'style': 'logic_blocks',
+      'tooltip': 'set abbreviates a term and substitutes it in the goal.',
+      'helpUrl': 'set',
+    },
+  ]);
 }
 
 function defineTermTheorems() {
@@ -181,6 +273,8 @@ export const singleArgTactics: TacticProps[] = [
   { name: 'apply', msg: 'apply' },
   { name: 'exact', msg: 'exactly' },
   { name: 'use', msg: 'use' },
+  { name: 'change', msg: 'change' },
+  { name: 'exact_mod_cast', msg: 'exact_mod_cast' },
 ];
 
 function setDefaultPropShadow(block: blockly.Block, inputName: string) {

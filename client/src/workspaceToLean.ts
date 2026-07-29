@@ -3,6 +3,7 @@
  */
 
 import type { BlocklyState } from './Blockly';
+import { noArgTacticTypes } from './tacticData';
 
 // Type definitions for the serialized block structure
 export interface SerializedBlock {
@@ -250,6 +251,8 @@ function blockToChunks(
     case 'tactic_exact':
     case 'tactic_apply':
     case 'tactic_unfold':
+    case 'tactic_change':
+    case 'tactic_exact_mod_cast':
     case 'tactic_cases':
     case 'tactic_induction':
     case 'tactic_obtain': {
@@ -259,6 +262,41 @@ function blockToChunks(
         ...indentChunk,
         chunk(`${tacticName} `, blockId),
         ...argChunks,
+        chunk(`\n`, blockId),
+      ];
+      break;
+    }
+
+    case 'tactic_by_contra': {
+      chunks = [...indentChunk, chunk(`by_contra ${fields['NAME'] ?? 'h'}\n`, blockId)];
+      break;
+    }
+
+    case 'tactic_clear': {
+      chunks = [...indentChunk, chunk(`clear ${fields['NAMES'] ?? ''}\n`, blockId)];
+      break;
+    }
+
+    case 'tactic_by_cases': {
+      const propChunks = blockToChunks(inputBlock(inputs['PROP']), '');
+      chunks = [
+        ...indentChunk,
+        chunk(`by_cases ${fields['NAME'] ?? 'h'} : `, blockId),
+        ...propChunks,
+        chunk(`\n`, blockId),
+      ];
+      break;
+    }
+
+    // `let x := e` and `set x := e` (NAME may carry a type annotation).
+    case 'tactic_let':
+    case 'tactic_set': {
+      const kw = tp.replace('tactic_', '');
+      const valueChunks = blockToChunks(inputBlock(inputs['VALUE']), '');
+      chunks = [
+        ...indentChunk,
+        chunk(`${kw} ${fields['NAME'] ?? 'x'} := `, blockId),
+        ...valueChunks,
         chunk(`\n`, blockId),
       ];
       break;
@@ -507,6 +545,12 @@ function blockToChunks(
     }
 
     default:
+      // No-arg tactic blocks (literal closers + plain no-arg): a `tactic_<name>`
+      // in `noArgTacticTypes` emits the bare `<name>` with no per-tactic case.
+      if (noArgTacticTypes.has(tp)) {
+        chunks = [...indentChunk, chunk(`${tp.replace('tactic_', '')}\n`, blockId)];
+        break;
+      }
       console.warn(`[workspaceToLean] Unknown block type: ${tp}`);
       return [];
   }
