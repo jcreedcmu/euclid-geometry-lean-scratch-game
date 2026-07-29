@@ -39,7 +39,11 @@ def decomposeDeclSig (sig : TSyntax ``Lean.Parser.Command.declSig) :
       for group in groups do
         let groupStr := String.Slice.toString (group.reprint.getD "").trimAscii
         let some name := firstBinderName group | continue
-        let decl ← Meta.getLocalDeclFromUserName name
+        -- Anonymous instance-implicit binders like `[NormedField X]` have no user-facing
+        -- binder name; `firstBinderName` returns the class name, which is not a local
+        -- declaration. Skip such groups from the objects/assumptions display instead of
+        -- crashing (typeclass instances aren't shown as objects or assumptions).
+        let some decl := (← getLCtx).findFromUserName? name | continue
         let isProp ← Meta.isProp (← Meta.inferType decl.toExpr)
         if isProp then
           asmParts := asmParts.push groupStr
