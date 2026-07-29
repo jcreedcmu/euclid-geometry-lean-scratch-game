@@ -208,14 +208,30 @@ function levelsFor(worldId: string): LevelDefinition[] {
 }
 
 // ── World list ─────────────────────────────────────────────────────
+//
+// Derived from the world graph that `MakeGame` emits into `game.json`: each
+// node gives a world's id and authored display title, and the edges give the
+// dependency graph (`[from, to]` meaning `to` depends on `from`). This replaces
+// a previously hardcoded 4-world list, so every world in the game appears
+// automatically and stays in sync with the Lean sources.
+
+const gameManifestModules = import.meta.glob<{
+  worlds: {
+    nodes: Record<string, { title?: string }>;
+    edges: [string, string][];
+  };
+}>('../../RealAnalysisGame/.lake/gamedata/game.json', { eager: true });
+const gameManifest = Object.values(gameManifestModules)[0];
+const worldNodes = gameManifest?.worlds.nodes ?? {};
+const worldEdges = gameManifest?.worlds.edges ?? [];
 
 export const gameData: GameData = {
-  worlds: [
-    { id: 'RealAnalysisStory', name: 'Tutorial World', levels: levelsFor('RealAnalysisStory'), dependsOn: [] },
-    { id: 'L1Pset', name: 'Pset 1', levels: levelsFor('L1Pset'), dependsOn: ['RealAnalysisStory'] },
-    { id: 'NewtonsCalculationOfPi', name: "Newton's Computation of π", levels: levelsFor('NewtonsCalculationOfPi'), dependsOn: ['RealAnalysisStory'] },
-    { id: 'Conversion', name: 'Conversion', levels: levelsFor('Conversion'), dependsOn: ['RealAnalysisStory'] },
-  ],
+  worlds: Object.keys(worldNodes).map((id) => ({
+    id,
+    name: worldNodes[id].title || id,
+    levels: levelsFor(id),
+    dependsOn: worldEdges.filter(([, to]) => to === id).map(([from]) => from),
+  })),
 };
 
 // ── Navigation helpers (unchanged) ──────────────────────────────────
