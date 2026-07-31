@@ -1,0 +1,328 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "RealAnalysisGame.Bdd_of_Compact",
+          "THEOREM_DECLARATION": "(S : Set ℝ) (hcomp : IsCompact S) : ∃ M, ∀ s ∈ S, |s| < M"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_other",
+              "fields": {
+                "PROP_NAME": "let ι := ℕ"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_other",
+                  "fields": {
+                    "PROP_NAME": "let xs : ι → ℝ := fun n ↦ 0"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_other",
+                      "fields": {
+                        "PROP_NAME": "let δs : ι → ℝ := fun n ↦ n + 1"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_other",
+                          "fields": {
+                            "PROP_NAME": "have δspos : ∀ n, 0 < δs n := by"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_other",
+                              "fields": {
+                                "PROP_NAME": "intro n"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_other",
+                                  "fields": {
+                                    "PROP_NAME": "change 0 < (n : ℝ) + 1"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_other",
+                                      "fields": {
+                                        "PROP_NAME": "linarith"
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_other",
+                                          "fields": {
+                                            "PROP_NAME": "have hcover : S ⊆ ⋃ i, Ball (xs i) (δs i) := by"
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_other",
+                                              "fields": {
+                                                "PROP_NAME": "intro s hs"
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_other",
+                                                  "fields": {
+                                                    "PROP_NAME": "rewrite [mem_Union]"
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_other",
+                                                      "fields": {
+                                                        "PROP_NAME": "use ⌈|s|⌉₊"
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "tactic_other",
+                                                          "fields": {
+                                                            "PROP_NAME": "change s ∈ Ioo ((0 : ℝ) - ((⌈|s|⌉₊ + 1))) (0 + ((⌈|s|⌉₊ + 1)))"
+                                                          },
+                                                          "next": {
+                                                            "block": {
+                                                              "type": "tactic_other",
+                                                              "fields": {
+                                                                "PROP_NAME": "rewrite [mem_Ioo]"
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "tactic_other",
+                                                                  "fields": {
+                                                                    "PROP_NAME": "rewrite [show (0 : ℝ) - (⌈|s|⌉₊ + 1) = - (⌈|s|⌉₊ + 1) by ring_nf]"
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "tactic_other",
+                                                                      "fields": {
+                                                                        "PROP_NAME": "rewrite [show (0 : ℝ) + (⌈|s|⌉₊ + 1) = (⌈|s|⌉₊ + 1) by ring_nf]"
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "tactic_other",
+                                                                          "fields": {
+                                                                            "PROP_NAME": "rewrite [← abs_lt]"
+                                                                          },
+                                                                          "next": {
+                                                                            "block": {
+                                                                              "type": "tactic_other",
+                                                                              "fields": {
+                                                                                "PROP_NAME": "have f : ∀ x ≥ (0 : ℝ), x ≤ ⌈x⌉₊ := by"
+                                                                              },
+                                                                              "next": {
+                                                                                "block": {
+                                                                                  "type": "tactic_other",
+                                                                                  "fields": {
+                                                                                    "PROP_NAME": "intro x hx"
+                                                                                  },
+                                                                                  "next": {
+                                                                                    "block": {
+                                                                                      "type": "tactic_other",
+                                                                                      "fields": {
+                                                                                        "PROP_NAME": "bound"
+                                                                                      },
+                                                                                      "next": {
+                                                                                        "block": {
+                                                                                          "type": "tactic_other",
+                                                                                          "fields": {
+                                                                                            "PROP_NAME": "specialize f (|s|) (by bound)"
+                                                                                          },
+                                                                                          "next": {
+                                                                                            "block": {
+                                                                                              "type": "tactic_other",
+                                                                                              "fields": {
+                                                                                                "PROP_NAME": "linarith [f]"
+                                                                                              },
+                                                                                              "next": {
+                                                                                                "block": {
+                                                                                                  "type": "tactic_other",
+                                                                                                  "fields": {
+                                                                                                    "PROP_NAME": "choose V hV using hcomp ι xs δs δspos hcover"
+                                                                                                  },
+                                                                                                  "next": {
+                                                                                                    "block": {
+                                                                                                      "type": "tactic_other",
+                                                                                                      "fields": {
+                                                                                                        "PROP_NAME": "choose M hM using FinMax ι V δs"
+                                                                                                      },
+                                                                                                      "next": {
+                                                                                                        "block": {
+                                                                                                          "type": "tactic_other",
+                                                                                                          "fields": {
+                                                                                                            "PROP_NAME": "use M"
+                                                                                                          },
+                                                                                                          "next": {
+                                                                                                            "block": {
+                                                                                                              "type": "tactic_other",
+                                                                                                              "fields": {
+                                                                                                                "PROP_NAME": "intro s hs"
+                                                                                                              },
+                                                                                                              "next": {
+                                                                                                                "block": {
+                                                                                                                  "type": "tactic_other",
+                                                                                                                  "fields": {
+                                                                                                                    "PROP_NAME": "specialize hV hs"
+                                                                                                                  },
+                                                                                                                  "next": {
+                                                                                                                    "block": {
+                                                                                                                      "type": "tactic_other",
+                                                                                                                      "fields": {
+                                                                                                                        "PROP_NAME": "rewrite [mem_Union] at hV"
+                                                                                                                      },
+                                                                                                                      "next": {
+                                                                                                                        "block": {
+                                                                                                                          "type": "tactic_other",
+                                                                                                                          "fields": {
+                                                                                                                            "PROP_NAME": "choose i ball_i i_in_V s_in_Ball using hV"
+                                                                                                                          },
+                                                                                                                          "next": {
+                                                                                                                            "block": {
+                                                                                                                              "type": "tactic_other",
+                                                                                                                              "fields": {
+                                                                                                                                "PROP_NAME": "rewrite [mem_range] at i_in_V"
+                                                                                                                              },
+                                                                                                                              "next": {
+                                                                                                                                "block": {
+                                                                                                                                  "type": "tactic_other",
+                                                                                                                                  "fields": {
+                                                                                                                                    "PROP_NAME": "choose hi hi' using i_in_V"
+                                                                                                                                  },
+                                                                                                                                  "next": {
+                                                                                                                                    "block": {
+                                                                                                                                      "type": "tactic_other",
+                                                                                                                                      "fields": {
+                                                                                                                                        "PROP_NAME": "specialize hM i hi"
+                                                                                                                                      },
+                                                                                                                                      "next": {
+                                                                                                                                        "block": {
+                                                                                                                                          "type": "tactic_other",
+                                                                                                                                          "fields": {
+                                                                                                                                            "PROP_NAME": "rewrite [← hi'] at s_in_Ball"
+                                                                                                                                          },
+                                                                                                                                          "next": {
+                                                                                                                                            "block": {
+                                                                                                                                              "type": "tactic_other",
+                                                                                                                                              "fields": {
+                                                                                                                                                "PROP_NAME": "change s ∈ Ioo ((0 : ℝ) - (i + 1)) (0 + (i + 1)) at s_in_Ball"
+                                                                                                                                              },
+                                                                                                                                              "next": {
+                                                                                                                                                "block": {
+                                                                                                                                                  "type": "tactic_other",
+                                                                                                                                                  "fields": {
+                                                                                                                                                    "PROP_NAME": "rewrite [show (0 : ℝ) - (i + 1) = - (i + 1) by ring_nf] at s_in_Ball"
+                                                                                                                                                  },
+                                                                                                                                                  "next": {
+                                                                                                                                                    "block": {
+                                                                                                                                                      "type": "tactic_other",
+                                                                                                                                                      "fields": {
+                                                                                                                                                        "PROP_NAME": "rewrite [show (0 : ℝ) + (i + 1) = (i + 1) by ring_nf] at s_in_Ball"
+                                                                                                                                                      },
+                                                                                                                                                      "next": {
+                                                                                                                                                        "block": {
+                                                                                                                                                          "type": "tactic_other",
+                                                                                                                                                          "fields": {
+                                                                                                                                                            "PROP_NAME": "rewrite [mem_Ioo] at s_in_Ball"
+                                                                                                                                                          },
+                                                                                                                                                          "next": {
+                                                                                                                                                            "block": {
+                                                                                                                                                              "type": "tactic_other",
+                                                                                                                                                              "fields": {
+                                                                                                                                                                "PROP_NAME": "rewrite [← abs_lt] at s_in_Ball"
+                                                                                                                                                              },
+                                                                                                                                                              "next": {
+                                                                                                                                                                "block": {
+                                                                                                                                                                  "type": "tactic_other",
+                                                                                                                                                                  "fields": {
+                                                                                                                                                                    "PROP_NAME": "change i + 1 ≤ M at hM"
+                                                                                                                                                                  },
+                                                                                                                                                                  "next": {
+                                                                                                                                                                    "block": {
+                                                                                                                                                                      "type": "tactic_other",
+                                                                                                                                                                      "fields": {
+                                                                                                                                                                        "PROP_NAME": "linarith [s_in_Ball, hM]"
+                                                                                                                                                                      }
+                                                                                                                                                                    }
+                                                                                                                                                                  }
+                                                                                                                                                                }
+                                                                                                                                                              }
+                                                                                                                                                            }
+                                                                                                                                                          }
+                                                                                                                                                        }
+                                                                                                                                                      }
+                                                                                                                                                    }
+                                                                                                                                                  }
+                                                                                                                                                }
+                                                                                                                                              }
+                                                                                                                                            }
+                                                                                                                                          }
+                                                                                                                                        }
+                                                                                                                                      }
+                                                                                                                                    }
+                                                                                                                                  }
+                                                                                                                                }
+                                                                                                                              }
+                                                                                                                            }
+                                                                                                                          }
+                                                                                                                        }
+                                                                                                                      }
+                                                                                                                    }
+                                                                                                                  }
+                                                                                                                }
+                                                                                                              }
+                                                                                                            }
+                                                                                                          }
+                                                                                                        }
+                                                                                                      }
+                                                                                                    }
+                                                                                                  }
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          }
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

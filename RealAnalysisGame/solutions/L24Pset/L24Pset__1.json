@@ -1,0 +1,184 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "L24Pset_1",
+          "THEOREM_DECLARATION": "(f : ℝ → ℝ) (K : ℝ) (hK : K > 0) (hf : ∀ x y : ℝ, |f y - f x| ≤ K * |y - x|) (a b : ℝ) :\n  UnifContOn f (Icc a b)"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_intro",
+              "fields": {
+                "NAME": "ε",
+                "NAME_1": "hε"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_let",
+                  "fields": {
+                    "NAME": "δ"
+                  },
+                  "inputs": {
+                    "VALUE": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "ε / K"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_have",
+                      "fields": {
+                        "NAME": "δis",
+                        "TYPE": "δ = ε / K"
+                      },
+                      "inputs": {
+                        "PROOF": {
+                          "block": {
+                            "type": "tactic_refl"
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_have",
+                          "fields": {
+                            "NAME": "hδ",
+                            "TYPE": "δ > 0"
+                          },
+                          "inputs": {
+                            "PROOF": {
+                              "block": {
+                                "type": "tactic_bound"
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_use",
+                              "inputs": {
+                                "ARG": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "δ"
+                                    }
+                                  }
+                                },
+                                "ARG1": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "hδ"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_intro",
+                                  "fields": {
+                                    "NAME": "x",
+                                    "NAME_1": "hx",
+                                    "NAME_2": "y",
+                                    "NAME_3": "hy",
+                                    "NAME_4": "hxy"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_specialize",
+                                      "inputs": {
+                                        "HYP": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "hf"
+                                            }
+                                          }
+                                        },
+                                        "ARG": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "x"
+                                            }
+                                          }
+                                        },
+                                        "ARG1": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "y"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_have",
+                                          "fields": {
+                                            "NAME": "h2",
+                                            "TYPE": "K * |y - x| < K * δ"
+                                          },
+                                          "inputs": {
+                                            "PROOF": {
+                                              "block": {
+                                                "type": "tactic_bound"
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_have",
+                                              "fields": {
+                                                "NAME": "h3",
+                                                "TYPE": "K * δ = ε"
+                                              },
+                                              "inputs": {
+                                                "PROOF": {
+                                                  "block": {
+                                                    "type": "tactic_other",
+                                                    "fields": {
+                                                      "PROP_NAME": "rewrite [δis]; field_simp"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_other",
+                                                  "fields": {
+                                                    "PROP_NAME": "linarith [hf, h2, h3]"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

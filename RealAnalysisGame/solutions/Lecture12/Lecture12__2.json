@@ -1,0 +1,143 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "Lecture12_2",
+          "THEOREM_DECLARATION": "(p : ℕ → Prop) (h : ∀ N, ∃ n > N, p n) :\n  ∃ σ, Subseq σ ∧ ∀ n, p (σ n)"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_choose",
+              "fields": {
+                "CHOSEN_NAME": "τ",
+                "CHOSEN_NAME_1": "hτBnd",
+                "CHOSEN_NAME_2": "hτP"
+              },
+              "inputs": {
+                "SOURCE": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "h"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_let",
+                  "fields": {
+                    "NAME": "σ : ℕ → ℕ"
+                  },
+                  "inputs": {
+                    "VALUE": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "fun n ↦ τ^[n] (τ 0)"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_use",
+                      "inputs": {
+                        "ARG": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "σ"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_split_ands",
+                          "next": {
+                            "block": {
+                              "type": "tactic_apply",
+                              "inputs": {
+                                "ARG": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "Subseq_of_Iterate τ hτBnd (τ 0)"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_intro",
+                                  "fields": {
+                                    "NAME": "n"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_change",
+                                      "inputs": {
+                                        "ARG": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "p (τ^[n+1] 0)"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_rewrite",
+                                          "fields": {},
+                                          "inputs": {
+                                            "REWRITE_SOURCE": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "← show  τ (τ^[n] 0) = τ^[n+1] 0 by apply succ_iterate"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_apply",
+                                              "inputs": {
+                                                "ARG": {
+                                                  "block": {
+                                                    "type": "prop",
+                                                    "fields": {
+                                                      "PROP_NAME": "hτP (τ^[n] 0)"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

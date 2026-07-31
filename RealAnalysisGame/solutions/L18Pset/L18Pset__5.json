@@ -1,0 +1,375 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "L18Pset_5",
+          "THEOREM_DECLARATION": "{a : ℕ → ℝ} {L : ℝ} (ha2n : SeqLim (fun n ↦ a (2 * n)) L)\n(ha2np1 : SeqLim (fun n ↦ a (2 * n + 1)) L) : SeqLim a L"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_intro",
+              "fields": {
+                "NAME": "ε",
+                "NAME_1": "hε"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_choose",
+                  "fields": {
+                    "CHOSEN_NAME": "N1",
+                    "CHOSEN_NAME_1": "hN1"
+                  },
+                  "inputs": {
+                    "SOURCE": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "ha2n ε hε"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_choose",
+                      "fields": {
+                        "CHOSEN_NAME": "N2",
+                        "CHOSEN_NAME_1": "hN2"
+                      },
+                      "inputs": {
+                        "SOURCE": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "ha2np1 ε hε"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_let",
+                          "fields": {
+                            "NAME": "N"
+                          },
+                          "inputs": {
+                            "VALUE": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "(2 * (N1 + N2)) + 1"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_have",
+                              "fields": {
+                                "NAME": "Nis",
+                                "TYPE": "N = (2 * (N1 + N2)) + 1"
+                              },
+                              "inputs": {
+                                "PROOF": {
+                                  "block": {
+                                    "type": "tactic_refl"
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_use",
+                                  "inputs": {
+                                    "ARG": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "N"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_intro",
+                                      "fields": {
+                                        "NAME": "n",
+                                        "NAME_1": "hn"
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_other",
+                                          "fields": {
+                                            "PROP_NAME": "have nEvenOrOdd := even_or_odd n"
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_other",
+                                              "fields": {
+                                                "PROP_NAME": "cases' nEvenOrOdd with h"
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_choose",
+                                                  "fields": {
+                                                    "CHOSEN_NAME": "k",
+                                                    "CHOSEN_NAME_1": "hk"
+                                                  },
+                                                  "inputs": {
+                                                    "SOURCE": {
+                                                      "block": {
+                                                        "type": "prop",
+                                                        "fields": {
+                                                          "PROP_NAME": "h"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_specialize",
+                                                      "inputs": {
+                                                        "HYP": {
+                                                          "block": {
+                                                            "type": "prop",
+                                                            "fields": {
+                                                              "PROP_NAME": "hN1"
+                                                            }
+                                                          }
+                                                        },
+                                                        "ARG": {
+                                                          "block": {
+                                                            "type": "prop",
+                                                            "fields": {
+                                                              "PROP_NAME": "k"
+                                                            }
+                                                          }
+                                                        },
+                                                        "ARG1": {
+                                                          "block": {
+                                                            "type": "prop",
+                                                            "fields": {
+                                                              "PROP_NAME": "by bound"
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "tactic_at",
+                                                          "inputs": {
+                                                            "HYP": {
+                                                              "block": {
+                                                                "type": "prop",
+                                                                "fields": {
+                                                                  "PROP_NAME": "hN1"
+                                                                }
+                                                              }
+                                                            },
+                                                            "BODY": {
+                                                              "block": {
+                                                                "type": "tactic_change",
+                                                                "inputs": {
+                                                                  "ARG": {
+                                                                    "block": {
+                                                                      "type": "prop",
+                                                                      "fields": {
+                                                                        "PROP_NAME": "|a (2 * k) - L| < ε"
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          },
+                                                          "next": {
+                                                            "block": {
+                                                              "type": "tactic_rewrite",
+                                                              "fields": {},
+                                                              "inputs": {
+                                                                "REWRITE_SOURCE": {
+                                                                  "block": {
+                                                                    "type": "prop",
+                                                                    "fields": {
+                                                                      "PROP_NAME": "hk"
+                                                                    }
+                                                                  }
+                                                                }
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "tactic_rewrite",
+                                                                  "fields": {},
+                                                                  "inputs": {
+                                                                    "REWRITE_SOURCE": {
+                                                                      "block": {
+                                                                        "type": "prop",
+                                                                        "fields": {
+                                                                          "PROP_NAME": "show k + k = 2 * k by ring_nf"
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "tactic_apply",
+                                                                      "inputs": {
+                                                                        "ARG": {
+                                                                          "block": {
+                                                                            "type": "prop",
+                                                                            "fields": {
+                                                                              "PROP_NAME": "hN1"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "tactic_choose",
+                                                                          "fields": {
+                                                                            "CHOSEN_NAME": "k",
+                                                                            "CHOSEN_NAME_1": "hk"
+                                                                          },
+                                                                          "inputs": {
+                                                                            "SOURCE": {
+                                                                              "block": {
+                                                                                "type": "prop",
+                                                                                "fields": {
+                                                                                  "PROP_NAME": "h"
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "next": {
+                                                                            "block": {
+                                                                              "type": "tactic_specialize",
+                                                                              "inputs": {
+                                                                                "HYP": {
+                                                                                  "block": {
+                                                                                    "type": "prop",
+                                                                                    "fields": {
+                                                                                      "PROP_NAME": "hN2"
+                                                                                    }
+                                                                                  }
+                                                                                },
+                                                                                "ARG": {
+                                                                                  "block": {
+                                                                                    "type": "prop",
+                                                                                    "fields": {
+                                                                                      "PROP_NAME": "k"
+                                                                                    }
+                                                                                  }
+                                                                                },
+                                                                                "ARG1": {
+                                                                                  "block": {
+                                                                                    "type": "prop",
+                                                                                    "fields": {
+                                                                                      "PROP_NAME": "by bound"
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              },
+                                                                              "next": {
+                                                                                "block": {
+                                                                                  "type": "tactic_at",
+                                                                                  "inputs": {
+                                                                                    "HYP": {
+                                                                                      "block": {
+                                                                                        "type": "prop",
+                                                                                        "fields": {
+                                                                                          "PROP_NAME": "hN2"
+                                                                                        }
+                                                                                      }
+                                                                                    },
+                                                                                    "BODY": {
+                                                                                      "block": {
+                                                                                        "type": "tactic_change",
+                                                                                        "inputs": {
+                                                                                          "ARG": {
+                                                                                            "block": {
+                                                                                              "type": "prop",
+                                                                                              "fields": {
+                                                                                                "PROP_NAME": "|a (2 * k + 1) - L| < ε"
+                                                                                              }
+                                                                                            }
+                                                                                          }
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  },
+                                                                                  "next": {
+                                                                                    "block": {
+                                                                                      "type": "tactic_rewrite",
+                                                                                      "fields": {},
+                                                                                      "inputs": {
+                                                                                        "REWRITE_SOURCE": {
+                                                                                          "block": {
+                                                                                            "type": "prop",
+                                                                                            "fields": {
+                                                                                              "PROP_NAME": "hk"
+                                                                                            }
+                                                                                          }
+                                                                                        }
+                                                                                      },
+                                                                                      "next": {
+                                                                                        "block": {
+                                                                                          "type": "tactic_apply",
+                                                                                          "inputs": {
+                                                                                            "ARG": {
+                                                                                              "block": {
+                                                                                                "type": "prop",
+                                                                                                "fields": {
+                                                                                                  "PROP_NAME": "hN2"
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          }
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

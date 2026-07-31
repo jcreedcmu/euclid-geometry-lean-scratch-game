@@ -1,0 +1,311 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "L15Pset_1",
+          "THEOREM_DECLARATION": "(a b : ℕ → ℚ) (ha : ∀ n, a n = 1 - 1 / 2 ^ n) (hb : ∀ n, b n = 1) : ∀ ε > 0, ∃ N, ∀ n ≥ N, |a n - b n| < ε"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_intro",
+              "fields": {
+                "NAME": "ε",
+                "NAME_1": "hε"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_choose",
+                  "fields": {
+                    "CHOSEN_NAME": "N",
+                    "CHOSEN_NAME_1": "hN"
+                  },
+                  "inputs": {
+                    "SOURCE": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "ArchProp (show (0 : ℝ) < ε by exact_mod_cast hε)"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_at",
+                      "inputs": {
+                        "HYP": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "hN"
+                            }
+                          }
+                        },
+                        "BODY": {
+                          "block": {
+                            "type": "tactic_norm_cast"
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_use",
+                          "inputs": {
+                            "ARG": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "N"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_intro",
+                              "fields": {
+                                "NAME": "n",
+                                "NAME_1": "hn"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_rewrite",
+                                  "fields": {},
+                                  "inputs": {
+                                    "REWRITE_SOURCE": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "ha n, hb n"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_rewrite",
+                                      "fields": {},
+                                      "inputs": {
+                                        "REWRITE_SOURCE": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "show |(1 : ℚ) - 1 / 2 ^ n - 1| = 1 / 2 ^ n by bound"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_have",
+                                          "fields": {
+                                            "NAME": "hn'",
+                                            "TYPE": "(N : ℚ) ≤ n"
+                                          },
+                                          "inputs": {
+                                            "PROOF": {
+                                              "block": {
+                                                "type": "tactic_exact_mod_cast",
+                                                "inputs": {
+                                                  "ARG": {
+                                                    "block": {
+                                                      "type": "prop",
+                                                      "fields": {
+                                                        "PROP_NAME": "hn"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_have",
+                                              "fields": {
+                                                "NAME": "hn''",
+                                                "TYPE": "(n : ℚ) < 2 ^ n"
+                                              },
+                                              "inputs": {
+                                                "PROOF": {
+                                                  "block": {
+                                                    "type": "tactic_exact_mod_cast",
+                                                    "inputs": {
+                                                      "ARG": {
+                                                        "block": {
+                                                          "type": "prop",
+                                                          "fields": {
+                                                            "PROP_NAME": "IdLeTwoPow n"
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_have",
+                                                  "fields": {
+                                                    "NAME": "εinv",
+                                                    "TYPE": "0 < 1 / ε"
+                                                  },
+                                                  "inputs": {
+                                                    "PROOF": {
+                                                      "block": {
+                                                        "type": "tactic_bound"
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_have",
+                                                      "fields": {
+                                                        "NAME": "Npos",
+                                                        "TYPE": "(0 : ℚ) < N"
+                                                      },
+                                                      "inputs": {
+                                                        "PROOF": {
+                                                          "block": {
+                                                            "type": "tactic_other",
+                                                            "fields": {
+                                                              "PROP_NAME": "linarith [εinv, hN]"
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "tactic_have",
+                                                          "fields": {
+                                                            "NAME": "npos",
+                                                            "TYPE": "(0 : ℚ) < n"
+                                                          },
+                                                          "inputs": {
+                                                            "PROOF": {
+                                                              "block": {
+                                                                "type": "tactic_other",
+                                                                "fields": {
+                                                                  "PROP_NAME": "linarith [Npos, hn']"
+                                                                }
+                                                              }
+                                                            }
+                                                          },
+                                                          "next": {
+                                                            "block": {
+                                                              "type": "tactic_at",
+                                                              "inputs": {
+                                                                "HYP": {
+                                                                  "block": {
+                                                                    "type": "prop",
+                                                                    "fields": {
+                                                                      "PROP_NAME": "hN"
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "BODY": {
+                                                                  "block": {
+                                                                    "type": "tactic_field_simp"
+                                                                  }
+                                                                }
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "tactic_have",
+                                                                  "fields": {
+                                                                    "NAME": "hN'",
+                                                                    "TYPE": "(1 : ℚ) / N < ε"
+                                                                  },
+                                                                  "inputs": {
+                                                                    "PROOF": {
+                                                                      "block": {
+                                                                        "type": "tactic_other",
+                                                                        "fields": {
+                                                                          "PROP_NAME": "field_simp; linarith [hN]"
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "tactic_have",
+                                                                      "fields": {
+                                                                        "NAME": "hn'inv",
+                                                                        "TYPE": "(1 : ℚ) / n ≤ 1 / N"
+                                                                      },
+                                                                      "inputs": {
+                                                                        "PROOF": {
+                                                                          "block": {
+                                                                            "type": "tactic_other",
+                                                                            "fields": {
+                                                                              "PROP_NAME": "field_simp; linarith [hn']"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "tactic_have",
+                                                                          "fields": {
+                                                                            "NAME": "hn''inv",
+                                                                            "TYPE": "(1 : ℚ) / 2 ^ n < 1 / n"
+                                                                          },
+                                                                          "inputs": {
+                                                                            "PROOF": {
+                                                                              "block": {
+                                                                                "type": "tactic_other",
+                                                                                "fields": {
+                                                                                  "PROP_NAME": "field_simp; linarith [hn'']"
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "next": {
+                                                                            "block": {
+                                                                              "type": "tactic_other",
+                                                                              "fields": {
+                                                                                "PROP_NAME": "linarith [hn''inv, hn'inv, hN']"
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

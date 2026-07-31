@@ -1,0 +1,60 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "L2Pset_2",
+          "THEOREM_DECLARATION": ":\n   ∃ c d e, ∀ (x : ℝ),\n   (1 + 3 * x / 2 + c * x ^ 2 + d * x ^ 3 + e * x ^ 4) ^ 2\n   - (1 + x) ^ 3\n    =\n    x ^ 5 * (\n      3/128 + (11 * x)/512 - (3 * x^2)/1024 + (9 * x^3)/16384\n    )"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_use",
+              "inputs": {
+                "ARG": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "3 / 8"
+                    }
+                  }
+                },
+                "ARG1": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "-1 / 16"
+                    }
+                  }
+                },
+                "ARG2": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "3 / 128"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_intro",
+                  "fields": {
+                    "NAME": "x"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_ring_nf"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

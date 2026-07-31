@@ -1,0 +1,283 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "Lecture17_4",
+          "THEOREM_DECLARATION": "(a : ℕ → ℝ) (ha : ∀ n, a n = 1 / ((n + 2) ^ 2)) : SeriesConv a"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_apply",
+              "inputs": {
+                "ARG": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "SeqConv_of_MonotoneBdd (Series a) 1"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_let",
+                  "fields": {
+                    "NAME": "b : ℕ → ℝ"
+                  },
+                  "inputs": {
+                    "VALUE": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "fun n ↦ 1 / ((n + 1) * (n + 2))"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_have",
+                      "fields": {
+                        "NAME": "hb",
+                        "TYPE": "∀ n, b n = 1 / ((n + 1) * (n + 2))"
+                      },
+                      "inputs": {
+                        "PROOF": {
+                          "block": {
+                            "type": "tactic_other",
+                            "fields": {
+                              "PROP_NAME": "intro n; rfl"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_have",
+                          "fields": {
+                            "NAME": "hab",
+                            "TYPE": "∀ n, a n ≤ b n"
+                          },
+                          "inputs": {
+                            "PROOF": {
+                              "block": {
+                                "type": "tactic_intro",
+                                "fields": {
+                                  "NAME": "n"
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "tactic_rewrite",
+                                    "fields": {},
+                                    "inputs": {
+                                      "REWRITE_SOURCE": {
+                                        "block": {
+                                          "type": "prop",
+                                          "fields": {
+                                            "PROP_NAME": "ha n, hb n"
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "tactic_field_simp",
+                                        "next": {
+                                          "block": {
+                                            "type": "tactic_bound"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_intro",
+                              "fields": {
+                                "NAME": "n"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_other",
+                                  "fields": {
+                                    "PROP_NAME": "have bLeib := LeibnizSeriesFinite hb n"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_other",
+                                      "fields": {
+                                        "PROP_NAME": "have habBnd := SeriesOrderThm hab n"
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_at",
+                                          "inputs": {
+                                            "HYP": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "bLeib"
+                                                }
+                                              }
+                                            },
+                                            "BODY": {
+                                              "block": {
+                                                "type": "tactic_change",
+                                                "inputs": {
+                                                  "ARG": {
+                                                    "block": {
+                                                      "type": "prop",
+                                                      "fields": {
+                                                        "PROP_NAME": "Series b n = 1 - 1 / (n + 1)"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_have",
+                                              "fields": {
+                                                "NAME": "h1",
+                                                "TYPE": "(1 : ℝ) - 1 / (n + 1) ≤ 1"
+                                              },
+                                              "inputs": {
+                                                "PROOF": {
+                                                  "block": {
+                                                    "type": "tactic_field_simp",
+                                                    "next": {
+                                                      "block": {
+                                                        "type": "tactic_bound"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_other",
+                                                  "fields": {
+                                                    "PROP_NAME": "linarith [habBnd, h1, bLeib]"
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_apply",
+                                                      "inputs": {
+                                                        "ARG": {
+                                                          "block": {
+                                                            "type": "prop",
+                                                            "fields": {
+                                                              "PROP_NAME": "Monotone_of_succ"
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "tactic_intro",
+                                                          "fields": {
+                                                            "NAME": "n"
+                                                          },
+                                                          "next": {
+                                                            "block": {
+                                                              "type": "tactic_other",
+                                                              "fields": {
+                                                                "PROP_NAME": "change ∑ k ∈ range n, a k ≤ ∑ k ∈ range (n + 1), a k"
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "tactic_rewrite",
+                                                                  "fields": {},
+                                                                  "inputs": {
+                                                                    "REWRITE_SOURCE": {
+                                                                      "block": {
+                                                                        "type": "prop",
+                                                                        "fields": {
+                                                                          "PROP_NAME": "show ∑ k ∈ range (n + 1), a k = ∑ k ∈ range n, a k + a n by apply sum_range_succ"
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "tactic_rewrite",
+                                                                      "fields": {},
+                                                                      "inputs": {
+                                                                        "REWRITE_SOURCE": {
+                                                                          "block": {
+                                                                            "type": "prop",
+                                                                            "fields": {
+                                                                              "PROP_NAME": "ha n"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "tactic_have",
+                                                                          "fields": {
+                                                                            "NAME": "han",
+                                                                            "TYPE": "(0 : ℝ) ≤ 1 / ((n + 2) ^ 2)"
+                                                                          },
+                                                                          "inputs": {
+                                                                            "PROOF": {
+                                                                              "block": {
+                                                                                "type": "tactic_bound"
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "next": {
+                                                                            "block": {
+                                                                              "type": "tactic_other",
+                                                                              "fields": {
+                                                                                "PROP_NAME": "linarith [han]"
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

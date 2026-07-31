@@ -1,0 +1,136 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "ConstLim",
+          "THEOREM_DECLARATION": "(a : ℕ → ℝ) (L : ℝ) (a_const : ∀ n, a n = L) : SeqLim a L"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_change",
+              "inputs": {
+                "ARG": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, |a n - L| < ε"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_intro",
+                  "fields": {
+                    "NAME": "ε",
+                    "NAME_1": "hε"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_use",
+                      "inputs": {
+                        "ARG": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "1"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_intro",
+                          "fields": {
+                            "NAME": "n",
+                            "NAME_1": "hn"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_specialize",
+                              "inputs": {
+                                "HYP": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "a_const"
+                                    }
+                                  }
+                                },
+                                "ARG": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "n"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_rewrite",
+                                  "fields": {},
+                                  "inputs": {
+                                    "REWRITE_SOURCE": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "a_const"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_ring_nf",
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_clear",
+                                          "fields": {
+                                            "NAMES": "hn a_const n a L"
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_norm_num",
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_apply",
+                                                  "inputs": {
+                                                    "ARG": {
+                                                      "block": {
+                                                        "type": "prop",
+                                                        "fields": {
+                                                          "PROP_NAME": "hε"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

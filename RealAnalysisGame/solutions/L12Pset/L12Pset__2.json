@@ -1,0 +1,184 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "L12Pset_2",
+          "THEOREM_DECLARATION": "(a : ℕ → ℝ) (ha : ∀ n, a n = 1 / n) : IsCauchy a ∧ ¬ Monotone a ∧ ¬ Antitone a"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_split_ands",
+              "next": {
+                "block": {
+                  "type": "tactic_apply",
+                  "inputs": {
+                    "ARG": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "IsCauchy_of_SeqConv"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_use",
+                      "inputs": {
+                        "ARG": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "0"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_apply",
+                          "inputs": {
+                            "ARG": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "OneOverNLimZero a ha"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_intro",
+                              "fields": {
+                                "NAME": "h"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_other",
+                                  "fields": {
+                                    "PROP_NAME": "specialize h (by bound : 1 ≤ 2)"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_rewrite_at",
+                                      "inputs": {
+                                        "REWRITE_SOURCE": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "ha, ha"
+                                            }
+                                          }
+                                        },
+                                        "REWRITE_TARGET": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "h"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_at",
+                                          "inputs": {
+                                            "HYP": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "h"
+                                                }
+                                              }
+                                            },
+                                            "BODY": {
+                                              "block": {
+                                                "type": "tactic_norm_num"
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_intro",
+                                              "fields": {
+                                                "NAME": "h"
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_other",
+                                                  "fields": {
+                                                    "PROP_NAME": "specialize h (by bound : 0 ≤ 1)"
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_rewrite_at",
+                                                      "inputs": {
+                                                        "REWRITE_SOURCE": {
+                                                          "block": {
+                                                            "type": "prop",
+                                                            "fields": {
+                                                              "PROP_NAME": "ha, ha"
+                                                            }
+                                                          }
+                                                        },
+                                                        "REWRITE_TARGET": {
+                                                          "block": {
+                                                            "type": "prop",
+                                                            "fields": {
+                                                              "PROP_NAME": "h"
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "tactic_at",
+                                                          "inputs": {
+                                                            "HYP": {
+                                                              "block": {
+                                                                "type": "prop",
+                                                                "fields": {
+                                                                  "PROP_NAME": "h"
+                                                                }
+                                                              }
+                                                            },
+                                                            "BODY": {
+                                                              "block": {
+                                                                "type": "tactic_norm_num"
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

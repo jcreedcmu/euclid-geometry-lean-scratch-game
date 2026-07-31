@@ -1,0 +1,126 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "Subseq_of_Iterate",
+          "THEOREM_DECLARATION": "(σ : ℕ → ℕ) (hσ : ∀ n, n < σ n) (n₀ : ℕ) :\n  Subseq (fun n ↦ σ^[n] n₀)"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_apply",
+              "inputs": {
+                "ARG": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "subseq_of_succ"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_intro",
+                  "fields": {
+                    "NAME": "n"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_specialize",
+                      "inputs": {
+                        "HYP": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "hσ"
+                            }
+                          }
+                        },
+                        "ARG": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "σ^[n] n₀"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_have",
+                          "fields": {
+                            "NAME": "f",
+                            "TYPE": "σ (σ^[n] n₀) = σ^[n+1] n₀"
+                          },
+                          "inputs": {
+                            "PROOF": {
+                              "block": {
+                                "type": "tactic_apply",
+                                "inputs": {
+                                  "ARG": {
+                                    "block": {
+                                      "type": "prop",
+                                      "fields": {
+                                        "PROP_NAME": "succ_iterate"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_rewrite_at",
+                              "inputs": {
+                                "REWRITE_SOURCE": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "f"
+                                    }
+                                  }
+                                },
+                                "REWRITE_TARGET": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "hσ"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_apply",
+                                  "inputs": {
+                                    "ARG": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "hσ"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

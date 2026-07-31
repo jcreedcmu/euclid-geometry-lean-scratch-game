@@ -1,0 +1,66 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "L6Pset_1",
+          "THEOREM_DECLARATION": "(x y z : ℝ) (hx : x = 2) (hy : y = 3) (hz : z = 4)\n  : x = 2 ∧ y = 3 ∧ z = 4"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_split_ands",
+              "next": {
+                "block": {
+                  "type": "tactic_apply",
+                  "inputs": {
+                    "ARG": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "hx"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_apply",
+                      "inputs": {
+                        "ARG": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "hy"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_apply",
+                          "inputs": {
+                            "ARG": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "hz"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

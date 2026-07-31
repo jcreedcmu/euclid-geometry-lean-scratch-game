@@ -1,0 +1,80 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "L3Pset_1",
+          "THEOREM_DECLARATION": "(x y : ℝ) (x_pos : 0 < x) (y_pos : 0 < y) : ∃ (N : ℕ), y < x * N"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_use",
+              "inputs": {
+                "ARG": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "⌈y / x⌉₊ + 1"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_have",
+                  "fields": {
+                    "NAME": "",
+                    "TYPE": "y / x ≤ ⌈y / x⌉₊"
+                  },
+                  "inputs": {
+                    "PROOF": {
+                      "block": {
+                        "type": "tactic_bound"
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_at",
+                      "inputs": {
+                        "HYP": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "this"
+                            }
+                          }
+                        },
+                        "BODY": {
+                          "block": {
+                            "type": "tactic_field_simp"
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_push_cast",
+                          "next": {
+                            "block": {
+                              "type": "tactic_other",
+                              "fields": {
+                                "PROP_NAME": "linarith [this, x_pos]"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "L22Pset_3",
+          "THEOREM_DECLARATION": ": ∃ g : ℝ → ℝ,\n  FunDeriv (fun x ↦ x ^ 3) g"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_use",
+              "inputs": {
+                "ARG": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "(fun x ↦ 3 * x ^ 2)"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_intro",
+                  "fields": {
+                    "NAME": "x",
+                    "NAME_1": "ε",
+                    "NAME_2": "hε"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_let",
+                      "fields": {
+                        "NAME": "δ : ℝ"
+                      },
+                      "inputs": {
+                        "VALUE": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "min 1 (ε / (3 * |x| + 1))"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_have",
+                          "fields": {
+                            "NAME": "δ_le1",
+                            "TYPE": "δ ≤ 1"
+                          },
+                          "inputs": {
+                            "PROOF": {
+                              "block": {
+                                "type": "tactic_bound"
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_have",
+                              "fields": {
+                                "NAME": "δ_le2",
+                                "TYPE": "δ ≤ ε / (3 * |x| + 1)"
+                              },
+                              "inputs": {
+                                "PROOF": {
+                                  "block": {
+                                    "type": "tactic_bound"
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_have",
+                                  "fields": {
+                                    "NAME": "δpos",
+                                    "TYPE": "0 < δ"
+                                  },
+                                  "inputs": {
+                                    "PROOF": {
+                                      "block": {
+                                        "type": "tactic_sorry"
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_use",
+                                      "inputs": {
+                                        "ARG": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "δ"
+                                            }
+                                          }
+                                        },
+                                        "ARG1": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "δpos"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_intro",
+                                          "fields": {
+                                            "NAME": "h",
+                                            "NAME_1": "hne",
+                                            "NAME_2": "hh"
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_rewrite",
+                                              "fields": {},
+                                              "inputs": {
+                                                "REWRITE_SOURCE": {
+                                                  "block": {
+                                                    "type": "prop",
+                                                    "fields": {
+                                                      "PROP_NAME": "show ((x + h) ^ 3 - x ^ 3) / h - 3 * x ^ 2 = (h - 0) * (3 * x + h) by field_simp; ring_nf"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_rewrite",
+                                                  "fields": {},
+                                                  "inputs": {
+                                                    "REWRITE_SOURCE": {
+                                                      "block": {
+                                                        "type": "prop",
+                                                        "fields": {
+                                                          "PROP_NAME": "show |(h - 0) * (3 * x + h)| = |h - 0| * |3 * x + h| by apply abs_mul"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_have",
+                                                      "fields": {
+                                                        "NAME": "h1",
+                                                        "TYPE": "|3 * x + h| ≤ 3 * |x| + 1"
+                                                      },
+                                                      "inputs": {
+                                                        "PROOF": {
+                                                          "block": {
+                                                            "type": "tactic_sorry"
+                                                          }
+                                                        }
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "tactic_sorry"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

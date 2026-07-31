@@ -1,0 +1,287 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "L10Pset_4",
+          "THEOREM_DECLARATION": ": ∃ a, SeqLim a 0 ∧ ∀ n, 0 < a n"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_let",
+              "fields": {
+                "NAME": "a : ℕ → ℝ"
+              },
+              "inputs": {
+                "VALUE": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "fun n ↦ 1 / (n + 1)"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_have",
+                  "fields": {
+                    "NAME": "ha",
+                    "TYPE": "∀ n, a n = 1 / (n + 1)"
+                  },
+                  "inputs": {
+                    "PROOF": {
+                      "block": {
+                        "type": "tactic_other",
+                        "fields": {
+                          "PROP_NAME": "intro n; rfl"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_use",
+                      "inputs": {
+                        "ARG": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "a"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_split_ands",
+                          "next": {
+                            "block": {
+                              "type": "tactic_let",
+                              "fields": {
+                                "NAME": "σ : ℕ → ℕ"
+                              },
+                              "inputs": {
+                                "VALUE": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "fun n ↦ n + 1"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_have",
+                                  "fields": {
+                                    "NAME": "hσ",
+                                    "TYPE": "∀ n, σ n = n + 1"
+                                  },
+                                  "inputs": {
+                                    "PROOF": {
+                                      "block": {
+                                        "type": "tactic_other",
+                                        "fields": {
+                                          "PROP_NAME": "intro n; rfl"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_have",
+                                      "fields": {
+                                        "NAME": "isSub",
+                                        "TYPE": "Subseq σ"
+                                      },
+                                      "inputs": {
+                                        "PROOF": {
+                                          "block": {
+                                            "type": "tactic_other",
+                                            "fields": {
+                                              "PROP_NAME": "intro i j hij; bound"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_let",
+                                          "fields": {
+                                            "NAME": "c : ℕ → ℝ"
+                                          },
+                                          "inputs": {
+                                            "VALUE": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "fun n ↦ 1 / n"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_have",
+                                              "fields": {
+                                                "NAME": "hc",
+                                                "TYPE": "∀ n, c n = 1 / n"
+                                              },
+                                              "inputs": {
+                                                "PROOF": {
+                                                  "block": {
+                                                    "type": "tactic_other",
+                                                    "fields": {
+                                                      "PROP_NAME": "intro n; rfl"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_have",
+                                                  "fields": {
+                                                    "NAME": "limc",
+                                                    "TYPE": "SeqLim c 0"
+                                                  },
+                                                  "inputs": {
+                                                    "PROOF": {
+                                                      "block": {
+                                                        "type": "tactic_apply",
+                                                        "inputs": {
+                                                          "ARG": {
+                                                            "block": {
+                                                              "type": "prop",
+                                                              "fields": {
+                                                                "PROP_NAME": "OneOverNLimZero c hc"
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_have",
+                                                      "fields": {
+                                                        "NAME": "f1",
+                                                        "TYPE": "∀ n, a n = c (σ n)"
+                                                      },
+                                                      "inputs": {
+                                                        "PROOF": {
+                                                          "block": {
+                                                            "type": "tactic_other",
+                                                            "fields": {
+                                                              "PROP_NAME": "intro n; rewrite [ha, hσ, hc]; push_cast; rfl"
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "tactic_have",
+                                                          "fields": {
+                                                            "NAME": "f2",
+                                                            "TYPE": "a = c ∘ σ"
+                                                          },
+                                                          "inputs": {
+                                                            "PROOF": {
+                                                              "block": {
+                                                                "type": "tactic_bound"
+                                                              }
+                                                            }
+                                                          },
+                                                          "next": {
+                                                            "block": {
+                                                              "type": "tactic_rewrite",
+                                                              "fields": {},
+                                                              "inputs": {
+                                                                "REWRITE_SOURCE": {
+                                                                  "block": {
+                                                                    "type": "prop",
+                                                                    "fields": {
+                                                                      "PROP_NAME": "f2"
+                                                                    }
+                                                                  }
+                                                                }
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "tactic_apply",
+                                                                  "inputs": {
+                                                                    "ARG": {
+                                                                      "block": {
+                                                                        "type": "prop",
+                                                                        "fields": {
+                                                                          "PROP_NAME": "SubseqConv c 0 limc σ isSub"
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "tactic_intro",
+                                                                      "fields": {
+                                                                        "NAME": "n"
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "tactic_rewrite",
+                                                                          "fields": {},
+                                                                          "inputs": {
+                                                                            "REWRITE_SOURCE": {
+                                                                              "block": {
+                                                                                "type": "prop",
+                                                                                "fields": {
+                                                                                  "PROP_NAME": "ha"
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "next": {
+                                                                            "block": {
+                                                                              "type": "tactic_bound"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

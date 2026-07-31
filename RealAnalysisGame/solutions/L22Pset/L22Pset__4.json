@@ -1,0 +1,55 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "sum_of_squares",
+          "THEOREM_DECLARATION": "(n : ℕ) :\n  ∑ i ∈ Finset.range n, ((i : ℝ) + 1) ^ 2 = ((n : ℝ) * (n + 1) * (2 * n + 1)) / 6"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_other",
+              "fields": {
+                "PROP_NAME": "induction' n with n hn"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_bound",
+                  "next": {
+                    "block": {
+                      "type": "tactic_rewrite",
+                      "fields": {},
+                      "inputs": {
+                        "REWRITE_SOURCE": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "sum_range_succ, hn"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_push_cast",
+                          "next": {
+                            "block": {
+                              "type": "tactic_ring_nf"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

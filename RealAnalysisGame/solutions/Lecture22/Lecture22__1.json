@@ -1,0 +1,144 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "Cont_Comp",
+          "THEOREM_DECLARATION": "(f g : ℝ → ℝ) (hf : FunCont f) (hg : FunCont g) :\n    FunCont (f ∘ g)"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_intro",
+              "fields": {
+                "NAME": "x",
+                "NAME_1": "ε",
+                "NAME_2": "hε"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_choose",
+                  "fields": {
+                    "CHOSEN_NAME": "ε1",
+                    "CHOSEN_NAME_1": "ε1pos",
+                    "CHOSEN_NAME_2": "hε1"
+                  },
+                  "inputs": {
+                    "SOURCE": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "hf (g x) ε hε"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_choose",
+                      "fields": {
+                        "CHOSEN_NAME": "δ",
+                        "CHOSEN_NAME_1": "δpos",
+                        "CHOSEN_NAME_2": "hδ"
+                      },
+                      "inputs": {
+                        "SOURCE": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "hg x ε1 ε1pos"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_use",
+                          "inputs": {
+                            "ARG": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "δ"
+                                }
+                              }
+                            },
+                            "ARG1": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "δpos"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_intro",
+                              "fields": {
+                                "NAME": "t",
+                                "NAME_1": "ht"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_specialize",
+                                  "inputs": {
+                                    "HYP": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "hδ"
+                                        }
+                                      }
+                                    },
+                                    "ARG": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "t"
+                                        }
+                                      }
+                                    },
+                                    "ARG1": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "ht"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_apply",
+                                      "inputs": {
+                                        "ARG": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "hε1 (g t) hδ"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

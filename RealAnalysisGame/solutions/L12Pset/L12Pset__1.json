@@ -1,0 +1,163 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "L12Pset_1",
+          "THEOREM_DECLARATION": "{X : Type*} [NormedField X] [LinearOrder X] [IsStrictOrderedRing X] [FloorSemiring X]\n    {a : ℕ → X} {M : X} (ha : Antitone a) (hM : ∀ n, M ≤ a n)\n    : IsCauchy a"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_let",
+              "fields": {
+                "NAME": "b"
+              },
+              "inputs": {
+                "VALUE": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "-a"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_have",
+                  "fields": {
+                    "NAME": "hb",
+                    "TYPE": "Monotone b"
+                  },
+                  "inputs": {
+                    "PROOF": {
+                      "block": {
+                        "type": "tactic_apply",
+                        "inputs": {
+                          "ARG": {
+                            "block": {
+                              "type": "prop",
+                              "fields": {
+                                "PROP_NAME": "MonotoneNeg_of_Antitone a ha"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_have",
+                      "fields": {
+                        "NAME": "b_bdd",
+                        "TYPE": "∀ n, b n ≤ -M"
+                      },
+                      "inputs": {
+                        "PROOF": {
+                          "block": {
+                            "type": "tactic_other",
+                            "fields": {
+                              "PROP_NAME": "intro n; change -a n ≤ - M; linarith [hM n]"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_other",
+                          "fields": {
+                            "PROP_NAME": "have bCauchy : IsCauchy b := IsCauchy_of_MonotoneBdd hb b_bdd"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_other",
+                              "fields": {
+                                "PROP_NAME": "have negbCauchy : IsCauchy (-b) := IsCauchyNeg b bCauchy"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_at",
+                                  "inputs": {
+                                    "HYP": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "negbCauchy"
+                                        }
+                                      }
+                                    },
+                                    "BODY": {
+                                      "block": {
+                                        "type": "tactic_change",
+                                        "inputs": {
+                                          "ARG": {
+                                            "block": {
+                                              "type": "prop",
+                                              "fields": {
+                                                "PROP_NAME": "IsCauchy (- -a)"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_rewrite_at",
+                                      "inputs": {
+                                        "REWRITE_SOURCE": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "show - - a = a by ring_nf"
+                                            }
+                                          }
+                                        },
+                                        "REWRITE_TARGET": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "negbCauchy"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_apply",
+                                          "inputs": {
+                                            "ARG": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "negbCauchy"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "SeqLim_of_FunLimAt",
+          "THEOREM_DECLARATION": "{f : ℝ → ℝ} {L c : ℝ}\n    (hf : FunLimAt f L c) :\n    ∀ x : ℕ → ℝ, (∀ n, x n ≠ c) → SeqLim x c → SeqLim (fun n ↦ f (x n)) L"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_intro",
+              "fields": {
+                "NAME": "x",
+                "NAME_1": "hxc",
+                "NAME_2": "hx"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_intro",
+                  "fields": {
+                    "NAME": "ε",
+                    "NAME_1": "hε"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_choose",
+                      "fields": {
+                        "CHOSEN_NAME": "δ",
+                        "CHOSEN_NAME_1": "hδ",
+                        "CHOSEN_NAME_2": "hfδ"
+                      },
+                      "inputs": {
+                        "SOURCE": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "hf ε hε"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_choose",
+                          "fields": {
+                            "CHOSEN_NAME": "N",
+                            "CHOSEN_NAME_1": "hN"
+                          },
+                          "inputs": {
+                            "SOURCE": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "hx δ hδ"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_use",
+                              "inputs": {
+                                "ARG": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "N"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_intro",
+                                  "fields": {
+                                    "NAME": "n",
+                                    "NAME_1": "hn"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_specialize",
+                                      "inputs": {
+                                        "HYP": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "hN"
+                                            }
+                                          }
+                                        },
+                                        "ARG": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "n"
+                                            }
+                                          }
+                                        },
+                                        "ARG1": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "hn"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_specialize",
+                                          "inputs": {
+                                            "HYP": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "hxc"
+                                                }
+                                              }
+                                            },
+                                            "ARG": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "n"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_apply",
+                                              "inputs": {
+                                                "ARG": {
+                                                  "block": {
+                                                    "type": "prop",
+                                                    "fields": {
+                                                      "PROP_NAME": "hfδ (x n) hxc hN"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

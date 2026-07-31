@@ -1,0 +1,75 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "L1Pset_1",
+          "THEOREM_DECLARATION": "(f : ℝ → ℝ) (h : ∀ u, f (u) = 2 * u + 1) :\n  ∃ a, f (3) = a"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_use",
+              "inputs": {
+                "ARG": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "7"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_specialize",
+                  "inputs": {
+                    "HYP": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "h"
+                        }
+                      }
+                    },
+                    "ARG": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "3"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_rewrite",
+                      "fields": {},
+                      "inputs": {
+                        "REWRITE_SOURCE": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "h"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_ring_nf"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

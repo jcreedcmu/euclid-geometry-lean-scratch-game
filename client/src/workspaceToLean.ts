@@ -340,12 +340,30 @@ function blockToChunks(
     case 'tactic_specialize': {
       const hypChunks = blockToChunks(inputBlock(inputs['HYP']), '');
       const argChunks: CodeChunk[] = [];
+      // A `specialize` argument only needs parentheses when it's a compound
+      // term (contains a space or operator) and isn't already bracket-enclosed —
+      // matching how the source proofs are written (`specialize h n` but
+      // `specialize h (ε / 2)`). Simple atoms are emitted bare.
+      const needsParens = (s: string): boolean => {
+        const t = s.trim();
+        if (t === '') return false;
+        const oi = '(⟨[{'.indexOf(t[0]);
+        if (oi >= 0 && t[t.length - 1] === ')⟩]}'[oi]) return false;
+        // A space or arithmetic operator marks a compound term. `|` is excluded:
+        // `|L|` is an atomic absolute value written bare (compound abs like
+        // `|L - M| / 2` still trips the check via its space/`/`).
+        return /[\s+\-*/^]/.test(t);
+      };
       const emitArg = (key: string) => {
         const argBlock = inputBlock(inputs[key]);
         if (!argBlock) return;
-        argChunks.push(text(' ('));
-        argChunks.push(...blockToChunks(argBlock, ''));
-        argChunks.push(text(')'));
+        const inner = blockToChunks(argBlock, '');
+        argChunks.push(text(' '));
+        if (needsParens(inner.map(c => c.text).join(''))) {
+          argChunks.push(text('('), ...inner, text(')'));
+        } else {
+          argChunks.push(...inner);
+        }
       };
       emitArg('ARG');
       for (let i = 1; inputs[`ARG${i}`]; i++) {

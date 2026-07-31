@@ -1,0 +1,660 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "RealAnalysisGame.UnifContOn_of_Compact",
+          "THEOREM_DECLARATION": "(f : ℝ → ℝ) (hf : FunCont f) (S : Set ℝ) (hS : IsCompact S) : UnifContOn f S"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_intro",
+              "fields": {
+                "NAME": "ε",
+                "NAME_1": "hε"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_have",
+                  "fields": {
+                    "NAME": "h1",
+                    "TYPE": "∀ x ∈ S, ∃ δ > 0, ∀ y ∈ S, |y - x| < δ → |f y - f x| < ε / 2"
+                  },
+                  "inputs": {
+                    "PROOF": {
+                      "block": {
+                        "type": "tactic_intro",
+                        "fields": {
+                          "NAME": "x",
+                          "NAME_1": "hx"
+                        },
+                        "next": {
+                          "block": {
+                            "type": "tactic_choose",
+                            "fields": {
+                              "CHOSEN_NAME": "δ",
+                              "CHOSEN_NAME_1": "δpos",
+                              "CHOSEN_NAME_2": "hδ"
+                            },
+                            "inputs": {
+                              "SOURCE": {
+                                "block": {
+                                  "type": "prop",
+                                  "fields": {
+                                    "PROP_NAME": "hf x (ε / 2) (by bound)"
+                                  }
+                                }
+                              }
+                            },
+                            "next": {
+                              "block": {
+                                "type": "tactic_use",
+                                "inputs": {
+                                  "ARG": {
+                                    "block": {
+                                      "type": "prop",
+                                      "fields": {
+                                        "PROP_NAME": "δ"
+                                      }
+                                    }
+                                  },
+                                  "ARG1": {
+                                    "block": {
+                                      "type": "prop",
+                                      "fields": {
+                                        "PROP_NAME": "δpos"
+                                      }
+                                    }
+                                  }
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "tactic_intro",
+                                    "fields": {
+                                      "NAME": "y",
+                                      "NAME_1": "hy",
+                                      "NAME_2": "hxy"
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "tactic_apply",
+                                        "inputs": {
+                                          "ARG": {
+                                            "block": {
+                                              "type": "prop",
+                                              "fields": {
+                                                "PROP_NAME": "hδ y hxy"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_choose",
+                      "fields": {
+                        "CHOSEN_NAME": "δs",
+                        "CHOSEN_NAME_1": "δspos",
+                        "CHOSEN_NAME_2": "hδs"
+                      },
+                      "inputs": {
+                        "SOURCE": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "h1"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_let",
+                          "fields": {
+                            "NAME": "ι : Type"
+                          },
+                          "inputs": {
+                            "VALUE": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "S"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_let",
+                              "fields": {
+                                "NAME": "xs : ι → ℝ"
+                              },
+                              "inputs": {
+                                "VALUE": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "fun i ↦ i"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_let",
+                                  "fields": {
+                                    "NAME": "δ's : ι → ℝ"
+                                  },
+                                  "inputs": {
+                                    "VALUE": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "fun i ↦ (δs (xs i) i.2 / 2)"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_have",
+                                      "fields": {
+                                        "NAME": "δ'spos",
+                                        "TYPE": "∀ i, 0 < δ's i"
+                                      },
+                                      "inputs": {
+                                        "PROOF": {
+                                          "block": {
+                                            "type": "tactic_intro",
+                                            "fields": {
+                                              "NAME": "i"
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "tactic_other",
+                                                "fields": {
+                                                  "PROP_NAME": "change 0 < δs (xs i) i.2 / 2"
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "tactic_other",
+                                                    "fields": {
+                                                      "PROP_NAME": "linarith [δspos i.1 i.2]"
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_have",
+                                          "fields": {
+                                            "NAME": "hScover",
+                                            "TYPE": "S ⊆ ⋃ i, Ball (xs i) (δ's i)"
+                                          },
+                                          "inputs": {
+                                            "PROOF": {
+                                              "block": {
+                                                "type": "tactic_intro",
+                                                "fields": {
+                                                  "NAME": "x",
+                                                  "NAME_1": "hx"
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "tactic_rewrite",
+                                                    "fields": {},
+                                                    "inputs": {
+                                                      "REWRITE_SOURCE": {
+                                                        "block": {
+                                                          "type": "prop",
+                                                          "fields": {
+                                                            "PROP_NAME": "mem_Union"
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "next": {
+                                                      "block": {
+                                                        "type": "tactic_use",
+                                                        "inputs": {
+                                                          "ARG": {
+                                                            "block": {
+                                                              "type": "prop",
+                                                              "fields": {
+                                                                "PROP_NAME": "⟨x, hx⟩"
+                                                              }
+                                                            }
+                                                          }
+                                                        },
+                                                        "next": {
+                                                          "block": {
+                                                            "type": "tactic_other",
+                                                            "fields": {
+                                                              "PROP_NAME": "change x ∈ Ioo (x - (δs x hx) / 2) (x + (δs x hx) / 2)"
+                                                            },
+                                                            "next": {
+                                                              "block": {
+                                                                "type": "tactic_rewrite",
+                                                                "fields": {},
+                                                                "inputs": {
+                                                                  "REWRITE_SOURCE": {
+                                                                    "block": {
+                                                                      "type": "prop",
+                                                                      "fields": {
+                                                                        "PROP_NAME": "Set.mem_Ioo"
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "next": {
+                                                                  "block": {
+                                                                    "type": "tactic_split_ands",
+                                                                    "next": {
+                                                                      "block": {
+                                                                        "type": "tactic_other",
+                                                                        "fields": {
+                                                                          "PROP_NAME": "linarith [(δspos x hx)]"
+                                                                        },
+                                                                        "next": {
+                                                                          "block": {
+                                                                            "type": "tactic_other",
+                                                                            "fields": {
+                                                                              "PROP_NAME": "linarith [(δspos x hx)]"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_choose",
+                                              "fields": {
+                                                "CHOSEN_NAME": "V",
+                                                "CHOSEN_NAME_1": "hV"
+                                              },
+                                              "inputs": {
+                                                "SOURCE": {
+                                                  "block": {
+                                                    "type": "prop",
+                                                    "fields": {
+                                                      "PROP_NAME": "hS ι xs δ's δ'spos hScover"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_choose",
+                                                  "fields": {
+                                                    "CHOSEN_NAME": "δ",
+                                                    "CHOSEN_NAME_1": "δpos",
+                                                    "CHOSEN_NAME_2": "hδ"
+                                                  },
+                                                  "inputs": {
+                                                    "SOURCE": {
+                                                      "block": {
+                                                        "type": "prop",
+                                                        "fields": {
+                                                          "PROP_NAME": "FinMinPos ι V δ's δ'spos"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_use",
+                                                      "inputs": {
+                                                        "ARG": {
+                                                          "block": {
+                                                            "type": "prop",
+                                                            "fields": {
+                                                              "PROP_NAME": "δ"
+                                                            }
+                                                          }
+                                                        },
+                                                        "ARG1": {
+                                                          "block": {
+                                                            "type": "prop",
+                                                            "fields": {
+                                                              "PROP_NAME": "δpos"
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "tactic_intro",
+                                                          "fields": {
+                                                            "NAME": "x",
+                                                            "NAME_1": "hx",
+                                                            "NAME_2": "y",
+                                                            "NAME_3": "hy",
+                                                            "NAME_4": "hxy"
+                                                          },
+                                                          "next": {
+                                                            "block": {
+                                                              "type": "tactic_other",
+                                                              "fields": {
+                                                                "PROP_NAME": "have hx1 := hV hx"
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "tactic_have",
+                                                                  "fields": {
+                                                                    "NAME": "hx1'",
+                                                                    "TYPE": "∃ i ∈ V, x ∈ Ball (xs i) (δ's i)"
+                                                                  },
+                                                                  "inputs": {
+                                                                    "PROOF": {
+                                                                      "block": {
+                                                                        "type": "tactic_sorry"
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "tactic_choose",
+                                                                      "fields": {
+                                                                        "CHOSEN_NAME": "i",
+                                                                        "CHOSEN_NAME_1": "i_in_V",
+                                                                        "CHOSEN_NAME_2": "x_in_Ball"
+                                                                      },
+                                                                      "inputs": {
+                                                                        "SOURCE": {
+                                                                          "block": {
+                                                                            "type": "prop",
+                                                                            "fields": {
+                                                                              "PROP_NAME": "hx1'"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "tactic_have",
+                                                                          "fields": {
+                                                                            "NAME": "hxxi",
+                                                                            "TYPE": "|x - xs i| < (δs (xs i) i.2) / 2"
+                                                                          },
+                                                                          "inputs": {
+                                                                            "PROOF": {
+                                                                              "block": {
+                                                                                "type": "tactic_sorry"
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "next": {
+                                                                            "block": {
+                                                                              "type": "tactic_have",
+                                                                              "fields": {
+                                                                                "NAME": "hxxi'",
+                                                                                "TYPE": "|x - xs i| < (δs (xs i) i.2)"
+                                                                              },
+                                                                              "inputs": {
+                                                                                "PROOF": {
+                                                                                  "block": {
+                                                                                    "type": "tactic_sorry"
+                                                                                  }
+                                                                                }
+                                                                              },
+                                                                              "next": {
+                                                                                "block": {
+                                                                                  "type": "tactic_have",
+                                                                                  "fields": {
+                                                                                    "NAME": "hxy'",
+                                                                                    "TYPE": "|y - x| < (δs i i.2) / 2"
+                                                                                  },
+                                                                                  "inputs": {
+                                                                                    "PROOF": {
+                                                                                      "block": {
+                                                                                        "type": "tactic_sorry"
+                                                                                      }
+                                                                                    }
+                                                                                  },
+                                                                                  "next": {
+                                                                                    "block": {
+                                                                                      "type": "tactic_have",
+                                                                                      "fields": {
+                                                                                        "NAME": "hyxi",
+                                                                                        "TYPE": "|y - xs i| < (δs i i.2)"
+                                                                                      },
+                                                                                      "inputs": {
+                                                                                        "PROOF": {
+                                                                                          "block": {
+                                                                                            "type": "tactic_rewrite",
+                                                                                            "fields": {},
+                                                                                            "inputs": {
+                                                                                              "REWRITE_SOURCE": {
+                                                                                                "block": {
+                                                                                                  "type": "prop",
+                                                                                                  "fields": {
+                                                                                                    "PROP_NAME": "show y - xs i = (y - x) + (x - xs i) by ring_nf"
+                                                                                                  }
+                                                                                                }
+                                                                                              }
+                                                                                            },
+                                                                                            "next": {
+                                                                                              "block": {
+                                                                                                "type": "tactic_have",
+                                                                                                "fields": {
+                                                                                                  "NAME": "h1",
+                                                                                                  "TYPE": "|(y - x) + (x - xs i)| ≤ |y - x| + |x - xs i|"
+                                                                                                },
+                                                                                                "inputs": {
+                                                                                                  "PROOF": {
+                                                                                                    "block": {
+                                                                                                      "type": "tactic_apply",
+                                                                                                      "inputs": {
+                                                                                                        "ARG": {
+                                                                                                          "block": {
+                                                                                                            "type": "prop",
+                                                                                                            "fields": {
+                                                                                                              "PROP_NAME": "abs_add_le"
+                                                                                                            }
+                                                                                                          }
+                                                                                                        }
+                                                                                                      }
+                                                                                                    }
+                                                                                                  }
+                                                                                                },
+                                                                                                "next": {
+                                                                                                  "block": {
+                                                                                                    "type": "tactic_have",
+                                                                                                    "fields": {
+                                                                                                      "NAME": "h2",
+                                                                                                      "TYPE": "|x - xs i| = |xs i - x|"
+                                                                                                    },
+                                                                                                    "inputs": {
+                                                                                                      "PROOF": {
+                                                                                                        "block": {
+                                                                                                          "type": "tactic_apply",
+                                                                                                          "inputs": {
+                                                                                                            "ARG": {
+                                                                                                              "block": {
+                                                                                                                "type": "prop",
+                                                                                                                "fields": {
+                                                                                                                  "PROP_NAME": "abs_sub_comm"
+                                                                                                                }
+                                                                                                              }
+                                                                                                            }
+                                                                                                          }
+                                                                                                        }
+                                                                                                      }
+                                                                                                    },
+                                                                                                    "next": {
+                                                                                                      "block": {
+                                                                                                        "type": "tactic_other",
+                                                                                                        "fields": {
+                                                                                                          "PROP_NAME": "linarith [hxy', hxxi, h1, h2]"
+                                                                                                        }
+                                                                                                      }
+                                                                                                    }
+                                                                                                  }
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          }
+                                                                                        }
+                                                                                      },
+                                                                                      "next": {
+                                                                                        "block": {
+                                                                                          "type": "tactic_other",
+                                                                                          "fields": {
+                                                                                            "PROP_NAME": "have fyfxi := hδs (xs i) i.2 y hy hyxi"
+                                                                                          },
+                                                                                          "next": {
+                                                                                            "block": {
+                                                                                              "type": "tactic_other",
+                                                                                              "fields": {
+                                                                                                "PROP_NAME": "have fxix := hδs (xs i) i.2 x hx hxxi'"
+                                                                                              },
+                                                                                              "next": {
+                                                                                                "block": {
+                                                                                                  "type": "tactic_rewrite",
+                                                                                                  "fields": {},
+                                                                                                  "inputs": {
+                                                                                                    "REWRITE_SOURCE": {
+                                                                                                      "block": {
+                                                                                                        "type": "prop",
+                                                                                                        "fields": {
+                                                                                                          "PROP_NAME": "show f y - f x = (f y - f (xs i)) + (f (xs i) - f x) by ring_nf"
+                                                                                                        }
+                                                                                                      }
+                                                                                                    }
+                                                                                                  },
+                                                                                                  "next": {
+                                                                                                    "block": {
+                                                                                                      "type": "tactic_have",
+                                                                                                      "fields": {
+                                                                                                        "NAME": "h1",
+                                                                                                        "TYPE": "|(f y - f (xs i)) + (f (xs i) - f x)| ≤ |f y - f (xs i)| + |f (xs i) - f x|"
+                                                                                                      },
+                                                                                                      "inputs": {
+                                                                                                        "PROOF": {
+                                                                                                          "block": {
+                                                                                                            "type": "tactic_apply",
+                                                                                                            "inputs": {
+                                                                                                              "ARG": {
+                                                                                                                "block": {
+                                                                                                                  "type": "prop",
+                                                                                                                  "fields": {
+                                                                                                                    "PROP_NAME": "abs_add_le"
+                                                                                                                  }
+                                                                                                                }
+                                                                                                              }
+                                                                                                            }
+                                                                                                          }
+                                                                                                        }
+                                                                                                      },
+                                                                                                      "next": {
+                                                                                                        "block": {
+                                                                                                          "type": "tactic_rewrite_at",
+                                                                                                          "inputs": {
+                                                                                                            "REWRITE_SOURCE": {
+                                                                                                              "block": {
+                                                                                                                "type": "prop",
+                                                                                                                "fields": {
+                                                                                                                  "PROP_NAME": "show |f (xs i) - f x| = |f x - f (xs i)| by apply abs_sub_comm"
+                                                                                                                }
+                                                                                                              }
+                                                                                                            },
+                                                                                                            "REWRITE_TARGET": {
+                                                                                                              "block": {
+                                                                                                                "type": "prop",
+                                                                                                                "fields": {
+                                                                                                                  "PROP_NAME": "h1"
+                                                                                                                }
+                                                                                                              }
+                                                                                                            }
+                                                                                                          },
+                                                                                                          "next": {
+                                                                                                            "block": {
+                                                                                                              "type": "tactic_other",
+                                                                                                              "fields": {
+                                                                                                                "PROP_NAME": "linarith [fyfxi, fxix, h1]"
+                                                                                                              }
+                                                                                                            }
+                                                                                                          }
+                                                                                                        }
+                                                                                                      }
+                                                                                                    }
+                                                                                                  }
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          }
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

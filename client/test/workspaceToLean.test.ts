@@ -215,7 +215,7 @@ describe('workspaceToLean', () => {
       expect(leanCode).not.toContain('()');
     });
 
-    test('specialize with one arg wraps it in parens', () => {
+    test('specialize leaves a simple atom arg bare', () => {
       const ws = workspace(
         lemma(
           'specialize_one_arg',
@@ -235,7 +235,31 @@ describe('workspaceToLean', () => {
         ),
       );
       const { leanCode } = workspaceToLean(ws);
-      expect(leanCode).toContain('specialize hf (y)\n');
+      expect(leanCode).toContain('specialize hf y\n');
+      expect(leanCode).not.toContain('(y)');
+    });
+
+    test('specialize parenthesizes a compound arg', () => {
+      const ws = workspace(
+        lemma(
+          'specialize_compound_arg',
+          '(hf : ∀ x, x = x) (ε : ℝ) : True',
+          {
+            type: 'tactic_specialize',
+            id: 'specialize-1',
+            inputs: {
+              HYP: {
+                block: { type: 'prop', id: 'prop-hf', fields: { PROP_NAME: 'hf' } },
+              },
+              ARG: {
+                block: { type: 'prop', id: 'prop-e', fields: { PROP_NAME: 'ε / 2' } },
+              },
+            },
+          },
+        ),
+      );
+      const { leanCode } = workspaceToLean(ws);
+      expect(leanCode).toContain('specialize hf (ε / 2)\n');
     });
 
     test('specialize skips empty extra-arg slots', () => {
@@ -261,7 +285,7 @@ describe('workspaceToLean', () => {
         ),
       );
       const { leanCode } = workspaceToLean(ws);
-      expect(leanCode).toContain('specialize hf (a)\n');
+      expect(leanCode).toContain('specialize hf a\n');
       expect(leanCode).not.toContain('()');
     });
 

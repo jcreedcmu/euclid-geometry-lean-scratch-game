@@ -1,0 +1,278 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "LimZero_of_SeriesConv",
+          "THEOREM_DECLARATION": "(a : ℕ → ℝ) (ha : SeriesConv a) : SeqLim a 0"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_intro",
+              "fields": {
+                "NAME": "ε",
+                "NAME_1": "hε"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_at",
+                  "inputs": {
+                    "HYP": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "ha"
+                        }
+                      }
+                    },
+                    "BODY": {
+                      "block": {
+                        "type": "tactic_change",
+                        "inputs": {
+                          "ARG": {
+                            "block": {
+                              "type": "prop",
+                              "fields": {
+                                "PROP_NAME": "SeqConv (Series a)"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_have",
+                      "fields": {
+                        "NAME": "cau",
+                        "TYPE": "IsCauchy (Series a)"
+                      },
+                      "inputs": {
+                        "PROOF": {
+                          "block": {
+                            "type": "tactic_apply",
+                            "inputs": {
+                              "ARG": {
+                                "block": {
+                                  "type": "prop",
+                                  "fields": {
+                                    "PROP_NAME": "IsCauchy_of_SeqConv ha"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_choose",
+                          "fields": {
+                            "CHOSEN_NAME": "N",
+                            "CHOSEN_NAME_1": "hN"
+                          },
+                          "inputs": {
+                            "SOURCE": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "cau ε hε"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_use",
+                              "inputs": {
+                                "ARG": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "N"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_intro",
+                                  "fields": {
+                                    "NAME": "n",
+                                    "NAME_1": "hn"
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_specialize",
+                                      "inputs": {
+                                        "HYP": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "hN"
+                                            }
+                                          }
+                                        },
+                                        "ARG": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "n"
+                                            }
+                                          }
+                                        },
+                                        "ARG1": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "hn"
+                                            }
+                                          }
+                                        },
+                                        "ARG2": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "n+1"
+                                            }
+                                          }
+                                        },
+                                        "ARG3": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "by bound"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_at",
+                                          "inputs": {
+                                            "HYP": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "hN"
+                                                }
+                                              }
+                                            },
+                                            "BODY": {
+                                              "block": {
+                                                "type": "tactic_change",
+                                                "inputs": {
+                                                  "ARG": {
+                                                    "block": {
+                                                      "type": "prop",
+                                                      "fields": {
+                                                        "PROP_NAME": "|∑ k ∈ range (n+1), a k - ∑ k ∈ range n, a k| < ε"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_rewrite_at",
+                                              "inputs": {
+                                                "REWRITE_SOURCE": {
+                                                  "block": {
+                                                    "type": "prop",
+                                                    "fields": {
+                                                      "PROP_NAME": "show ∑ k ∈ range (n+1), a k = ∑ k ∈ range n, a k + a n by apply sum_range_succ"
+                                                    }
+                                                  }
+                                                },
+                                                "REWRITE_TARGET": {
+                                                  "block": {
+                                                    "type": "prop",
+                                                    "fields": {
+                                                      "PROP_NAME": "hN"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_rewrite_at",
+                                                  "inputs": {
+                                                    "REWRITE_SOURCE": {
+                                                      "block": {
+                                                        "type": "prop",
+                                                        "fields": {
+                                                          "PROP_NAME": "show ∑ k ∈ range n, a k + a n - ∑ k ∈ range n, a k = a n by ring_nf"
+                                                        }
+                                                      }
+                                                    },
+                                                    "REWRITE_TARGET": {
+                                                      "block": {
+                                                        "type": "prop",
+                                                        "fields": {
+                                                          "PROP_NAME": "hN"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_rewrite",
+                                                      "fields": {},
+                                                      "inputs": {
+                                                        "REWRITE_SOURCE": {
+                                                          "block": {
+                                                            "type": "prop",
+                                                            "fields": {
+                                                              "PROP_NAME": "show a n - 0 = a n by ring_nf"
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "tactic_apply",
+                                                          "inputs": {
+                                                            "ARG": {
+                                                              "block": {
+                                                                "type": "prop",
+                                                                "fields": {
+                                                                  "PROP_NAME": "hN"
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

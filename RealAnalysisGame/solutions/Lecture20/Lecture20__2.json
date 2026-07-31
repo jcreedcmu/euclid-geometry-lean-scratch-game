@@ -1,0 +1,273 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "Lecture20_2",
+          "THEOREM_DECLARATION": ":\n    FunContAt (fun x ↦ x^2 - 1) 2"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_intro",
+              "fields": {
+                "NAME": "ε",
+                "NAME_1": "hε"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_use",
+                  "inputs": {
+                    "ARG": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "min 1 (ε / 5)"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_split_ands",
+                      "next": {
+                        "block": {
+                          "type": "tactic_bound",
+                          "next": {
+                            "block": {
+                              "type": "tactic_intro",
+                              "fields": {
+                                "NAME": "x",
+                                "NAME_1": "hx"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_change",
+                                  "inputs": {
+                                    "ARG": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "|x ^ 2 - 1 - (2 ^ 2 - 1)| < ε"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_rewrite",
+                                      "fields": {},
+                                      "inputs": {
+                                        "REWRITE_SOURCE": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "show x ^ 2 - 1 - (2 ^ 2 - 1) = (x + 2) * (x - 2) by ring_nf"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_rewrite",
+                                          "fields": {},
+                                          "inputs": {
+                                            "REWRITE_SOURCE": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "show |(x + 2) * (x - 2)| = |(x + 2)| * |(x - 2)| by bound"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_have",
+                                              "fields": {
+                                                "NAME": "f1",
+                                                "TYPE": "min 1 (ε / 5) ≤ 1"
+                                              },
+                                              "inputs": {
+                                                "PROOF": {
+                                                  "block": {
+                                                    "type": "tactic_bound"
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_have",
+                                                  "fields": {
+                                                    "NAME": "f2",
+                                                    "TYPE": "min 1 (ε / 5) ≤ ε / 5"
+                                                  },
+                                                  "inputs": {
+                                                    "PROOF": {
+                                                      "block": {
+                                                        "type": "tactic_bound"
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_have",
+                                                      "fields": {
+                                                        "NAME": "hx'",
+                                                        "TYPE": "|x - 2| < 1"
+                                                      },
+                                                      "inputs": {
+                                                        "PROOF": {
+                                                          "block": {
+                                                            "type": "tactic_bound"
+                                                          }
+                                                        }
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "tactic_have",
+                                                          "fields": {
+                                                            "NAME": "hx''",
+                                                            "TYPE": "|x + 2| < 5"
+                                                          },
+                                                          "inputs": {
+                                                            "PROOF": {
+                                                              "block": {
+                                                                "type": "tactic_other",
+                                                                "fields": {
+                                                                  "PROP_NAME": "rewrite [abs_lt] at hx' ⊢"
+                                                                },
+                                                                "next": {
+                                                                  "block": {
+                                                                    "type": "tactic_split_ands",
+                                                                    "next": {
+                                                                      "block": {
+                                                                        "type": "tactic_other",
+                                                                        "fields": {
+                                                                          "PROP_NAME": "linarith [hx']"
+                                                                        },
+                                                                        "next": {
+                                                                          "block": {
+                                                                            "type": "tactic_other",
+                                                                            "fields": {
+                                                                              "PROP_NAME": "linarith [hx']"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          },
+                                                          "next": {
+                                                            "block": {
+                                                              "type": "tactic_have",
+                                                              "fields": {
+                                                                "NAME": "hx'''",
+                                                                "TYPE": "|x - 2| < ε / 5"
+                                                              },
+                                                              "inputs": {
+                                                                "PROOF": {
+                                                                  "block": {
+                                                                    "type": "tactic_bound"
+                                                                  }
+                                                                }
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "tactic_have",
+                                                                  "fields": {
+                                                                    "NAME": "f3",
+                                                                    "TYPE": "|(x + 2)| * |(x - 2)| ≤ 5 * |(x - 2)|"
+                                                                  },
+                                                                  "inputs": {
+                                                                    "PROOF": {
+                                                                      "block": {
+                                                                        "type": "tactic_bound"
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "tactic_have",
+                                                                      "fields": {
+                                                                        "NAME": "f4",
+                                                                        "TYPE": "5 * |(x - 2)| < 5 * ε / 5"
+                                                                      },
+                                                                      "inputs": {
+                                                                        "PROOF": {
+                                                                          "block": {
+                                                                            "type": "tactic_bound"
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "tactic_rewrite_at",
+                                                                          "inputs": {
+                                                                            "REWRITE_SOURCE": {
+                                                                              "block": {
+                                                                                "type": "prop",
+                                                                                "fields": {
+                                                                                  "PROP_NAME": "show 5 * ε / 5 = ε by bound"
+                                                                                }
+                                                                              }
+                                                                            },
+                                                                            "REWRITE_TARGET": {
+                                                                              "block": {
+                                                                                "type": "prop",
+                                                                                "fields": {
+                                                                                  "PROP_NAME": "f4"
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "next": {
+                                                                            "block": {
+                                                                              "type": "tactic_other",
+                                                                              "fields": {
+                                                                                "PROP_NAME": "linarith [f3, f4]"
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

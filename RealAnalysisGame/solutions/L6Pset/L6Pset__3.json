@@ -1,0 +1,168 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "L6Pset_3",
+          "THEOREM_DECLARATION": "(a : ℕ → ℝ) (ha : SeqLim a 5)\n  : ∃ N, ∀ n ≥ N, 0 < a n"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_have",
+              "fields": {
+                "NAME": "f0",
+                "TYPE": "(0 : ℝ) < 5"
+              },
+              "inputs": {
+                "PROOF": {
+                  "block": {
+                    "type": "tactic_norm_num"
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_specialize",
+                  "inputs": {
+                    "HYP": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "ha"
+                        }
+                      }
+                    },
+                    "ARG": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "5"
+                        }
+                      }
+                    },
+                    "ARG1": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "f0"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_choose",
+                      "fields": {
+                        "CHOSEN_NAME": "N",
+                        "CHOSEN_NAME_1": "hN"
+                      },
+                      "inputs": {
+                        "SOURCE": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "ha"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_use",
+                          "inputs": {
+                            "ARG": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "N"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_intro",
+                              "fields": {
+                                "NAME": "n",
+                                "NAME_1": "hn"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_specialize",
+                                  "inputs": {
+                                    "HYP": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "hN"
+                                        }
+                                      }
+                                    },
+                                    "ARG": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "n"
+                                        }
+                                      }
+                                    },
+                                    "ARG1": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "hn"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_rewrite_at",
+                                      "inputs": {
+                                        "REWRITE_SOURCE": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "abs_lt"
+                                            }
+                                          }
+                                        },
+                                        "REWRITE_TARGET": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "hN"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_other",
+                                          "fields": {
+                                            "PROP_NAME": "linarith [hN.1]"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

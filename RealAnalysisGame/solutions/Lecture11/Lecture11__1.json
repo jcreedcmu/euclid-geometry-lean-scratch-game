@@ -1,0 +1,217 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "IsCauchy_of_SeqConv",
+          "THEOREM_DECLARATION": "{a : ℕ → ℝ} (ha : SeqConv a)\n    : IsCauchy a"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_choose",
+              "fields": {
+                "CHOSEN_NAME": "L",
+                "CHOSEN_NAME_1": "hL"
+              },
+              "inputs": {
+                "SOURCE": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "ha"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_intro",
+                  "fields": {
+                    "NAME": "ε",
+                    "NAME_1": "hε"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_choose",
+                      "fields": {
+                        "CHOSEN_NAME": "N",
+                        "CHOSEN_NAME_1": "hN"
+                      },
+                      "inputs": {
+                        "SOURCE": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "hL (ε / 2) (by bound)"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_use",
+                          "inputs": {
+                            "ARG": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "N"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_intro",
+                              "fields": {
+                                "NAME": "n",
+                                "NAME_1": "hn",
+                                "NAME_2": "m",
+                                "NAME_3": "hm"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_have",
+                                  "fields": {
+                                    "NAME": "hn'",
+                                    "TYPE": "|a n - L| < ε / 2"
+                                  },
+                                  "inputs": {
+                                    "PROOF": {
+                                      "block": {
+                                        "type": "tactic_apply",
+                                        "inputs": {
+                                          "ARG": {
+                                            "block": {
+                                              "type": "prop",
+                                              "fields": {
+                                                "PROP_NAME": "hN n hn"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_have",
+                                      "fields": {
+                                        "NAME": "hm'",
+                                        "TYPE": "|a m - L| < ε / 2"
+                                      },
+                                      "inputs": {
+                                        "PROOF": {
+                                          "block": {
+                                            "type": "tactic_apply",
+                                            "inputs": {
+                                              "ARG": {
+                                                "block": {
+                                                  "type": "prop",
+                                                  "fields": {
+                                                    "PROP_NAME": "hN m (by bound)"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_rewrite",
+                                          "fields": {},
+                                          "inputs": {
+                                            "REWRITE_SOURCE": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "(by ring_nf : |a m - a n| = |(a m - L) + (L - a n)|)"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_have",
+                                              "fields": {
+                                                "NAME": "f1",
+                                                "TYPE": "|(a m - L) + (L - a n)| ≤ |a m - L| + |L - a n|"
+                                              },
+                                              "inputs": {
+                                                "PROOF": {
+                                                  "block": {
+                                                    "type": "tactic_apply",
+                                                    "inputs": {
+                                                      "ARG": {
+                                                        "block": {
+                                                          "type": "prop",
+                                                          "fields": {
+                                                            "PROP_NAME": "abs_add_le"
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_have",
+                                                  "fields": {
+                                                    "NAME": "f2",
+                                                    "TYPE": "|L - a n| = |a n - L|"
+                                                  },
+                                                  "inputs": {
+                                                    "PROOF": {
+                                                      "block": {
+                                                        "type": "tactic_apply",
+                                                        "inputs": {
+                                                          "ARG": {
+                                                            "block": {
+                                                              "type": "prop",
+                                                              "fields": {
+                                                                "PROP_NAME": "abs_sub_comm"
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_other",
+                                                      "fields": {
+                                                        "PROP_NAME": "linarith [f1, f2, hn', hm']"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

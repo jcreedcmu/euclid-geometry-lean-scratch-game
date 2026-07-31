@@ -1,0 +1,117 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "Pset8Ex1",
+          "THEOREM_DECLARATION": "(n : ℕ) : 2 * n + 9 ≤ 2 ^ (n + 4)"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_other",
+              "fields": {
+                "PROP_NAME": "induction' n with n hn"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_norm_num",
+                  "next": {
+                    "block": {
+                      "type": "tactic_have",
+                      "fields": {
+                        "NAME": "f1",
+                        "TYPE": "2 * (n + 1) + 9 = (2 * n + 9) + 2"
+                      },
+                      "inputs": {
+                        "PROOF": {
+                          "block": {
+                            "type": "tactic_ring_nf"
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_rewrite",
+                          "fields": {},
+                          "inputs": {
+                            "REWRITE_SOURCE": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "f1"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_have",
+                              "fields": {
+                                "NAME": "f2",
+                                "TYPE": "2 ^ (n + 1 + 4) = 2 ^ (n + 4) * 2"
+                              },
+                              "inputs": {
+                                "PROOF": {
+                                  "block": {
+                                    "type": "tactic_ring_nf"
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_rewrite",
+                                  "fields": {},
+                                  "inputs": {
+                                    "REWRITE_SOURCE": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "f2"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_have",
+                                      "fields": {
+                                        "NAME": "f3",
+                                        "TYPE": "2 ≤ 2 * n + 9"
+                                      },
+                                      "inputs": {
+                                        "PROOF": {
+                                          "block": {
+                                            "type": "tactic_bound"
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_other",
+                                          "fields": {
+                                            "PROP_NAME": "linarith [f3, hn]"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

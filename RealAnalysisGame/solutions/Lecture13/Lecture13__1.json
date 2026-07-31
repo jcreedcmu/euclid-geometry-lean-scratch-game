@@ -1,0 +1,421 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "MonotoneSubseq_of_BddPeaks",
+          "THEOREM_DECLARATION": "{X : Type*} [NormedField X] [LinearOrder X] [IsStrictOrderedRing X] [FloorSemiring X] (a : ℕ → X) (ha : ¬ UnBddPeaks a) : ∃ σ, Subseq σ ∧ Monotone (a ∘ σ)"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_at",
+              "inputs": {
+                "HYP": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "ha"
+                    }
+                  }
+                },
+                "BODY": {
+                  "block": {
+                    "type": "tactic_change",
+                    "inputs": {
+                      "ARG": {
+                        "block": {
+                          "type": "prop",
+                          "fields": {
+                            "PROP_NAME": "¬ (∀ k, ∃ n > k, ∀ m > n, a m ≤ a n)"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_at",
+                  "inputs": {
+                    "HYP": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "ha"
+                        }
+                      }
+                    },
+                    "BODY": {
+                      "block": {
+                        "type": "tactic_push_neg"
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_choose",
+                      "fields": {
+                        "CHOSEN_NAME": "k",
+                        "CHOSEN_NAME_1": "hk"
+                      },
+                      "inputs": {
+                        "SOURCE": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "ha"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_choose",
+                          "fields": {
+                            "CHOSEN_NAME": "τ",
+                            "CHOSEN_NAME_1": "τ_gt",
+                            "CHOSEN_NAME_2": "hτ"
+                          },
+                          "inputs": {
+                            "SOURCE": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "hk"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_let",
+                              "fields": {
+                                "NAME": "τ' : ℕ → ℕ"
+                              },
+                              "inputs": {
+                                "VALUE": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "fun n => if h : n ≤ k then n + 1 else τ n (lt_of_not_ge h)"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_have",
+                                  "fields": {
+                                    "NAME": "τ'_eq",
+                                    "TYPE": "∀ n, τ' n = if h : n ≤ k then n + 1 else τ n (lt_of_not_ge h)"
+                                  },
+                                  "inputs": {
+                                    "PROOF": {
+                                      "block": {
+                                        "type": "tactic_other",
+                                        "fields": {
+                                          "PROP_NAME": "intro n; rfl"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_have",
+                                      "fields": {
+                                        "NAME": "τ'_gt",
+                                        "TYPE": "∀ n, n < τ' n"
+                                      },
+                                      "inputs": {
+                                        "PROOF": {
+                                          "block": {
+                                            "type": "tactic_other",
+                                            "fields": {
+                                              "PROP_NAME": "intro n; by_cases hn : n ≤ k; rewrite [τ'_eq]; bound; rewrite [τ'_eq]; bound"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_let",
+                                          "fields": {
+                                            "NAME": "σ : ℕ → ℕ"
+                                          },
+                                          "inputs": {
+                                            "VALUE": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "fun n ↦ τ'^[n] (k+1)"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_have",
+                                              "fields": {
+                                                "NAME": "σ_eq",
+                                                "TYPE": "∀ n, σ n = τ'^[n] (k+1)"
+                                              },
+                                              "inputs": {
+                                                "PROOF": {
+                                                  "block": {
+                                                    "type": "tactic_other",
+                                                    "fields": {
+                                                      "PROP_NAME": "intro n; rfl"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_have",
+                                                  "fields": {
+                                                    "NAME": "hσ",
+                                                    "TYPE": "∀ n, k < σ n"
+                                                  },
+                                                  "inputs": {
+                                                    "PROOF": {
+                                                      "block": {
+                                                        "type": "tactic_other",
+                                                        "fields": {
+                                                          "PROP_NAME": "intro n; induction' n with n hn; rewrite [σ_eq]; bound; rewrite [σ_eq]; rewrite [← show τ' (τ'^[n] (k + 1)) = τ'^[n + 1] (k + 1) by apply succ_iterate]; rewrite [← σ_eq]; specialize τ'_gt (σ n); linarith [τ'_gt, hn]"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_use",
+                                                      "inputs": {
+                                                        "ARG": {
+                                                          "block": {
+                                                            "type": "prop",
+                                                            "fields": {
+                                                              "PROP_NAME": "σ"
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "tactic_split_ands",
+                                                          "next": {
+                                                            "block": {
+                                                              "type": "tactic_apply",
+                                                              "inputs": {
+                                                                "ARG": {
+                                                                  "block": {
+                                                                    "type": "prop",
+                                                                    "fields": {
+                                                                      "PROP_NAME": "Subseq_of_Iterate"
+                                                                    }
+                                                                  }
+                                                                }
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "tactic_apply",
+                                                                  "inputs": {
+                                                                    "ARG": {
+                                                                      "block": {
+                                                                        "type": "prop",
+                                                                        "fields": {
+                                                                          "PROP_NAME": "τ'_gt"
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "tactic_apply",
+                                                                      "inputs": {
+                                                                        "ARG": {
+                                                                          "block": {
+                                                                            "type": "prop",
+                                                                            "fields": {
+                                                                              "PROP_NAME": "Monotone_of_succ"
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "tactic_intro",
+                                                                          "fields": {
+                                                                            "NAME": "n"
+                                                                          },
+                                                                          "next": {
+                                                                            "block": {
+                                                                              "type": "tactic_specialize",
+                                                                              "inputs": {
+                                                                                "HYP": {
+                                                                                  "block": {
+                                                                                    "type": "prop",
+                                                                                    "fields": {
+                                                                                      "PROP_NAME": "hσ"
+                                                                                    }
+                                                                                  }
+                                                                                },
+                                                                                "ARG": {
+                                                                                  "block": {
+                                                                                    "type": "prop",
+                                                                                    "fields": {
+                                                                                      "PROP_NAME": "n"
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              },
+                                                                              "next": {
+                                                                                "block": {
+                                                                                  "type": "tactic_specialize",
+                                                                                  "inputs": {
+                                                                                    "HYP": {
+                                                                                      "block": {
+                                                                                        "type": "prop",
+                                                                                        "fields": {
+                                                                                          "PROP_NAME": "hτ"
+                                                                                        }
+                                                                                      }
+                                                                                    },
+                                                                                    "ARG": {
+                                                                                      "block": {
+                                                                                        "type": "prop",
+                                                                                        "fields": {
+                                                                                          "PROP_NAME": "σ n"
+                                                                                        }
+                                                                                      }
+                                                                                    },
+                                                                                    "ARG1": {
+                                                                                      "block": {
+                                                                                        "type": "prop",
+                                                                                        "fields": {
+                                                                                          "PROP_NAME": "hσ"
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  },
+                                                                                  "next": {
+                                                                                    "block": {
+                                                                                      "type": "tactic_other",
+                                                                                      "fields": {
+                                                                                        "PROP_NAME": "change a (σ n) ≤ a (σ (n + 1))"
+                                                                                      },
+                                                                                      "next": {
+                                                                                        "block": {
+                                                                                          "type": "tactic_rewrite",
+                                                                                          "fields": {},
+                                                                                          "inputs": {
+                                                                                            "REWRITE_SOURCE": {
+                                                                                              "block": {
+                                                                                                "type": "prop",
+                                                                                                "fields": {
+                                                                                                  "PROP_NAME": "show σ (n + 1) = τ'^[n+1] (k + 1) by apply σ_eq"
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          },
+                                                                                          "next": {
+                                                                                            "block": {
+                                                                                              "type": "tactic_rewrite",
+                                                                                              "fields": {},
+                                                                                              "inputs": {
+                                                                                                "REWRITE_SOURCE": {
+                                                                                                  "block": {
+                                                                                                    "type": "prop",
+                                                                                                    "fields": {
+                                                                                                      "PROP_NAME": "← show τ' (τ'^[n] (k + 1)) = τ'^[n + 1] (k + 1) by apply succ_iterate"
+                                                                                                    }
+                                                                                                  }
+                                                                                                }
+                                                                                              },
+                                                                                              "next": {
+                                                                                                "block": {
+                                                                                                  "type": "tactic_rewrite",
+                                                                                                  "fields": {},
+                                                                                                  "inputs": {
+                                                                                                    "REWRITE_SOURCE": {
+                                                                                                      "block": {
+                                                                                                        "type": "prop",
+                                                                                                        "fields": {
+                                                                                                          "PROP_NAME": "← show σ (n) = τ'^[n] (k + 1) by apply σ_eq"
+                                                                                                        }
+                                                                                                      }
+                                                                                                    }
+                                                                                                  },
+                                                                                                  "next": {
+                                                                                                    "block": {
+                                                                                                      "type": "tactic_rewrite",
+                                                                                                      "fields": {},
+                                                                                                      "inputs": {
+                                                                                                        "REWRITE_SOURCE": {
+                                                                                                          "block": {
+                                                                                                            "type": "prop",
+                                                                                                            "fields": {
+                                                                                                              "PROP_NAME": "τ'_eq"
+                                                                                                            }
+                                                                                                          }
+                                                                                                        }
+                                                                                                      },
+                                                                                                      "next": {
+                                                                                                        "block": {
+                                                                                                          "type": "tactic_bound"
+                                                                                                        }
+                                                                                                      }
+                                                                                                    }
+                                                                                                  }
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          }
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

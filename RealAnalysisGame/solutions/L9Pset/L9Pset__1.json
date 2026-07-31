@@ -1,0 +1,280 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "Bdd_of_Conv",
+          "THEOREM_DECLARATION": "(a : ℕ → ℝ) (L : ℝ) (ha : SeqLim a L) :\n    SeqBdd a"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_by_cases",
+              "fields": {
+                "NAME": "hL"
+              },
+              "inputs": {
+                "PROP": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "L = 0"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_rewrite_at",
+                  "inputs": {
+                    "REWRITE_SOURCE": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "hL"
+                        }
+                      }
+                    },
+                    "REWRITE_TARGET": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "ha"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_choose",
+                      "fields": {
+                        "CHOSEN_NAME": "N",
+                        "CHOSEN_NAME_1": "hN"
+                      },
+                      "inputs": {
+                        "SOURCE": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "ha 1 (by norm_num)"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_have",
+                          "fields": {
+                            "NAME": "f1",
+                            "TYPE": "0 ≤ ∑ k ∈ range N, |a k|"
+                          },
+                          "inputs": {
+                            "PROOF": {
+                              "block": {
+                                "type": "tactic_apply",
+                                "inputs": {
+                                  "ARG": {
+                                    "block": {
+                                      "type": "prop",
+                                      "fields": {
+                                        "PROP_NAME": "sum_nonneg (by bound)"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_use",
+                              "inputs": {
+                                "ARG": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "1 + ∑ k ∈ range N, |a k|"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_split_ands",
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_other",
+                                      "fields": {
+                                        "PROP_NAME": "linarith[f1]"
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_intro",
+                                          "fields": {
+                                            "NAME": "n"
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_by_cases",
+                                              "fields": {
+                                                "NAME": "hn"
+                                              },
+                                              "inputs": {
+                                                "PROP": {
+                                                  "block": {
+                                                    "type": "prop",
+                                                    "fields": {
+                                                      "PROP_NAME": "n < N"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_have",
+                                                  "fields": {
+                                                    "NAME": "f2",
+                                                    "TYPE": "|a n| ≤ ∑ k ∈ range N, |a k|"
+                                                  },
+                                                  "inputs": {
+                                                    "PROOF": {
+                                                      "block": {
+                                                        "type": "tactic_apply",
+                                                        "inputs": {
+                                                          "ARG": {
+                                                            "block": {
+                                                              "type": "prop",
+                                                              "fields": {
+                                                                "PROP_NAME": "TermLeSum a N n hn"
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_other",
+                                                      "fields": {
+                                                        "PROP_NAME": "linarith [f2]"
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "tactic_have",
+                                                          "fields": {
+                                                            "NAME": "hn'",
+                                                            "TYPE": "N ≤ n"
+                                                          },
+                                                          "inputs": {
+                                                            "PROOF": {
+                                                              "block": {
+                                                                "type": "tactic_bound"
+                                                              }
+                                                            }
+                                                          },
+                                                          "next": {
+                                                            "block": {
+                                                              "type": "tactic_specialize",
+                                                              "inputs": {
+                                                                "HYP": {
+                                                                  "block": {
+                                                                    "type": "prop",
+                                                                    "fields": {
+                                                                      "PROP_NAME": "hN"
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "ARG": {
+                                                                  "block": {
+                                                                    "type": "prop",
+                                                                    "fields": {
+                                                                      "PROP_NAME": "n"
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "ARG1": {
+                                                                  "block": {
+                                                                    "type": "prop",
+                                                                    "fields": {
+                                                                      "PROP_NAME": "hn'"
+                                                                    }
+                                                                  }
+                                                                }
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "tactic_at",
+                                                                  "inputs": {
+                                                                    "HYP": {
+                                                                      "block": {
+                                                                        "type": "prop",
+                                                                        "fields": {
+                                                                          "PROP_NAME": "hN"
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    "BODY": {
+                                                                      "block": {
+                                                                        "type": "tactic_ring_nf"
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "tactic_other",
+                                                                      "fields": {
+                                                                        "PROP_NAME": "linarith [hN, f1]"
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "tactic_apply",
+                                                                          "inputs": {
+                                                                            "ARG": {
+                                                                              "block": {
+                                                                                "type": "prop",
+                                                                                "fields": {
+                                                                                  "PROP_NAME": "Bdd_of_ConvNonzero a L ha hL"
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

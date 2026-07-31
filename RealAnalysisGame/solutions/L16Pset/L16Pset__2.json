@@ -1,0 +1,146 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "SeriesConstMul",
+          "THEOREM_DECLARATION": "(a b : ℕ → ℝ) (c : ℝ) (hb : ∀ n, b n = c * a n) : ∀ n, Series b n = c * Series a n"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_intro",
+              "fields": {
+                "NAME": "n"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_other",
+                  "fields": {
+                    "PROP_NAME": "induction' n with n hn"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_other",
+                      "fields": {
+                        "PROP_NAME": "change ∑ k ∈ range 0, b k = c * ∑ k ∈ range 0, a k"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_bound",
+                          "next": {
+                            "block": {
+                              "type": "tactic_other",
+                              "fields": {
+                                "PROP_NAME": "change ∑ k ∈ range (n+1), b k = c * ∑ k ∈ range (n+1), a k"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_rewrite",
+                                  "fields": {},
+                                  "inputs": {
+                                    "REWRITE_SOURCE": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "sum_range_succ"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_rewrite",
+                                      "fields": {},
+                                      "inputs": {
+                                        "REWRITE_SOURCE": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "sum_range_succ"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_rewrite",
+                                          "fields": {},
+                                          "inputs": {
+                                            "REWRITE_SOURCE": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "show c * (∑ x ∈ range n, a x + a n) = c * (∑ x ∈ range n, a x) + c * a n by ring_nf"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_other",
+                                              "fields": {
+                                                "PROP_NAME": "change Series b n + b n = c * Series a n + c * a n"
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_rewrite",
+                                                  "fields": {},
+                                                  "inputs": {
+                                                    "REWRITE_SOURCE": {
+                                                      "block": {
+                                                        "type": "prop",
+                                                        "fields": {
+                                                          "PROP_NAME": "hn"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_rewrite",
+                                                      "fields": {},
+                                                      "inputs": {
+                                                        "REWRITE_SOURCE": {
+                                                          "block": {
+                                                            "type": "prop",
+                                                            "fields": {
+                                                              "PROP_NAME": "hb"
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "tactic_ring_nf"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

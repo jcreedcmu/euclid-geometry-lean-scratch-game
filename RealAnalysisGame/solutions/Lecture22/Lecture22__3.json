@@ -1,0 +1,424 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "Lecture22_3",
+          "THEOREM_DECLARATION": "{a b : ℝ} (hab : a < b) :\n    IntegrableOn (fun x ↦ x) a b"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_use",
+              "inputs": {
+                "ARG": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "(b^2-a^2)/2"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_intro",
+                  "fields": {
+                    "NAME": "ε",
+                    "NAME_1": "hε"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_have",
+                      "fields": {
+                        "NAME": "bnd",
+                        "TYPE": "0 < 2 * ε / (b - a) ^ 2"
+                      },
+                      "inputs": {
+                        "PROOF": {
+                          "block": {
+                            "type": "tactic_bound"
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_have",
+                          "fields": {
+                            "NAME": "bndinv",
+                            "TYPE": "0 < 1 / (2 * ε / (b - a) ^ 2)"
+                          },
+                          "inputs": {
+                            "PROOF": {
+                              "block": {
+                                "type": "tactic_bound"
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_choose",
+                              "fields": {
+                                "CHOSEN_NAME": "N",
+                                "CHOSEN_NAME_1": "hN"
+                              },
+                              "inputs": {
+                                "SOURCE": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "ArchProp bnd"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_use",
+                                  "inputs": {
+                                    "ARG": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "N"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_intro",
+                                      "fields": {
+                                        "NAME": "n",
+                                        "NAME_1": "hn"
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_have",
+                                          "fields": {
+                                            "NAME": "hn'",
+                                            "TYPE": "(N : ℝ) ≤ n"
+                                          },
+                                          "inputs": {
+                                            "PROOF": {
+                                              "block": {
+                                                "type": "tactic_exact_mod_cast",
+                                                "inputs": {
+                                                  "ARG": {
+                                                    "block": {
+                                                      "type": "prop",
+                                                      "fields": {
+                                                        "PROP_NAME": "hn"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_have",
+                                              "fields": {
+                                                "NAME": "Npos",
+                                                "TYPE": "(0 : ℝ) < N"
+                                              },
+                                              "inputs": {
+                                                "PROOF": {
+                                                  "block": {
+                                                    "type": "tactic_other",
+                                                    "fields": {
+                                                      "PROP_NAME": "linarith [bndinv, hN]"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_have",
+                                                  "fields": {
+                                                    "NAME": "npos",
+                                                    "TYPE": "(0 : ℝ) < n"
+                                                  },
+                                                  "inputs": {
+                                                    "PROOF": {
+                                                      "block": {
+                                                        "type": "tactic_other",
+                                                        "fields": {
+                                                          "PROP_NAME": "linarith [Npos, hn']"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_have",
+                                                      "fields": {
+                                                        "NAME": "f1",
+                                                        "TYPE": "(fun N => RiemannSum (fun x => x) a b N) n - (b ^ 2 - a ^ 2) / 2  = (b-a)^2 / (2 * n)"
+                                                      },
+                                                      "inputs": {
+                                                        "PROOF": {
+                                                          "block": {
+                                                            "type": "tactic_other",
+                                                            "fields": {
+                                                              "PROP_NAME": "change ((b - a) / n * (∑ i ∈ range n, (a + (i + 1) * (b - a) / n))) - (b ^ 2 - a ^ 2) / 2  = _"
+                                                            },
+                                                            "next": {
+                                                              "block": {
+                                                                "type": "tactic_rewrite",
+                                                                "fields": {},
+                                                                "inputs": {
+                                                                  "REWRITE_SOURCE": {
+                                                                    "block": {
+                                                                      "type": "prop",
+                                                                      "fields": {
+                                                                        "PROP_NAME": "show ∑ i ∈ range n, (a + (i + 1) * (b - a) / n) = (∑ i ∈ range n, a) + ∑ i ∈ range n, ((i + 1) * (b - a) / n) by apply sum_add_distrib"
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                },
+                                                                "next": {
+                                                                  "block": {
+                                                                    "type": "tactic_rewrite",
+                                                                    "fields": {},
+                                                                    "inputs": {
+                                                                      "REWRITE_SOURCE": {
+                                                                        "block": {
+                                                                          "type": "prop",
+                                                                          "fields": {
+                                                                            "PROP_NAME": "show ∑ i ∈ range n, a = #(range n) • a by apply sum_const"
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    "next": {
+                                                                      "block": {
+                                                                        "type": "tactic_rewrite",
+                                                                        "fields": {},
+                                                                        "inputs": {
+                                                                          "REWRITE_SOURCE": {
+                                                                            "block": {
+                                                                              "type": "prop",
+                                                                              "fields": {
+                                                                                "PROP_NAME": "show #(range n) = n by apply card_range"
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        },
+                                                                        "next": {
+                                                                          "block": {
+                                                                            "type": "tactic_rewrite",
+                                                                            "fields": {},
+                                                                            "inputs": {
+                                                                              "REWRITE_SOURCE": {
+                                                                                "block": {
+                                                                                  "type": "prop",
+                                                                                  "fields": {
+                                                                                    "PROP_NAME": "show ∑ i ∈ range n, ((i + 1) * (b - a) / n) = (∑ i ∈ range n, (i + 1) * (b - a)) / n by rewrite [← sum_div]; rfl"
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            },
+                                                                            "next": {
+                                                                              "block": {
+                                                                                "type": "tactic_rewrite",
+                                                                                "fields": {},
+                                                                                "inputs": {
+                                                                                  "REWRITE_SOURCE": {
+                                                                                    "block": {
+                                                                                      "type": "prop",
+                                                                                      "fields": {
+                                                                                        "PROP_NAME": "show (∑ i ∈ range n, (i + 1) * (b - a)) / n = (∑ i ∈ range n, (i + 1 : ℝ)) * (b - a) / n by rewrite [← sum_mul]; rfl"
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                },
+                                                                                "next": {
+                                                                                  "block": {
+                                                                                    "type": "tactic_rewrite",
+                                                                                    "fields": {},
+                                                                                    "inputs": {
+                                                                                      "REWRITE_SOURCE": {
+                                                                                        "block": {
+                                                                                          "type": "prop",
+                                                                                          "fields": {
+                                                                                            "PROP_NAME": "show ∑ i ∈ range n, ((i : ℝ) + 1) = n * (n + 1) / 2  by apply sum_range_add_one"
+                                                                                          }
+                                                                                        }
+                                                                                      }
+                                                                                    },
+                                                                                    "next": {
+                                                                                      "block": {
+                                                                                        "type": "tactic_field_simp",
+                                                                                        "next": {
+                                                                                          "block": {
+                                                                                            "type": "tactic_ring_nf"
+                                                                                          }
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "tactic_rewrite",
+                                                          "fields": {},
+                                                          "inputs": {
+                                                            "REWRITE_SOURCE": {
+                                                              "block": {
+                                                                "type": "prop",
+                                                                "fields": {
+                                                                  "PROP_NAME": "f1"
+                                                                }
+                                                              }
+                                                            }
+                                                          },
+                                                          "next": {
+                                                            "block": {
+                                                              "type": "tactic_have",
+                                                              "fields": {
+                                                                "NAME": "f2",
+                                                                "TYPE": "0 ≤ (b - a) ^ 2 / (2 * n)"
+                                                              },
+                                                              "inputs": {
+                                                                "PROOF": {
+                                                                  "block": {
+                                                                    "type": "tactic_bound"
+                                                                  }
+                                                                }
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "tactic_rewrite",
+                                                                  "fields": {},
+                                                                  "inputs": {
+                                                                    "REWRITE_SOURCE": {
+                                                                      "block": {
+                                                                        "type": "prop",
+                                                                        "fields": {
+                                                                          "PROP_NAME": "abs_of_nonneg f2"
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "tactic_field_simp",
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "tactic_at",
+                                                                          "inputs": {
+                                                                            "HYP": {
+                                                                              "block": {
+                                                                                "type": "prop",
+                                                                                "fields": {
+                                                                                  "PROP_NAME": "hN"
+                                                                                }
+                                                                              }
+                                                                            },
+                                                                            "BODY": {
+                                                                              "block": {
+                                                                                "type": "tactic_field_simp"
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "next": {
+                                                                            "block": {
+                                                                              "type": "tactic_have",
+                                                                              "fields": {
+                                                                                "NAME": "f3",
+                                                                                "TYPE": "2 * ε * N ≤ 2 * ε * n"
+                                                                              },
+                                                                              "inputs": {
+                                                                                "PROOF": {
+                                                                                  "block": {
+                                                                                    "type": "tactic_bound"
+                                                                                  }
+                                                                                }
+                                                                              },
+                                                                              "next": {
+                                                                                "block": {
+                                                                                  "type": "tactic_rewrite_at",
+                                                                                  "inputs": {
+                                                                                    "REWRITE_SOURCE": {
+                                                                                      "block": {
+                                                                                        "type": "prop",
+                                                                                        "fields": {
+                                                                                          "PROP_NAME": "show 2 * ε * n = 2 * n * ε by ring_nf"
+                                                                                        }
+                                                                                      }
+                                                                                    },
+                                                                                    "REWRITE_TARGET": {
+                                                                                      "block": {
+                                                                                        "type": "prop",
+                                                                                        "fields": {
+                                                                                          "PROP_NAME": "f3"
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  },
+                                                                                  "next": {
+                                                                                    "block": {
+                                                                                      "type": "tactic_other",
+                                                                                      "fields": {
+                                                                                        "PROP_NAME": "linarith [hN, f3]"
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "RealAnalysisStory_2",
+          "THEOREM_DECLARATION": "(x y : ℝ) : x ^ 2 + 2 * y = x ^ 2 + 2 * y"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_refl"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

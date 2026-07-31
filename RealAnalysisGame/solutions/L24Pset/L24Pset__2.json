@@ -1,0 +1,208 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "L24Pset_2",
+          "THEOREM_DECLARATION": ""
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_by_cases",
+              "fields": {
+                "NAME": "hr"
+              },
+              "inputs": {
+                "PROP": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "r > 0"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_intro",
+                  "fields": {
+                    "NAME": "y",
+                    "NAME_1": "hy"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_other",
+                      "fields": {
+                        "PROP_NAME": "simp only [Ball, Set.mem_Ioo] at hy"
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_let",
+                          "fields": {
+                            "NAME": "δ"
+                          },
+                          "inputs": {
+                            "VALUE": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "min (y - (x - r)) ((x + r) - y)"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_other",
+                              "fields": {
+                                "PROP_NAME": "have hδpos : δ > 0 := by apply lt_min <;> linarith [hy]"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_have",
+                                  "fields": {
+                                    "NAME": "δ1",
+                                    "TYPE": "δ ≤ y - (x - r)"
+                                  },
+                                  "inputs": {
+                                    "PROOF": {
+                                      "block": {
+                                        "type": "tactic_bound"
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_have",
+                                      "fields": {
+                                        "NAME": "δ2",
+                                        "TYPE": "δ ≤ (x + r) - y"
+                                      },
+                                      "inputs": {
+                                        "PROOF": {
+                                          "block": {
+                                            "type": "tactic_bound"
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_use",
+                                          "inputs": {
+                                            "ARG": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "δ"
+                                                }
+                                              }
+                                            },
+                                            "ARG1": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "hδpos"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_intro",
+                                              "fields": {
+                                                "NAME": "z",
+                                                "NAME_1": "hz"
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_other",
+                                                  "fields": {
+                                                    "PROP_NAME": "simp only [Ball, Set.mem_Ioo] at hz ⊢"
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_split_ands",
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "tactic_other",
+                                                          "fields": {
+                                                            "PROP_NAME": "linarith [hz.1, δ1]"
+                                                          },
+                                                          "next": {
+                                                            "block": {
+                                                              "type": "tactic_other",
+                                                              "fields": {
+                                                                "PROP_NAME": "linarith [hz.2, δ2]"
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "tactic_other",
+                                                                  "fields": {
+                                                                    "PROP_NAME": "simp only [gt_iff_lt, not_lt] at hr"
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "tactic_intro",
+                                                                      "fields": {
+                                                                        "NAME": "y",
+                                                                        "NAME_1": "hy"
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "tactic_other",
+                                                                          "fields": {
+                                                                            "PROP_NAME": "simp only [Ball, Set.mem_Ioo] at hy"
+                                                                          },
+                                                                          "next": {
+                                                                            "block": {
+                                                                              "type": "tactic_exfalso",
+                                                                              "next": {
+                                                                                "block": {
+                                                                                  "type": "tactic_other",
+                                                                                  "fields": {
+                                                                                    "PROP_NAME": "linarith [hy.1, hy.2, hr]"
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

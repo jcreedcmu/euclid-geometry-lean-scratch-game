@@ -1,0 +1,153 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "IdLeTwoPow",
+          "THEOREM_DECLARATION": "(n : ℕ) : n < 2 ^ n"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_other",
+              "fields": {
+                "PROP_NAME": "induction' n with k hk"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_norm_num",
+                  "next": {
+                    "block": {
+                      "type": "tactic_by_cases",
+                      "fields": {
+                        "NAME": "hk0"
+                      },
+                      "inputs": {
+                        "PROP": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "k = 0"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_rewrite",
+                          "fields": {},
+                          "inputs": {
+                            "REWRITE_SOURCE": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "hk0"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_norm_num",
+                              "next": {
+                                "block": {
+                                  "type": "tactic_have",
+                                  "fields": {
+                                    "NAME": "",
+                                    "TYPE": "1 ≤ k"
+                                  },
+                                  "inputs": {
+                                    "PROOF": {
+                                      "block": {
+                                        "type": "tactic_apply",
+                                        "inputs": {
+                                          "ARG": {
+                                            "block": {
+                                              "type": "prop",
+                                              "fields": {
+                                                "PROP_NAME": "ge_one_of_nonzero hk0"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_have",
+                                      "fields": {
+                                        "NAME": "f1",
+                                        "TYPE": "k + 1 ≤ 2 * k"
+                                      },
+                                      "inputs": {
+                                        "PROOF": {
+                                          "block": {
+                                            "type": "tactic_bound"
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_have",
+                                          "fields": {
+                                            "NAME": "f2",
+                                            "TYPE": "2 * k < 2 * 2 ^ k"
+                                          },
+                                          "inputs": {
+                                            "PROOF": {
+                                              "block": {
+                                                "type": "tactic_other",
+                                                "fields": {
+                                                  "PROP_NAME": "linarith [hk]"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_have",
+                                              "fields": {
+                                                "NAME": "f3",
+                                                "TYPE": "2 * 2 ^ k = 2 ^ (k + 1)"
+                                              },
+                                              "inputs": {
+                                                "PROOF": {
+                                                  "block": {
+                                                    "type": "tactic_ring_nf"
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_other",
+                                                  "fields": {
+                                                    "PROP_NAME": "linarith [f1, f2, f3]"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

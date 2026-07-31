@@ -1,0 +1,309 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "BolzanoWeierstrass",
+          "THEOREM_DECLARATION": "{X : Type*} [NormedField X] [LinearOrder X] [IsStrictOrderedRing X] [FloorSemiring X] (a : ℕ → X) (ha : SeqBdd a) : ∃ σ, Subseq σ ∧ IsCauchy (a ∘ σ)"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_choose",
+              "fields": {
+                "CHOSEN_NAME": "M",
+                "CHOSEN_NAME_1": "Mpos",
+                "CHOSEN_NAME_2": "hM"
+              },
+              "inputs": {
+                "SOURCE": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "ha"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_have",
+                  "fields": {
+                    "NAME": "aBddAbove",
+                    "TYPE": "∀ n, a n ≤ M"
+                  },
+                  "inputs": {
+                    "PROOF": {
+                      "block": {
+                        "type": "tactic_other",
+                        "fields": {
+                          "PROP_NAME": "intro n; specialize hM n; rewrite [abs_le] at hM; apply hM.2"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_have",
+                      "fields": {
+                        "NAME": "aBddBelow",
+                        "TYPE": "∀ n, -M ≤ a n"
+                      },
+                      "inputs": {
+                        "PROOF": {
+                          "block": {
+                            "type": "tactic_other",
+                            "fields": {
+                              "PROP_NAME": "intro n; specialize hM n; rewrite [abs_le] at hM; apply hM.1"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_by_cases",
+                          "fields": {
+                            "NAME": "hPeaks"
+                          },
+                          "inputs": {
+                            "PROP": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "UnBddPeaks a"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_choose",
+                              "fields": {
+                                "CHOSEN_NAME": "σ",
+                                "CHOSEN_NAME_1": "σsubseq",
+                                "CHOSEN_NAME_2": "σanti"
+                              },
+                              "inputs": {
+                                "SOURCE": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "AntitoneSubseq_of_UnBddPeaks a hPeaks"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_use",
+                                  "inputs": {
+                                    "ARG": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "σ"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_split_ands",
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_apply",
+                                          "inputs": {
+                                            "ARG": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "σsubseq"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_apply",
+                                              "inputs": {
+                                                "ARG": {
+                                                  "block": {
+                                                    "type": "prop",
+                                                    "fields": {
+                                                      "PROP_NAME": "IsCauchy_of_AntitoneBdd σanti"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_intro",
+                                                  "fields": {
+                                                    "NAME": "n"
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_other",
+                                                      "fields": {
+                                                        "PROP_NAME": "change -M ≤ a (σ n)"
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "tactic_apply",
+                                                          "inputs": {
+                                                            "ARG": {
+                                                              "block": {
+                                                                "type": "prop",
+                                                                "fields": {
+                                                                  "PROP_NAME": "aBddBelow"
+                                                                }
+                                                              }
+                                                            }
+                                                          },
+                                                          "next": {
+                                                            "block": {
+                                                              "type": "tactic_choose",
+                                                              "fields": {
+                                                                "CHOSEN_NAME": "σ",
+                                                                "CHOSEN_NAME_1": "σsubseq",
+                                                                "CHOSEN_NAME_2": "σmono"
+                                                              },
+                                                              "inputs": {
+                                                                "SOURCE": {
+                                                                  "block": {
+                                                                    "type": "prop",
+                                                                    "fields": {
+                                                                      "PROP_NAME": "MonotoneSubseq_of_BddPeaks a hPeaks"
+                                                                    }
+                                                                  }
+                                                                }
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "tactic_use",
+                                                                  "inputs": {
+                                                                    "ARG": {
+                                                                      "block": {
+                                                                        "type": "prop",
+                                                                        "fields": {
+                                                                          "PROP_NAME": "σ"
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "tactic_split_ands",
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "tactic_apply",
+                                                                          "inputs": {
+                                                                            "ARG": {
+                                                                              "block": {
+                                                                                "type": "prop",
+                                                                                "fields": {
+                                                                                  "PROP_NAME": "σsubseq"
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "next": {
+                                                                            "block": {
+                                                                              "type": "tactic_apply",
+                                                                              "inputs": {
+                                                                                "ARG": {
+                                                                                  "block": {
+                                                                                    "type": "prop",
+                                                                                    "fields": {
+                                                                                      "PROP_NAME": "IsCauchy_of_MonotoneBdd"
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              },
+                                                                              "next": {
+                                                                                "block": {
+                                                                                  "type": "tactic_apply",
+                                                                                  "inputs": {
+                                                                                    "ARG": {
+                                                                                      "block": {
+                                                                                        "type": "prop",
+                                                                                        "fields": {
+                                                                                          "PROP_NAME": "σmono"
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  },
+                                                                                  "next": {
+                                                                                    "block": {
+                                                                                      "type": "tactic_intro",
+                                                                                      "fields": {
+                                                                                        "NAME": "n"
+                                                                                      },
+                                                                                      "next": {
+                                                                                        "block": {
+                                                                                          "type": "tactic_other",
+                                                                                          "fields": {
+                                                                                            "PROP_NAME": "change a (σ n) ≤ M"
+                                                                                          },
+                                                                                          "next": {
+                                                                                            "block": {
+                                                                                              "type": "tactic_apply",
+                                                                                              "inputs": {
+                                                                                                "ARG": {
+                                                                                                  "block": {
+                                                                                                    "type": "prop",
+                                                                                                    "fields": {
+                                                                                                      "PROP_NAME": "aBddAbove"
+                                                                                                    }
+                                                                                                  }
+                                                                                                }
+                                                                                              }
+                                                                                            }
+                                                                                          }
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

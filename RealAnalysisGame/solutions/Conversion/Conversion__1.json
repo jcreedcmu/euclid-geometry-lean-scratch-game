@@ -1,0 +1,37 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "Conversion_1",
+          "THEOREM_DECLARATION": "(a b : ℝ) (h : a = b) : a + a = a + b"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_rewrite",
+              "fields": {},
+              "inputs": {
+                "REWRITE_SOURCE": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "h"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_refl"
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "ProdLim",
+          "THEOREM_DECLARATION": "(a b c : ℕ → ℝ) (L M : ℝ) (ha : SeqLim a L)\n    (hb : SeqLim b M) (hc : ∀ n, c n = a n * b n):\n    SeqLim c (L * M)"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_by_cases",
+              "fields": {
+                "NAME": "hL"
+              },
+              "inputs": {
+                "PROP": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "L = 0"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_rewrite_at",
+                  "inputs": {
+                    "REWRITE_SOURCE": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "hL"
+                        }
+                      }
+                    },
+                    "REWRITE_TARGET": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "ha ⊢"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_rewrite",
+                      "fields": {},
+                      "inputs": {
+                        "REWRITE_SOURCE": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "(by ring_nf : 0 * M = 0)"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_have",
+                          "fields": {
+                            "NAME": "f",
+                            "TYPE": "SeqBdd b"
+                          },
+                          "inputs": {
+                            "PROOF": {
+                              "block": {
+                                "type": "tactic_apply",
+                                "inputs": {
+                                  "ARG": {
+                                    "block": {
+                                      "type": "prop",
+                                      "fields": {
+                                        "PROP_NAME": "Bdd_of_Conv b M hb"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_apply",
+                              "inputs": {
+                                "ARG": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "LimZeroTimesBdd a b c ha f hc"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_by_cases",
+                                  "fields": {
+                                    "NAME": "hM"
+                                  },
+                                  "inputs": {
+                                    "PROP": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "M = 0"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_have",
+                                      "fields": {
+                                        "NAME": "f",
+                                        "TYPE": "SeqBdd a"
+                                      },
+                                      "inputs": {
+                                        "PROOF": {
+                                          "block": {
+                                            "type": "tactic_apply",
+                                            "inputs": {
+                                              "ARG": {
+                                                "block": {
+                                                  "type": "prop",
+                                                  "fields": {
+                                                    "PROP_NAME": "Bdd_of_Conv a L ha"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_rewrite_at",
+                                          "inputs": {
+                                            "REWRITE_SOURCE": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "hM"
+                                                }
+                                              }
+                                            },
+                                            "REWRITE_TARGET": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "hb ⊢"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_rewrite",
+                                              "fields": {},
+                                              "inputs": {
+                                                "REWRITE_SOURCE": {
+                                                  "block": {
+                                                    "type": "prop",
+                                                    "fields": {
+                                                      "PROP_NAME": "(by ring_nf : L * 0 = 0)"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_have",
+                                                  "fields": {
+                                                    "NAME": "hc'",
+                                                    "TYPE": "∀ n, c n = b n * a n"
+                                                  },
+                                                  "inputs": {
+                                                    "PROOF": {
+                                                      "block": {
+                                                        "type": "tactic_other",
+                                                        "fields": {
+                                                          "PROP_NAME": "intro n; rewrite [hc]; ring_nf"
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "tactic_apply",
+                                                      "inputs": {
+                                                        "ARG": {
+                                                          "block": {
+                                                            "type": "prop",
+                                                            "fields": {
+                                                              "PROP_NAME": "LimZeroTimesBdd b a c hb f hc'"
+                                                            }
+                                                          }
+                                                        }
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "tactic_apply",
+                                                          "inputs": {
+                                                            "ARG": {
+                                                              "block": {
+                                                                "type": "prop",
+                                                                "fields": {
+                                                                  "PROP_NAME": "ProdLimNeNe a b c L M hL hM ha hb hc"
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

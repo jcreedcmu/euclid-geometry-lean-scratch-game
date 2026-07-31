@@ -1,0 +1,135 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "Lecture12_4",
+          "THEOREM_DECLARATION": "{X : Type*} [NormedField X] [LinearOrder X] [IsStrictOrderedRing X] (a : ℕ → X) (ha : Monotone a) (ε : X)\n  (εpos : ε > 0)\n  (τ : ℕ → ℕ) (hτ : ∀ n, τ n ≥ n)\n  (σ : ℕ → ℕ) (hσ : ∀ n, σ n ≥ τ n)\n  (hgap : ∀ n, ε ≤ |a (σ n) - a (τ n)|)\n  : ∀ (k : ℕ), k * ε ≤ a (σ^[k] 0) - a 0"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_intro",
+              "fields": {
+                "NAME": "k"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_other",
+                  "fields": {
+                    "PROP_NAME": "induction' k with k hk"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_norm_num",
+                      "next": {
+                        "block": {
+                          "type": "tactic_specialize",
+                          "inputs": {
+                            "HYP": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "hgap"
+                                }
+                              }
+                            },
+                            "ARG": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "σ^[k] 0"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_rewrite_at",
+                              "inputs": {
+                                "REWRITE_SOURCE": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "(show |a (σ (σ^[k] 0)) - a (τ (σ^[k] 0))| = a (σ (σ^[k] 0)) - a (τ (σ^[k] 0)) by apply abs_of_nonneg (by bound))"
+                                    }
+                                  }
+                                },
+                                "REWRITE_TARGET": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "hgap"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_rewrite_at",
+                                  "inputs": {
+                                    "REWRITE_SOURCE": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "show σ (σ^[k] 0) = σ^[k + 1] 0 by apply succ_iterate"
+                                        }
+                                      }
+                                    },
+                                    "REWRITE_TARGET": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "hgap"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_have",
+                                      "fields": {
+                                        "NAME": "f1",
+                                        "TYPE": "0 ≤ a (τ (σ^[k] 0)) - a (σ^[k] 0)"
+                                      },
+                                      "inputs": {
+                                        "PROOF": {
+                                          "block": {
+                                            "type": "tactic_bound"
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_push_cast",
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_other",
+                                              "fields": {
+                                                "PROP_NAME": "linarith [f1, hk, hgap]"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

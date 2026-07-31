@@ -1,0 +1,296 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "Cont_of_UnifConv",
+          "THEOREM_DECLARATION": "(f : ℕ → ℝ → ℝ) (hf : ∀ n, FunCont (f n))\n    (F : ℝ → ℝ) (hfF : UnifConv f F) : FunCont F"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_intro",
+              "fields": {
+                "NAME": "x",
+                "NAME_1": "ε",
+                "NAME_2": "hε"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_choose",
+                  "fields": {
+                    "CHOSEN_NAME": "N",
+                    "CHOSEN_NAME_1": "hN"
+                  },
+                  "inputs": {
+                    "SOURCE": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "hfF (ε / 3) (by bound)"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_choose",
+                      "fields": {
+                        "CHOSEN_NAME": "δ",
+                        "CHOSEN_NAME_1": "hδ₁",
+                        "CHOSEN_NAME_2": "hδ₂"
+                      },
+                      "inputs": {
+                        "SOURCE": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "hf N x (ε / 3) (by bound)"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_use",
+                          "inputs": {
+                            "ARG": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "δ"
+                                }
+                              }
+                            },
+                            "ARG1": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "hδ₁"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_intro",
+                              "fields": {
+                                "NAME": "y",
+                                "NAME_1": "hy"
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_have",
+                                  "fields": {
+                                    "NAME": "h1",
+                                    "TYPE": "|F y - F x| ≤ |f N y - F y| + |f N y - f N x| + |f N x - F x|"
+                                  },
+                                  "inputs": {
+                                    "PROOF": {
+                                      "block": {
+                                        "type": "tactic_rewrite",
+                                        "fields": {},
+                                        "inputs": {
+                                          "REWRITE_SOURCE": {
+                                            "block": {
+                                              "type": "prop",
+                                              "fields": {
+                                                "PROP_NAME": "show F y - F x = (F y - f N y) + ((f N y - f N x) + (f N x - F x)) by ring_nf"
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "tactic_have",
+                                            "fields": {
+                                              "NAME": "f1",
+                                              "TYPE": "|(F y - f N y) + ((f N y - f N x) + (f N x - F x))| ≤ |(F y - f N y)| + |((f N y - f N x) + (f N x - F x))|"
+                                            },
+                                            "inputs": {
+                                              "PROOF": {
+                                                "block": {
+                                                  "type": "tactic_apply",
+                                                  "inputs": {
+                                                    "ARG": {
+                                                      "block": {
+                                                        "type": "prop",
+                                                        "fields": {
+                                                          "PROP_NAME": "abs_add_le"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "tactic_have",
+                                                "fields": {
+                                                  "NAME": "f2",
+                                                  "TYPE": "|((f N y - f N x) + (f N x - F x))| ≤ |f N y - f N x| + |f N x - F x|"
+                                                },
+                                                "inputs": {
+                                                  "PROOF": {
+                                                    "block": {
+                                                      "type": "tactic_apply",
+                                                      "inputs": {
+                                                        "ARG": {
+                                                          "block": {
+                                                            "type": "prop",
+                                                            "fields": {
+                                                              "PROP_NAME": "abs_add_le"
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "tactic_have",
+                                                    "fields": {
+                                                      "NAME": "f3",
+                                                      "TYPE": "|F y - f N y| = |f N y - F y|"
+                                                    },
+                                                    "inputs": {
+                                                      "PROOF": {
+                                                        "block": {
+                                                          "type": "tactic_apply",
+                                                          "inputs": {
+                                                            "ARG": {
+                                                              "block": {
+                                                                "type": "prop",
+                                                                "fields": {
+                                                                  "PROP_NAME": "abs_sub_comm"
+                                                                }
+                                                              }
+                                                            }
+                                                          }
+                                                        }
+                                                      }
+                                                    },
+                                                    "next": {
+                                                      "block": {
+                                                        "type": "tactic_other",
+                                                        "fields": {
+                                                          "PROP_NAME": "linarith [f1, f2, f3]"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_have",
+                                      "fields": {
+                                        "NAME": "h2",
+                                        "TYPE": "|f N y - F y| < ε / 3"
+                                      },
+                                      "inputs": {
+                                        "PROOF": {
+                                          "block": {
+                                            "type": "tactic_apply",
+                                            "inputs": {
+                                              "ARG": {
+                                                "block": {
+                                                  "type": "prop",
+                                                  "fields": {
+                                                    "PROP_NAME": "hN N (by bound) y"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_have",
+                                          "fields": {
+                                            "NAME": "h3",
+                                            "TYPE": "|f N x - F x| < ε / 3"
+                                          },
+                                          "inputs": {
+                                            "PROOF": {
+                                              "block": {
+                                                "type": "tactic_apply",
+                                                "inputs": {
+                                                  "ARG": {
+                                                    "block": {
+                                                      "type": "prop",
+                                                      "fields": {
+                                                        "PROP_NAME": "hN N (by bound) x"
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_have",
+                                              "fields": {
+                                                "NAME": "h4",
+                                                "TYPE": "|f N y - f N x| < ε / 3"
+                                              },
+                                              "inputs": {
+                                                "PROOF": {
+                                                  "block": {
+                                                    "type": "tactic_apply",
+                                                    "inputs": {
+                                                      "ARG": {
+                                                        "block": {
+                                                          "type": "prop",
+                                                          "fields": {
+                                                            "PROP_NAME": "hδ₂ y hy"
+                                                          }
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_other",
+                                                  "fields": {
+                                                    "PROP_NAME": "linarith [h1, h2, h3, h4]"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

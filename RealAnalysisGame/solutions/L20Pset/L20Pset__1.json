@@ -1,0 +1,93 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "L20Pset_1",
+          "THEOREM_DECLARATION": "(f : ℝ → ℝ) (c : ℝ) (hf : FunContAt f c) :\n  FunLimAt f (f c) c"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_intro",
+              "fields": {
+                "NAME": "ε",
+                "NAME_1": "hε"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_choose",
+                  "fields": {
+                    "CHOSEN_NAME": "δ",
+                    "CHOSEN_NAME_1": "δpos",
+                    "CHOSEN_NAME_2": "hδ"
+                  },
+                  "inputs": {
+                    "SOURCE": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "hf ε hε"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_use",
+                      "inputs": {
+                        "ARG": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "δ"
+                            }
+                          }
+                        },
+                        "ARG1": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "δpos"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_intro",
+                          "fields": {
+                            "NAME": "x",
+                            "NAME_1": "_",
+                            "NAME_2": "hx"
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_apply",
+                              "inputs": {
+                                "ARG": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "hδ x hx"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

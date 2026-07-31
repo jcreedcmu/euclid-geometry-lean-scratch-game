@@ -1,0 +1,37 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "RealAnalysisStory_3",
+          "THEOREM_DECLARATION": "(x y : ℝ) (Bob : x = 2) : x + y = 2 + y"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_rewrite",
+              "fields": {},
+              "inputs": {
+                "REWRITE_SOURCE": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "Bob"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_refl"
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

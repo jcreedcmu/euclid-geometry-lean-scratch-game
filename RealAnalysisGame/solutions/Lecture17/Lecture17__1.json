@@ -1,0 +1,105 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "LeibnizSeriesFinite",
+          "THEOREM_DECLARATION": "{a : ℕ → ℝ} (ha : ∀ n, a n = 1 / ((n + 1) * (n + 2))) :\n∀ n, ∑ k ∈ range n, a k = 1 - 1 / (n + 1)"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_intro",
+              "fields": {
+                "NAME": "n"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_other",
+                  "fields": {
+                    "PROP_NAME": "induction' n with m hm"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_bound",
+                      "next": {
+                        "block": {
+                          "type": "tactic_rewrite",
+                          "fields": {},
+                          "inputs": {
+                            "REWRITE_SOURCE": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "show ∑ k ∈ range (m + 1), a k = ∑ k ∈ range m, a k + a m by apply sum_range_succ"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_rewrite",
+                              "fields": {},
+                              "inputs": {
+                                "REWRITE_SOURCE": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "hm"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_rewrite",
+                                  "fields": {},
+                                  "inputs": {
+                                    "REWRITE_SOURCE": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "ha m"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_push_cast",
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_norm_num",
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_field_simp",
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_ring_nf"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

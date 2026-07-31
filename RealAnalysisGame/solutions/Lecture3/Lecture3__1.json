@@ -1,0 +1,57 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "fields": {
+          "THEOREM_NAME": "ArchProp",
+          "THEOREM_DECLARATION": "{ε : ℝ} (hε : 0 < ε) :\n    ∃ (N : ℕ), 1 / ε < N"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_use",
+              "inputs": {
+                "ARG": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "⌈1 / ε⌉₊ + 1"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_have",
+                  "fields": {
+                    "NAME": "fact",
+                    "TYPE": "1 / ε ≤ ⌈1 / ε⌉₊"
+                  },
+                  "inputs": {
+                    "PROOF": {
+                      "block": {
+                        "type": "tactic_bound"
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_push_cast",
+                      "next": {
+                        "block": {
+                          "type": "tactic_bound"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

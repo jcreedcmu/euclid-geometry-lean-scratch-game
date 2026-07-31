@@ -2,7 +2,7 @@
 export default {
   preset: 'ts-jest',
   testEnvironment: 'node',
-  roots: ['<rootDir>/client'],
+  roots: ['<rootDir>/client', '<rootDir>/RealAnalysisGame/test'],
   moduleFileExtensions: ['ts', 'tsx', 'js'],
   testMatch: ['**/*.test.ts', '**/test/**/*.ts'],
   transform: {
