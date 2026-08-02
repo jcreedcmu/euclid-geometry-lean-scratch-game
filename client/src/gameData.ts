@@ -66,6 +66,9 @@ export type LevelDefinition = {
    *  Example: "∃ (N : ℕ), 1 / ε < N" */
   goal?: string;
   permissions?: LevelPermission[];
+  /** The level's number within its world (the `N` in `level__<World>__<N>`).
+   *  Used to look up the authored block solution. */
+  levelNumber?: number;
   /** Markdown introduction shown before the level. */
   introduction?: string;
   /** Markdown conclusion shown after completing the level. */
@@ -161,6 +164,23 @@ const jsonLevelModules = import.meta.glob<LevelDefinition & { index?: number }>(
   { eager: true },
 );
 
+// Authored block solutions, one Blockly workspace per level, keyed by file
+// name "<World>__<N>" to match the emitted `level__<World>__<N>.json` ids.
+const solutionModules = import.meta.glob<{ default: BlocklyState }>(
+  '../../RealAnalysisGame/solutions/*/*.json',
+  { eager: true },
+);
+const solutionsByKey: Record<string, BlocklyState> = {};
+for (const [path, mod] of Object.entries(solutionModules)) {
+  const match = path.match(/([^/]+)\.json$/);
+  if (match && mod) solutionsByKey[match[1]] = mod.default ?? (mod as unknown as BlocklyState);
+}
+
+/** The authored block solution for a level, or undefined if none exists. */
+export function getSolution(worldId: string, levelNumber: number): BlocklyState | undefined {
+  return solutionsByKey[`${worldId}__${levelNumber}`];
+}
+
 // Tutorial files export { worldId, levelIndex, default: TutorialStep[] }.
 const tutorialModules = import.meta.glob<{
   default: TutorialStep[];
@@ -187,15 +207,10 @@ for (const [path, data] of Object.entries(jsonLevelModules)) {
   const levelIdx = parseInt(match[2], 10);
   if (!levelsByWorld[worldId])
     levelsByWorld[worldId] = [];
-  (levelsByWorld[worldId] as (LevelDefinition & { _sortIdx: number })[])
-    .push({ ...data, _sortIdx: levelIdx } as LevelDefinition & { _sortIdx: number });
+  levelsByWorld[worldId].push({ ...data, levelNumber: levelIdx });
 }
 for (const worldId of Object.keys(levelsByWorld)) {
-  const tagged = levelsByWorld[worldId] as (LevelDefinition & { _sortIdx: number })[];
-  tagged.sort((a, b) => a._sortIdx - b._sortIdx);
-  levelsByWorld[worldId] = tagged.map(({ _sortIdx: _, ...rest }) => {
-    return rest;
-  });
+  levelsByWorld[worldId].sort((a, b) => (a.levelNumber ?? 0) - (b.levelNumber ?? 0));
   // Attach tutorials by index.
   for (let i = 0; i < levelsByWorld[worldId].length; i++) {
     const tut = tutorialLookup[`${worldId}/${i}`];

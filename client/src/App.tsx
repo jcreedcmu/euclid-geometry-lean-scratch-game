@@ -29,7 +29,7 @@ import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
-import { gameData, parseHash, navToHash, getAllowedBlocks, getAllowedAffordances, makeLevelState, formatDisplay } from './gameData';
+import { gameData, parseHash, navToHash, getAllowedBlocks, getAllowedAffordances, makeLevelState, getSolution, formatDisplay } from './gameData';
 import type { NavigationState } from './gameData';
 import { Modal } from './Modal';
 import { useLevelTutorial } from './useLevelTutorial';
@@ -358,6 +358,24 @@ function App() {
     });
   }
 
+  /** Load the authored block solution into the workspace (debug affordance). */
+  function showSolution() {
+    if (nav.kind !== 'playing') return;
+    const { worldId, levelIndex } = nav;
+    const world = gameData.worlds.find(w => w.id === worldId);
+    const level = world?.levels[levelIndex];
+    if (!level || level.levelNumber == null) return;
+    const solution = getSolution(worldId, level.levelNumber);
+    if (!solution) return;
+    blocklyRef.current?.loadWorkspace(solution);
+    tutorial.resetWorkspace(solution);
+    setLevelStates(prev => {
+      const worldStates = [...prev[worldId]];
+      worldStates[levelIndex] = solution;
+      return { ...prev, [worldId]: worldStates };
+    });
+  }
+
   async function copyStandaloneSource() {
     const ws = blocklyRef.current?.saveWorkspace();
     if (!ws || !evaluatorRef.current) return;
@@ -565,6 +583,10 @@ function App() {
   // restrictions; `getAllowedBlocks`/`getAllowedAffordances` both treat
   // undefined as "allow everything".
   const effectivePermissions = debugMode ? undefined : currentLevel?.permissions;
+  const solutionAvailable =
+    currentLevel?.levelNumber != null &&
+    nav.kind === 'playing' &&
+    !!getSolution(nav.worldId, currentLevel.levelNumber);
   const allowedBlocks = useMemo(
     () => getAllowedBlocks(effectivePermissions),
     [effectivePermissions]
@@ -626,11 +648,21 @@ function App() {
           title={currentLevel.introduction ? 'Show introduction' : 'No introduction for this level'}
         >&#x2139;</button>
         {debugMode && (
-          <button
-            className="navbar-btn"
-            onClick={copyStandaloneSource}
-            title="Copy standalone Lean source to clipboard"
-          >&#x1F41B;</button>
+          <>
+            <button
+              className="navbar-btn"
+              onClick={copyStandaloneSource}
+              title="Copy standalone Lean source to clipboard"
+            >Copy Lean</button>
+            <button
+              className="navbar-btn"
+              onClick={showSolution}
+              disabled={!solutionAvailable}
+              title={solutionAvailable
+                ? 'Replace the workspace with the stored solution'
+                : 'No stored solution for this level'}
+            >See Solution</button>
+          </>
         )}
         <button
           className="navbar-btn navbar-tutorial-btn"
