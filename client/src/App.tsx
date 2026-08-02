@@ -57,9 +57,11 @@ function App() {
   // tactic and affordance is available. This only neutralizes the permissions
   // input; downstream gating (e.g. conv-mode's rewrite-only restriction) still
   // applies. Persisted so it survives reloads.
-  const [debugAll, setDebugAll] = useState<boolean>(
-    () => localStorage.getItem('debugAll') === 'true'
-  );
+  // Master switch for debugging-only behavior: reveals debug-only affordances
+  // (e.g. the copy-Lean button) and bypasses per-level permission gating so
+  // every tactic and affordance is available. Hidden from ordinary users;
+  // toggled with Ctrl+Shift+D. Group future debug-only UI behind this flag.
+  const [debugMode, setDebugMode] = useState<boolean>(false);
 
   // The unified goal selection (null until the first evaluation). `pillGoals`
   // holds the goal queried for a 'pill' selection; `leafPills[i]` is the status
@@ -295,6 +297,19 @@ function App() {
 
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  // Ctrl+Shift+D toggles debugging mode, which reveals debug-only affordances.
+  // Off on every load; invisible until the combo is pressed.
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'D' || e.key === 'd')) {
+        e.preventDefault();
+        setDebugMode((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
   // Auto-show introduction on first visit to a level — unless the user
@@ -549,7 +564,7 @@ function App() {
   // Debug mode bypasses gating by pretending the level has no permission
   // restrictions; `getAllowedBlocks`/`getAllowedAffordances` both treat
   // undefined as "allow everything".
-  const effectivePermissions = debugAll ? undefined : currentLevel?.permissions;
+  const effectivePermissions = debugMode ? undefined : currentLevel?.permissions;
   const allowedBlocks = useMemo(
     () => getAllowedBlocks(effectivePermissions),
     [effectivePermissions]
@@ -610,11 +625,13 @@ function App() {
           disabled={!currentLevel.introduction}
           title={currentLevel.introduction ? 'Show introduction' : 'No introduction for this level'}
         >&#x2139;</button>
-        <button
-          className="navbar-btn"
-          onClick={copyStandaloneSource}
-          title="Copy standalone Lean source to clipboard"
-        >&#x1F41B;</button>
+        {debugMode && (
+          <button
+            className="navbar-btn"
+            onClick={copyStandaloneSource}
+            title="Copy standalone Lean source to clipboard"
+          >&#x1F41B;</button>
+        )}
         <button
           className="navbar-btn navbar-tutorial-btn"
           onClick={() => tutorial.start()}
@@ -626,20 +643,6 @@ function App() {
         </span>
       </div>
       <div className="navbar-right">
-        <label
-          className="navbar-debug-toggle"
-          title="Debug: ignore level permissions and enable all tactics & affordances"
-        >
-          <input
-            type="checkbox"
-            checked={debugAll}
-            onChange={(e) => {
-              setDebugAll(e.target.checked);
-              localStorage.setItem('debugAll', String(e.target.checked));
-            }}
-          />
-          Allow All
-        </label>
         <button
           className="navbar-btn navbar-prev-level-btn"
           disabled={nav.levelIndex === 0}
