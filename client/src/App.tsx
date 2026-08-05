@@ -3,7 +3,7 @@ import * as React from 'react'
 
 // Local imports
 import { Blockly, BlocklyHandle, BlocklyState } from './Blockly.tsx';
-import type { WorkspaceToLeanResult, SourceInfo } from './workspaceToLean';
+import type { WorkspaceToLeanResult, SourceInfo, SerializedWorkspace } from './workspaceToLean';
 import { workspaceToLean } from './workspaceToLean';
 import { Goals } from './infoview';
 import { log } from './log';
@@ -30,7 +30,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
 import { gameData, parseHash, navToHash, getAllowedBlocks, getAllowedAffordances, makeLevelState, getSolution, formatDisplay } from './gameData';
-import type { NavigationState } from './gameData';
+import type { NavigationState, LevelDefinition } from './gameData';
 import { Modal } from './Modal';
 import { useLevelTutorial } from './useLevelTutorial';
 import { WorldOverview3D } from './WorldOverview3D';
@@ -38,6 +38,21 @@ import { WorldOverview3D } from './WorldOverview3D';
 // CSS
 import './css/App.css'
 
+
+/** Build a workspace showing a solution's proof inside the level's canonical
+ * lemma block. Takes the pristine outer block from {@link makeLevelState}
+ * (correct name, label, declaration, and position) and grafts in only the
+ * solution's proof-body inputs, so revealing a solution never disturbs the
+ * theorem block itself. */
+function graftSolutionBody(level: LevelDefinition, solution: BlocklyState): BlocklyState {
+  const base = makeLevelState(level) as SerializedWorkspace;
+  const baseRoot = base.blocks?.blocks?.[0];
+  const solutionRoot = (solution as SerializedWorkspace).blocks?.blocks?.[0];
+  if (baseRoot && solutionRoot?.inputs) {
+    baseRoot.inputs = solutionRoot.inputs;
+  }
+  return base as BlocklyState;
+}
 
 function App() {
   // The single source of truth for "what does Lean say about the current proof".
@@ -369,7 +384,13 @@ function App() {
     });
   }
 
-  /** Load the authored block solution into the workspace (debug affordance). */
+  /** Load the authored block solution into the workspace (debug affordance).
+   *
+   * Solution files store a full workspace, but their outer lemma block was
+   * saved without the display label (`THEOREM_BLOCK_LABEL`) or position, so
+   * loading one wholesale would blank the theorem name and jump the block to
+   * the origin. Instead we keep the level's canonical lemma block and graft in
+   * only the solution's proof body. */
   function showSolution() {
     if (nav.kind !== 'playing') return;
     const { worldId, levelIndex } = nav;
@@ -378,11 +399,12 @@ function App() {
     if (!level || level.levelNumber == null) return;
     const solution = getSolution(worldId, level.levelNumber);
     if (!solution) return;
-    blocklyRef.current?.loadWorkspace(solution);
-    tutorial.resetWorkspace(solution);
+    const solutionState = graftSolutionBody(level, solution);
+    blocklyRef.current?.loadWorkspace(solutionState);
+    tutorial.resetWorkspace(solutionState);
     setLevelStates(prev => {
       const worldStates = [...prev[worldId]];
-      worldStates[levelIndex] = solution;
+      worldStates[levelIndex] = solutionState;
       return { ...prev, [worldId]: worldStates };
     });
   }
