@@ -11,8 +11,15 @@ Anything that varies per level (e.g. domain-specific definitions like
 `FunLimAt`) stays in the in-memory prelude assembled by
 `client/src/LevelEvaluator.ts`, not here.
 -/
-import Mathlib
 import EuclidGeometry
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr.Core
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Qify
+import Mathlib.Tactic.Rify
+import Mathlib.Tactic.Ring
 
 /-
   Per-goal information extracted from the Lean `Expr` AST and served to
