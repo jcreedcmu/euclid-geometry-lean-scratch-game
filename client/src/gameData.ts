@@ -1,4 +1,5 @@
 import type { BlocklyState } from './Blockly.tsx';
+import { studentFacingGeometryText } from './studentFacing';
 
 // ── Public types ────────────────────────────────────────────────────
 
@@ -148,9 +149,9 @@ export function makeLevelState(level: LevelDefinition): BlocklyState {
 export function formatDisplay(level: LevelDefinition): string | undefined {
   if (!level.objects && !level.assumptions && !level.goal) return undefined;
   const lines: string[] = [];
-  if (level.objects)     lines.push('Objects:',     `  ${level.objects}`);
-  if (level.assumptions) lines.push('Assumptions:', `  ${level.assumptions}`);
-  if (level.goal)        lines.push('Goal:',        `  ${level.goal}`);
+  if (level.objects)     lines.push('Objects:',     `  ${studentFacingGeometryText(level.objects)}`);
+  if (level.assumptions) lines.push('Assumptions:', `  ${studentFacingGeometryText(level.assumptions)}`);
+  if (level.goal)        lines.push('Goal:',        `  ${studentFacingGeometryText(level.goal)}`);
   return lines.join('\n');
 }
 

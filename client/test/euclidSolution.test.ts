@@ -35,5 +35,12 @@ describe('authored Euclid solutions', () => {
       'euclid_equal_radii',
       'euclid_finish_equilateral',
     ]);
+
+    const radiusBlock = workspace.getBlockById('radii-alpha');
+    const left = radiusBlock?.getField('LEFT');
+    expect(left?.getValue()).toBe('distance {A, B}ᵤ');
+    expect(left?.getText()).toBe('distance (A, B)');
+    left?.setValue('distance (X, Y)');
+    expect(left?.getValue()).toBe('distance {X, Y}ᵤ');
   });
 });

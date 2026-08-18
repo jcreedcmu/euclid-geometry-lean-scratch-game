@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { useState } from 'react';
 import type { CodeWithInfos, SubexprInfo, TaggedText } from '@leanprover/infoview-api';
+import { studentFacingGeometryCode } from '../studentFacing';
 
 /** Identifies the "current" subexpression box. `path` is a stable structural
  * id (so we can compare/highlight without object identity); `pos` is the Lean
@@ -50,7 +51,8 @@ export function SubexprTree({
 
   const ctx: RenderCtx = { current: value, setCurrent, convTargets, onSubexprDrag };
 
-  return <span className="subexpr-tree">{renderNode(fmt, '', null, ctx, 0)}</span>;
+  const displayFmt = studentFacingGeometryCode(fmt);
+  return <span className="subexpr-tree">{renderNode(displayFmt, '', null, ctx, 0)}</span>;
 }
 
 function renderNode(

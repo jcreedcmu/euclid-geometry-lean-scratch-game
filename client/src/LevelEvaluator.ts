@@ -27,6 +27,7 @@ import type {
   SubexprInfo,
   MsgEmbed,
 } from '@leanprover/infoview-api';
+import { studentFacingGeometryText } from './studentFacing';
 import {
   LeanSessionManager,
   type Position,
@@ -329,7 +330,7 @@ export class LevelEvaluator {
       diagnostics.push({
         range: this.translateRangeToContribution(diag.range),
         severity: diag.severity,
-        message: flattenInteractiveMessage(diag.message),
+        message: studentFacingGeometryText(flattenInteractiveMessage(diag.message)),
       });
 
       const goals = extractGoalsFromTaggedText(diag.message);
@@ -367,7 +368,8 @@ export class LevelEvaluator {
       diagnostics.push({
         range: { start: { line: 0, character: 0 }, end: { line: 0, character: 0 } },
         severity: 1,
-        message: `Preamble elaboration error (rebuild MathlibDemo?): ${flattenInteractiveMessage(firstErr.message)}`,
+        message: `Preamble elaboration error (rebuild MathlibDemo?): ${
+          studentFacingGeometryText(flattenInteractiveMessage(firstErr.message))}`,
       });
     }
 

@@ -1,6 +1,7 @@
 import * as blockly from 'blockly';
 import { FieldLabelSerializable, FieldTextInput, FieldConfig } from 'blockly';
 import { attachAbbreviationRewriter } from './abbreviations';
+import { leanGeometryText, studentFacingGeometryText } from './studentFacing';
 import './FieldProofStatus';
 import './FieldGoalMarker';
 import { applyBeforePills } from './beforePills';
@@ -137,6 +138,29 @@ class FieldMonospaceInput extends FieldTextInput {
   }
 }
 
+/** An editable geometry term with separate student and Lean notations. */
+export class FieldGeometryExpression extends FieldMonospaceInput {
+  constructor(value?: string) {
+    super(value);
+    this.setValidator(leanGeometryText);
+  }
+
+  getText(): string {
+    return studentFacingGeometryText(super.getText());
+  }
+
+  protected override showEditor_(e?: Event, quietInput?: boolean): void {
+    super.showEditor_(e, quietInput);
+    if (this.htmlInput_ instanceof HTMLInputElement) {
+      this.htmlInput_.value = studentFacingGeometryText(this.getValue() ?? '');
+    }
+  }
+
+  static fromJson(options: FieldConfig & { text?: string }): FieldGeometryExpression {
+    return new FieldGeometryExpression(options.text);
+  }
+}
+
 export type GeometryNameKind = 'point' | 'line' | 'circle';
 
 const geometryNamePatterns: Record<GeometryNameKind, RegExp> = {
@@ -164,6 +188,7 @@ class FieldGeometryName extends FieldMonospaceInput {
 // Register the custom field types
 blockly.fieldRegistry.register('field_theorem_statement', FieldTheoremStatement);
 blockly.fieldRegistry.register('field_monospace_input', FieldMonospaceInput);
+blockly.fieldRegistry.register('field_geometry_expression', FieldGeometryExpression);
 blockly.fieldRegistry.register('field_geometry_name', FieldGeometryName);
 
 // Register extensions (must happen exactly once, before any block definitions)
@@ -269,8 +294,8 @@ function defineEuclidGeometry() {
       message0: 'Have %1 : %2 = %3 because they are radii',
       args0: [
         { type: 'field_monospace_input', name: 'FACT', text: 'hABAC' },
-        { type: 'field_monospace_input', name: 'LEFT', text: 'distance {A, B}ᵤ' },
-        { type: 'field_monospace_input', name: 'RIGHT', text: 'distance {A, C}ᵤ' },
+        { type: 'field_geometry_expression', name: 'LEFT', text: 'distance {A, B}ᵤ' },
+        { type: 'field_geometry_expression', name: 'RIGHT', text: 'distance {A, C}ᵤ' },
       ],
       message1: 'using center %1 and points %2 %3',
       args1: [
