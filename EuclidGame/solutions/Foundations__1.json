@@ -16,7 +16,7 @@
           "LEMMA_PROOF": {
             "block": {
               "type": "euclid_construct_line",
-              "id": "A;~RG);1X?GA!~MR}P}+",
+              "id": "P*~+*NLIrSoRp[%,2QYY",
               "fields": {
                 "LINE": "l",
                 "POINT1": "A",
@@ -27,33 +27,47 @@
               "next": {
                 "block": {
                   "type": "tactic_use",
-                  "id": "c,4^LdBlK3(2?Wf436QY",
+                  "id": "nKCWC,EabJ~6j*pBux)}",
                   "extraState": {
-                    "argCount": 3
+                    "argCount": 2
                   },
                   "inputs": {
+                    "ARG": {
+                      "block": {
+                        "type": "prop",
+                        "id": "8Mo-9ai+}bK!5[|w=z5V",
+                        "fields": {
+                          "PROP_NAME": "l"
+                        }
+                      }
+                    },
                     "ARG1": {
                       "shadow": {
                         "type": "prop",
-                        "id": "-mGeB84{mG:g)5DMd:Rf",
+                        "id": "1tyCGed?l05t]fk76$lX",
                         "fields": {
-                          "PROP_NAME": "l"
+                          "PROP_NAME": "h"
+                        }
+                      },
+                      "block": {
+                        "type": "prop",
+                        "id": "/rtxQCQ8|KMYMq9*pUTZ",
+                        "fields": {
+                          "PROP_NAME": "hAl"
                         }
                       }
                     },
                     "ARG2": {
                       "shadow": {
                         "type": "prop",
-                        "id": "HtpJRKI|z6228#,|jD_l",
+                        "id": "unJ5;-.IeNs4,M-Tm|hu",
                         "fields": {
-                          "PROP_NAME": "hAl"
+                          "PROP_NAME": "h"
                         }
-                      }
-                    },
-                    "ARG3": {
-                      "shadow": {
+                      },
+                      "block": {
                         "type": "prop",
-                        "id": "b5Q+2`[A|)3`,dnmU569",
+                        "id": "IrRIyq.f[0Z5l(5Yc:F]",
                         "fields": {
                           "PROP_NAME": "hBl"
                         }
