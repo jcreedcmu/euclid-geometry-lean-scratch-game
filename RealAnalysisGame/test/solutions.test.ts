@@ -27,11 +27,11 @@ const SOLUTIONS_DIR = 'RealAnalysisGame/solutions';
 /** Collapse whitespace so the comparison ignores indentation and line breaks. */
 const norm = (s: string): string => s.replace(/\s+/g, ' ').trim();
 
-/** The block generator intentionally disables `use`'s automatic discharger.
- * Reference proofs predate that pedagogical annotation, so erase only the
- * annotation when comparing their otherwise identical tactic transcripts. */
+/** The block generator uses the game's explicit, order-insensitive `use_only`.
+ * Reference proofs predate that pedagogical spelling, so erase only `only`
+ * when comparing their otherwise identical tactic transcripts. */
 const normForLedger = (s: string): string =>
-  norm(s).replace(/use \(discharger := skip\)/g, 'use');
+  norm(s).replace(/\buse_only\b/g, 'use');
 
 /** Proof body = everything after the lemma's first `:= by`, with the synthetic
  * trailing `skip` marker-anchor (added by the lemma codegen, not a real tactic)

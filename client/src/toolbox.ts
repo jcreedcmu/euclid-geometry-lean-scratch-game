@@ -172,7 +172,6 @@ const EuclidGeometryCategory: CategoryItem = {
   name: 'Geometry',
   contents: [
     { kind: 'block', type: 'euclid_construct_line' },
-    { kind: 'block', type: 'euclid_finish_line' },
     { kind: 'block', type: 'euclid_construct_circle' },
     { kind: 'block', type: 'euclid_circle_intersection' },
     { kind: 'block', type: 'euclid_circles_intersect' },

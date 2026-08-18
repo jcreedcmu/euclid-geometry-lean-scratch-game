@@ -216,22 +216,6 @@ function blockToChunks(
       break;
     }
 
-    case 'euclid_finish_line': {
-      const line = fields['LINE'] ?? 'l';
-      const point1 = fields['POINT1'] ?? 'A';
-      const point2 = fields['POINT2'] ?? 'B';
-      const point1Fact = fields['POINT1_FACT'] ?? 'hAl';
-      const point2Fact = fields['POINT2_FACT'] ?? 'hBl';
-      chunks = [...indentChunk, chunk(
-        // Deliberately pass hB before hA: named arguments, rather than the
-        // conjunction's internal order, determine which fact fills each slot.
-        `exact line_exists_of_online (A := ${point1}) (B := ${point2}) (l := ${line}) ` +
-        `(hB := ${point2Fact}) (hA := ${point1Fact})\n`,
-        blockId,
-      )];
-      break;
-    }
-
     case 'euclid_construct_circle': {
       const circle = fields['CIRCLE'] ?? 'α';
       const centerFact = fields['CENTER_FACT'] ?? 'hCenter';
@@ -437,10 +421,10 @@ function blockToChunks(
 
       chunks = [
         ...indentChunk,
-        // Mathlib's plain `use` runs `use_discharger`, which can silently
-        // close the new goals with rfl/assumption/And.intro.  The game keeps
-        // those obligations visible so the player must supply every fact.
-        chunk('use (discharger := skip)', blockId),
+        // `use_only` is defined in MathlibDemo.Preamble. It matches the
+        // explicitly entered facts to ∃/∧ slots by type, in any order, and
+        // never searches ambient assumptions.
+        chunk('use_only', blockId),
         ...(argChunks.length > 0 ? [chunk(' ', blockId), ...argChunks] : []),
         chunk(`\n`, blockId),
       ];

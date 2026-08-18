@@ -363,7 +363,7 @@ describe('workspaceToLean', () => {
       const { leanCode } = workspaceToLean(ws);
       expect(leanCode).toBe(
         'theorem use_many : ∃ x : ℝ, ∃ y : ℝ, x = y := by\n' +
-        '  use (discharger := skip) a, b, c\n' +
+        '  use_only a, b, c\n' +
         '  skip\n'
       );
     });
@@ -390,12 +390,6 @@ describe('workspaceToLean', () => {
 
   describe('Euclid geometry blocks', () => {
     test('foundation construction blocks expose line and circle-intersection facts', () => {
-      const finishLine: Block = {
-        type: 'euclid_finish_line', id: 'finish-line',
-        fields: {
-          LINE: 'l', POINT1: 'A', POINT2: 'B', POINT1_FACT: 'hAl', POINT2_FACT: 'hBl',
-        },
-      };
       const intersection: Block = {
         type: 'euclid_circle_intersection', id: 'intersection',
         fields: {
@@ -409,7 +403,6 @@ describe('workspaceToLean', () => {
         fields: {
           LINE: 'l', POINT1: 'A', POINT2: 'B', POINT1_FACT: 'hAl', POINT2_FACT: 'hBl',
         },
-        next: { block: finishLine },
       };
 
       const { leanCode } = workspaceToLean(workspace(lemma(
@@ -419,9 +412,6 @@ describe('workspaceToLean', () => {
       )));
 
       expect(leanCode).toContain('rcases line_of_pts A B with ⟨l, hAl, hBl⟩');
-      expect(leanCode).toContain(
-        'exact line_exists_of_online (A := A) (B := B) (l := l) (hB := hBl) (hA := hAl)',
-      );
 
       const { leanCode: intersectionCode } = workspaceToLean(workspace(lemma(
         'intersection',
@@ -510,7 +500,7 @@ theorem fun_limit_fact FunLimAt (fun x => (x^2 - 1) / (x - 1)) 2 1 := by
   unfold FunLimAt
   intro ε
   intro hε
-  use (discharger := skip) ε
+  use_only ε
   constructor
   · linarith
     skip

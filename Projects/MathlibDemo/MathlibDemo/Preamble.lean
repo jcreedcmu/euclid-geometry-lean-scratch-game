@@ -20,6 +20,62 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Qify
 import Mathlib.Tactic.Rify
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Use
+
+/-!
+`use_only witness, facts...` is the game's deliberately explicit variant of
+Mathlib's `use`.  Mathlib's default discharger tries `rfl`, `assumption`, and
+other cleanup.  Here the first term is the primary witness; the remaining
+terms may fill generated `∃`/`∧` constructor slots in any order, matched by
+their types.  No hypothesis outside that explicit list is searched.
+-/
+namespace BlocklyGame
+
+open Lean Meta Elab Tactic
+
+private partial def fillUseGoalsOnly (goal : MVarId)
+    (facts : Array (TSyntax `term)) : TacticM (List MVarId) :=
+  goal.withContext do
+    for fact in facts do
+      let exactFact ← `(tactic| exact $fact)
+      if let some _ ← observing? <| run goal do
+          withoutRecover <| evalTactic exactFact
+        then
+          return []
+
+    let target ← whnf (← goal.getType)
+    unless target.isAppOf ``And || target.isAppOf ``Exists do
+      return [goal]
+
+    let (explicit, implicit, instances) ← Mathlib.Tactic.applyTheConstructor goal
+    for inst in instances do
+      if !(← inst.isAssigned) then
+        discard <| inst.withContext <| observing? do
+          inst.assign (← synthInstance (← inst.getType))
+
+    let mut remaining : List MVarId := []
+    for child in explicit do
+      if !(← child.isAssigned) then
+        remaining := remaining ++ (← fillUseGoalsOnly child facts)
+    for child in implicit do
+      if !(← child.isAssigned) then
+        remaining := remaining ++ [child]
+    return remaining
+
+elab (name := useOnlySyntax) "use_only" args:term,+ : tactic => do
+  let terms := args.getElems
+  let witness := terms[0]!
+  -- First introduce only the primary witness, with no automatic discharger.
+  Mathlib.Tactic.runUse false (pure ()) [witness]
+  if terms.size > 1 then
+    let facts := terms.extract 1 terms.size
+    let mut remaining : List MVarId := []
+    for goal in ← getGoals do
+      if !(← goal.isAssigned) then
+        remaining := remaining ++ (← fillUseGoalsOnly goal facts)
+    setGoals remaining
+
+end BlocklyGame
 
 /-
   Per-goal information extracted from the Lean `Expr` AST and served to
