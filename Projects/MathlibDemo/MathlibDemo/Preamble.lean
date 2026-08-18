@@ -93,6 +93,7 @@ open Lean Server Widget Elab in
 structure HypInfo where
   fvarId : String
   isAssumption : Bool
+  objectKind : Option String
   affordances : Array Affordance
   deriving FromJson, ToJson
 
@@ -141,6 +142,17 @@ def forallBinderName? (e : Expr) : String :=
   | _                   => "x"
 
 open Lean Server Widget Elab Meta in
+private def geometryObjectKind? (e : Expr) : MetaM (Option String) := do
+  -- Local declarations often retain the student-facing `EuclidGeometry`
+  -- abbreviations. Normalize those reducible wrappers before inspecting the
+  -- head constant so the UI can display the short student-facing type name.
+  let e ← withReducible (whnf e)
+  if e.isAppOf ``IncidenceGeometry.Point then return some "Point"
+  else if e.isAppOf ``IncidenceGeometry.Line then return some "Line"
+  else if e.isAppOf ``IncidenceGeometry.Circle then return some "Circle"
+  else return none
+
+open Lean Server Widget Elab Meta in
 @[server_rpc_method]
 def getGoalInfo (p : GoalInfoParams) :
     RequestM (RequestTask GoalInfo) :=
@@ -158,6 +170,7 @@ def getGoalInfo (p : GoalInfoParams) :
           let hypType ← instantiateMVars decl.type
           let typeOfType ← inferType hypType
           let isAssumption := typeOfType.isProp
+          let objectKind ← if isAssumption then pure none else geometryObjectKind? hypType
           let mut affordances : Array Affordance := #[]
           if isAssumption then
             affordances := affordances.push .apply
@@ -170,6 +183,7 @@ def getGoalInfo (p : GoalInfoParams) :
           hyps := hyps.push {
             fvarId := toString decl.fvarId.name
             isAssumption
+            objectKind
             affordances
           }
         let target ← instantiateMVars mvarDecl.type
@@ -217,13 +231,6 @@ private def geometryExprName (e : Expr) : MetaM String := do
   | _ => return toString (← ppExpr e)
 
 open Lean Server Widget Elab Meta in
-private def geometryObjectKind? (e : Expr) : Option String :=
-  if e.isAppOf ``IncidenceGeometry.Point then some "Point"
-  else if e.isAppOf ``IncidenceGeometry.Line then some "Line"
-  else if e.isAppOf ``IncidenceGeometry.Circle then some "Circle"
-  else none
-
-open Lean Server Widget Elab Meta in
 private def pointPairArgs? (e : Expr) : Option (Expr × Expr) :=
   if let some (_, A, B) := e.app3? ``EuclidGeometry.pointPair then some (A, B)
   else none
@@ -244,20 +251,25 @@ private def geometryRelation? (e : Expr) : MetaM (Option (String × Array String
     match pointPairArgs? ends with
     | some (A, C) => named "Between" #[A, B, C]
     | none => return none
-  else if let some (_, a, b, c) := e.app4? ``IncidenceGeometry.B then
-    named "Between" #[a, b, c]
-  else if let some (_, a, L) := e.app3? ``IncidenceGeometry.OnLine then
-    named "OnLine" #[a, L]
-  else if let some (_, a, C) := e.app3? ``IncidenceGeometry.OnCircle then
-    named "OnCircle" #[a, C]
-  else if let some (_, a, C) := e.app3? ``IncidenceGeometry.InCircle then
-    named "InCircle" #[a, C]
-  else if let some (_, a, C) := e.app3? ``IncidenceGeometry.CenterCircle then
-    named "CenterCircle" #[a, C]
-  else if let some (_, C, D) := e.app3? ``IncidenceGeometry.CirclesInter then
-    named "CirclesInter" #[C, D]
-  else
-    return none
+  else do
+    -- The primitive predicates are exposed to students through reducible
+    -- `EuclidGeometry` abbreviations.  Reduce only after checking the custom
+    -- symmetric predicates above, whose named heads must remain intact.
+    let e ← withReducible (whnf e)
+    if let some (_, a, b, c) := e.app4? ``IncidenceGeometry.B then
+      named "Between" #[a, b, c]
+    else if let some (_, a, L) := e.app3? ``IncidenceGeometry.OnLine then
+      named "OnLine" #[a, L]
+    else if let some (_, a, C) := e.app3? ``IncidenceGeometry.OnCircle then
+      named "OnCircle" #[a, C]
+    else if let some (_, a, C) := e.app3? ``IncidenceGeometry.InCircle then
+      named "InCircle" #[a, C]
+    else if let some (_, a, C) := e.app3? ``IncidenceGeometry.CenterCircle then
+      named "CenterCircle" #[a, C]
+    else if let some (_, C, D) := e.app3? ``IncidenceGeometry.CirclesInter then
+      named "CirclesInter" #[C, D]
+    else
+      return none
 
 open Lean Server Widget Elab Meta in
 @[server_rpc_method]
@@ -275,7 +287,7 @@ def getEuclideanState (p : GoalInfoParams) :
         for decl in ← getLCtx do
           if decl.isAuxDecl then continue
           let tp ← instantiateMVars decl.type
-          if let some kind := geometryObjectKind? tp then
+          if let some kind ← geometryObjectKind? tp then
             objects := objects.push {
               id := toString decl.fvarId.name
               name := decl.userName.toString

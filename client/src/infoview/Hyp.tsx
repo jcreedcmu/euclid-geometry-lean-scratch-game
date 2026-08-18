@@ -27,6 +27,8 @@ export interface HypInteractionProps {
 
 export interface HypProps extends HypInteractionProps {
   hyp: InteractiveHypothesisBundle;
+  /** Optional student-facing type name supplied by Lean's context adapter. */
+  displayType?: string;
   /** Potentially-available affordances for this hyp, as reported by
    * the server. The client intersects with `allowedAffordances`. */
   affordances?: Affordance[];
@@ -45,7 +47,7 @@ function tutorialHypClass(name: string): string {
  * Renders a single hypothesis bundle.
  * A bundle can have multiple names sharing the same type (e.g., "x y z : Nat").
  */
-export function Hyp({ hyp, affordances, allowedAffordances, onHypNameClick, onHypDragStart, onSubexprClick }: HypProps): React.ReactElement {
+export function Hyp({ hyp, displayType, affordances, allowedAffordances, onHypNameClick, onHypDragStart, onSubexprClick }: HypProps): React.ReactElement {
   const names = InteractiveHypothesisBundle_nonAnonymousNames(hyp);
 
   const nameElements = names.map((name, i) => {
@@ -82,7 +84,7 @@ export function Hyp({ hyp, affordances, allowedAffordances, onHypNameClick, onHy
       <span className="hyp-cell hyp-colon">:</span>
       <span className="hyp-cell hyp-type-cell">
         <span className="hyp-type">
-          <InteractiveCode fmt={hyp.type} onSubexprClick={onSubexprClick} />
+          {displayType ?? <InteractiveCode fmt={hyp.type} onSubexprClick={onSubexprClick} />}
         </span>
         {hyp.val && (
           <>

@@ -101,6 +101,7 @@ export type Affordance =
  * level's allowed-affordance set before rendering. */
 export interface HypInfo {
   isAssumption: boolean;
+  objectKind?: 'Point' | 'Line' | 'Circle';
   affordances: Affordance[];
 }
 
@@ -411,6 +412,7 @@ export class LevelEvaluator {
       for (const h of result.hyps) {
         hyps.set(h.fvarId, {
           isAssumption: h.isAssumption,
+          objectKind: h.objectKind ?? undefined,
           affordances: h.affordances,
         });
       }
@@ -490,7 +492,12 @@ export class LevelEvaluator {
 
 interface GoalInfoResult {
   mvarId: string;
-  hyps: Array<{ fvarId: string; isAssumption: boolean; affordances: Affordance[] }>;
+  hyps: Array<{
+    fvarId: string;
+    isAssumption: boolean;
+    objectKind: 'Point' | 'Line' | 'Circle' | null;
+    affordances: Affordance[];
+  }>;
   target: { affordances: Affordance[] };
 }
 

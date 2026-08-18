@@ -12,7 +12,11 @@ export default defineConfig({
     PACKAGE_VERSION: JSON.stringify('3.2.1'),
   },
   optimizeDeps: {
-    exclude: ['Projects']
+    exclude: ['Projects'],
+    // Penrose's optimizer uses top-level await during dependency prebundling.
+    esbuildOptions: {
+      target: 'esnext',
+    },
   },
   build: {
     // Relative to the root

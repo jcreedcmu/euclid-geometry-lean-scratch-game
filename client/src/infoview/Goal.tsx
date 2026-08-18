@@ -21,7 +21,7 @@ export interface GoalFilterState {
 export const defaultGoalFilter: GoalFilterState = {
   reverse: false,
   showType: true,
-  showInstance: true,
+  showInstance: false,
   showInaccessible: true,
   showLetValue: true,
 };
@@ -86,6 +86,15 @@ function hypAffordances(
   return goalInfo.hyps.get(h.fvarIds[0])?.affordances;
 }
 
+/** Student-facing geometry type supplied by Lean's formal context adapter. */
+function hypObjectKind(
+  h: InteractiveHypothesisBundle,
+  goalInfo?: GoalInfo,
+): 'Point' | 'Line' | 'Circle' | undefined {
+  if (!goalInfo || !h.fvarIds || h.fvarIds.length === 0) return undefined;
+  return goalInfo.hyps.get(h.fvarIds[0])?.objectKind;
+}
+
 function renderHypGroup(
   title: string,
   hyps: InteractiveHypothesisBundle[],
@@ -101,6 +110,7 @@ function renderHypGroup(
           <Hyp
             key={i}
             hyp={h}
+            displayType={hypObjectKind(h, goalInfo)}
             affordances={hypAffordances(h, goalInfo)}
             {...props}
           />
