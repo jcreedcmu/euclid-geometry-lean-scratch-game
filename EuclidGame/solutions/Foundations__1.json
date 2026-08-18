@@ -1,0 +1,71 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "id": "lemma-Foundations_1",
+        "x": 61,
+        "y": 61,
+        "fields": {
+          "THEOREM_BLOCK_LABEL": "theorem Foundations_1",
+          "THEOREM_NAME": "Foundations_1",
+          "THEOREM_DECLARATION": "[IncidenceGeometry] (A B : Point) :\n    ∃ l, OnLine A l ∧ OnLine B l"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "euclid_construct_line",
+              "id": "A;~RG);1X?GA!~MR}P}+",
+              "fields": {
+                "LINE": "l",
+                "POINT1": "A",
+                "POINT2": "B",
+                "POINT1_FACT": "hAl",
+                "POINT2_FACT": "hBl"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_use",
+                  "id": "c,4^LdBlK3(2?Wf436QY",
+                  "extraState": {
+                    "argCount": 3
+                  },
+                  "inputs": {
+                    "ARG1": {
+                      "shadow": {
+                        "type": "prop",
+                        "id": "-mGeB84{mG:g)5DMd:Rf",
+                        "fields": {
+                          "PROP_NAME": "l"
+                        }
+                      }
+                    },
+                    "ARG2": {
+                      "shadow": {
+                        "type": "prop",
+                        "id": "HtpJRKI|z6228#,|jD_l",
+                        "fields": {
+                          "PROP_NAME": "hAl"
+                        }
+                      }
+                    },
+                    "ARG3": {
+                      "shadow": {
+                        "type": "prop",
+                        "id": "b5Q+2`[A|)3`,dnmU569",
+                        "fields": {
+                          "PROP_NAME": "hBl"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

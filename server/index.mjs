@@ -10,6 +10,8 @@ import anonymize from 'ip-anonymize'
 import os from 'os'
 import http from 'http'
 import https from 'https'
+import * as fs from 'node:fs'
+import * as fsp from 'node:fs/promises'
 
 let socketCounter = 0
 
@@ -29,6 +31,36 @@ const crtFile = process.env.SSL_CRT_FILE
 const keyFile = process.env.SSL_KEY_FILE
 
 const app = express()
+
+// Authoring helper: persist the current Blockly workspace as this level's
+// stored solution. This deliberately exists only on the local development
+// server; deployed games must never be able to write into their source tree.
+if (isDevelopment) {
+  app.post('/api/solutions/:worldId/:levelNumber', express.json({ limit: '2mb' }), async (req, res) => {
+    const { worldId, levelNumber } = req.params
+    if (!/^[A-Za-z0-9_-]+$/.test(worldId) || !/^[1-9][0-9]*$/.test(levelNumber)) {
+      return res.status(400).json({ error: 'Invalid solution identifier' })
+    }
+    if (!req.body?.blocks || !Array.isArray(req.body.blocks.blocks)) {
+      return res.status(400).json({ error: 'Expected a serialized Blockly workspace' })
+    }
+
+    const solutionsDir = path.join(__dirname, '..', 'EuclidGame', 'solutions')
+    const filename = path.join(solutionsDir, `${worldId}__${levelNumber}.json`)
+    const temporary = `${filename}.tmp-${process.pid}-${Date.now()}`
+    try {
+      await fsp.mkdir(solutionsDir, { recursive: true })
+      await fsp.writeFile(temporary, `${JSON.stringify(req.body, null, 2)}\n`, 'utf8')
+      await fsp.rename(temporary, filename)
+      console.log(`Stored solution ${path.basename(filename)}`)
+      return res.json({ ok: true, filename: path.basename(filename) })
+    } catch (error) {
+      await fsp.rm(temporary, { force: true }).catch(() => {})
+      console.error('Storing solution failed:', error)
+      return res.status(500).json({ error: 'Could not store solution' })
+    }
+  })
+}
 
 // `*` has the form `mathlib-demo/MathlibLatest/Logic.lean`
 app.use('/api/examples/*', (req, res, next) => {

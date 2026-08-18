@@ -67,16 +67,16 @@ function App() {
   const [showIntro, setShowIntro] = useState(false);
   // Track which levels have been visited so we can auto-show intro on first visit.
   const visitedLevelsRef = useRef<Set<string>>(new Set());
-  // Whether the "Copied!" toast is visible.
-  const [showCopiedToast, setShowCopiedToast] = useState(false);
+  // Transient feedback for clipboard and solution-authoring actions.
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Debug toggle: when on, per-level permission gating is bypassed so every
   // tactic and affordance is available. This only neutralizes the permissions
   // input; downstream gating (e.g. conv-mode's rewrite-only restriction) still
   // applies. Persisted so it survives reloads.
-  // Master switch for debugging-only behavior: reveals debug-only affordances
-  // (e.g. the copy-Lean button) and bypasses per-level permission gating so
-  // every tactic and affordance is available. Hidden from ordinary users;
-  // toggled with Ctrl+Shift+D. Group future debug-only UI behind this flag.
+  // Master switch for debugging-only behavior: bypasses per-level permission
+  // gating so every tactic and affordance is available. Hidden from ordinary
+  // users; toggled with Ctrl+Shift+D.
   const [debugMode, setDebugMode] = useState<boolean>(false);
 
   // The unified goal selection (null until the first evaluation). `pillGoals`
@@ -119,6 +119,9 @@ function App() {
       gameData.worlds.map(w => [w.id, w.levels.map(l => makeLevelState(l))])
     )
   );
+  // Newly stored solutions are immediately available to "Show Solution" even
+  // before Vite notices the changed JSON file and reloads its glob import.
+  const [solutionOverrides, setSolutionOverrides] = useState<Record<string, BlocklyState>>({});
 
   // The evaluator is constructed lazily once the Lean session is ready.
   const evaluatorRef = useRef<LevelEvaluator | null>(null);
@@ -398,7 +401,8 @@ function App() {
     const world = gameData.worlds.find(w => w.id === worldId);
     const level = world?.levels[levelIndex];
     if (!level || level.levelNumber == null) return;
-    const solution = getSolution(worldId, level.levelNumber);
+    const key = `${worldId}__${level.levelNumber}`;
+    const solution = solutionOverrides[key] ?? getSolution(worldId, level.levelNumber);
     if (!solution) return;
     const solutionState = graftSolutionBody(level, solution);
     blocklyRef.current?.loadWorkspace(solutionState);
@@ -410,6 +414,46 @@ function App() {
     });
   }
 
+  function showToast(message: string) {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    setToastMessage(message);
+    toastTimerRef.current = setTimeout(() => {
+      setToastMessage(null);
+      toastTimerRef.current = null;
+    }, 1800);
+  }
+
+  async function storeSolution() {
+    if (nav.kind !== 'playing') return;
+    const level = gameData.worlds.find(w => w.id === nav.worldId)?.levels[nav.levelIndex];
+    const workspace = blocklyRef.current?.saveWorkspace();
+    if (!level || level.levelNumber == null || !workspace) return;
+
+    if (solutionAvailable && !window.confirm(
+      `Overwrite the stored solution for “${level.name}” with the current blocks?`
+    )) return;
+
+    try {
+      const response = await fetch(`/api/solutions/${encodeURIComponent(nav.worldId)}/${level.levelNumber}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(workspace),
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({})) as { error?: string };
+        throw new Error(body.error ?? `HTTP ${response.status}`);
+      }
+      setSolutionOverrides(previous => ({
+        ...previous,
+        [`${nav.worldId}__${level.levelNumber}`]: workspace,
+      }));
+      showToast('Solution stored!');
+    } catch (error) {
+      console.error('[App] storing solution failed:', error);
+      showToast('Could not store solution');
+    }
+  }
+
   async function copyStandaloneSource() {
     const ws = blocklyRef.current?.saveWorkspace();
     if (!ws || !evaluatorRef.current) return;
@@ -417,8 +461,7 @@ function App() {
     const fullSource = evaluatorRef.current.assembleStandaloneSource(leanCode);
     try {
       await navigator.clipboard.writeText(fullSource);
-      setShowCopiedToast(true);
-      setTimeout(() => setShowCopiedToast(false), 1500);
+      showToast('Copied!');
     } catch (err) {
       console.error('[App] clipboard write failed:', err);
     }
@@ -620,7 +663,8 @@ function App() {
   const solutionAvailable =
     currentLevel?.levelNumber != null &&
     nav.kind === 'playing' &&
-    !!getSolution(nav.worldId, currentLevel.levelNumber);
+    !!(solutionOverrides[`${nav.worldId}__${currentLevel.levelNumber}`]
+      ?? getSolution(nav.worldId, currentLevel.levelNumber));
   const allowedBlocks = useMemo(
     () => getAllowedBlocks(effectivePermissions),
     [effectivePermissions]
@@ -684,22 +728,28 @@ function App() {
           disabled={!currentLevel.introduction}
           title={currentLevel.introduction ? 'Show introduction' : 'No introduction for this level'}
         >&#x2139;</button>
-        {debugMode && (
-          <>
-            <button
-              className="navbar-btn"
-              onClick={copyStandaloneSource}
-              title="Copy standalone Lean source to clipboard"
-            >Copy Lean</button>
-            <button
-              className="navbar-btn"
-              onClick={showSolution}
-              disabled={!solutionAvailable}
-              title={solutionAvailable
-                ? 'Replace the workspace with the stored solution'
-                : 'No stored solution for this level'}
-            >See Solution</button>
-          </>
+        <button
+          className="navbar-btn navbar-copy-lean-btn"
+          onClick={copyStandaloneSource}
+          title="Copy underlying Lean source to clipboard"
+          aria-label="Copy underlying Lean source to clipboard"
+        >&#x1F41B;</button>
+        <button
+          className="navbar-btn"
+          onClick={showSolution}
+          disabled={!solutionAvailable}
+          title={solutionAvailable
+            ? 'Replace the workspace with the stored solution'
+            : 'No stored solution for this level'}
+        >Show Solution</button>
+        {import.meta.env.DEV && (
+          <button
+            className="navbar-btn"
+            onClick={storeSolution}
+            title={solutionAvailable
+              ? 'Overwrite the stored solution with the current blocks'
+              : 'Store the current blocks as this level’s solution'}
+          >Store Solution</button>
         )}
         <button
           className="navbar-btn navbar-tutorial-btn"
@@ -794,8 +844,8 @@ function App() {
         )}
       </div>
     </div>
-    {showCopiedToast && (
-      <div className="toast">Copied!</div>
+    {toastMessage && (
+      <div className="toast">{toastMessage}</div>
     )}
     {showIntro && currentLevel.introduction && (
       <Modal onClose={() => setShowIntro(false)} bodyClassName="markdown-body">
