@@ -203,6 +203,80 @@ function blockToChunks(
       return chunks; // Early return - no indent prefix for prop_declaration
     }
 
+    case 'euclid_construct_circle': {
+      const circle = fields['CIRCLE'] ?? 'α';
+      const centerFact = fields['CENTER_FACT'] ?? 'hCenter';
+      const pointFact = fields['POINT_FACT'] ?? 'hOnCircle';
+      const ne = fields['NE'] ?? 'hAB';
+      chunks = [...indentChunk, chunk(
+        `rcases circle_of_ne ${ne} with ⟨${circle}, ${centerFact}, ${pointFact}⟩\n`, blockId,
+      )];
+      break;
+    }
+
+    case 'euclid_circles_intersect': {
+      const fact = fields['FACT'] ?? 'hαβ';
+      const circle1 = fields['CIRCLE1'] ?? 'α';
+      const circle2 = fields['CIRCLE2'] ?? 'β';
+      const bOn1 = fields['B_ON_1'] ?? 'hBα';
+      const aOn2 = fields['A_ON_2'] ?? 'hAβ';
+      const aCenter1 = fields['A_CENTER_1'] ?? 'hAα';
+      const bCenter2 = fields['B_CENTER_2'] ?? 'hBβ';
+      chunks = [...indentChunk, chunk(
+        `have ${fact} : CirclesInter ${circle1} ${circle2} := ` +
+        `circlesinter_of_inside_on_circle ${bOn1} ${aOn2} ` +
+        `(inside_circle_of_center ${aCenter1}) (inside_circle_of_center ${bCenter2})\n`,
+        blockId,
+      )];
+      break;
+    }
+
+    case 'euclid_choose_triangle_vertex': {
+      const names = [
+        fields['POINT'] ?? 'C', fields['OTHER_POINT'] ?? 'D', fields['LINE'] ?? 'L',
+        fields['CENTER1_ON_LINE'] ?? 'hAL', fields['CENTER2_ON_LINE'] ?? 'hBL',
+        fields['ON1'] ?? 'hCα', fields['ON2'] ?? 'hCβ',
+        fields['OTHER_ON1'] ?? 'hDα', fields['OTHER_ON2'] ?? 'hDβ',
+        fields['DIFFSIDE'] ?? 'hCDL',
+      ];
+      const center1 = fields['CENTER1'] ?? 'hAα';
+      const center2 = fields['CENTER2'] ?? 'hBβ';
+      const inter = fields['INTER'] ?? 'hαβ';
+      chunks = [...indentChunk, chunk(
+        `rcases diffside_of_circlesinter ${center1} ${center2} ${inter} with ⟨${names.join(', ')}⟩\n`,
+        blockId,
+      )];
+      break;
+    }
+
+    case 'euclid_equal_radii': {
+      const fact = fields['FACT'] ?? 'hRadii';
+      const left = fields['LEFT'] ?? 'length A B';
+      const right = fields['RIGHT'] ?? 'length A C';
+      const centerFact = fields['CENTER_FACT'] ?? 'hAα';
+      const point1Fact = fields['POINT1_FACT'] ?? 'hBα';
+      const point2Fact = fields['POINT2_FACT'] ?? 'hCα';
+      chunks = [...indentChunk, chunk(
+        `have ${fact} : ${left} = ${right} := ` +
+        `length_eq_of_oncircle ${centerFact} ${point1Fact} ${point2Fact}\n`,
+        blockId,
+      )];
+      break;
+    }
+
+    case 'euclid_finish_equilateral': {
+      const point = fields['POINT'] ?? 'C';
+      const args = ['NE', 'A_ON_LINE', 'B_ON_LINE', 'OFF_LINE', 'RADIUS1', 'RADIUS2']
+        .map(name => fields[name] ?? ({
+          NE: 'hAB', A_ON_LINE: 'hAL', B_ON_LINE: 'hBL', OFF_LINE: 'hCDL.1',
+          RADIUS1: 'hABAC', RADIUS2: 'hBCBA',
+        } as Record<string, string>)[name]);
+      chunks = [...indentChunk, chunk(
+        `exact ⟨${point}, eq_tri_of_length_online ${args.join(' ')}⟩\n`, blockId,
+      )];
+      break;
+    }
+
     case 'tactic_sorry': {
       chunks = [...indentChunk, chunk(`sorry\n`, blockId)];
       break;

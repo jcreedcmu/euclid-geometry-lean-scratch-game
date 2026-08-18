@@ -167,6 +167,18 @@ const LeanTacticsCategory: CategoryItem = {
   ],
 };
 
+const EuclidGeometryCategory: CategoryItem = {
+  kind: 'category',
+  name: 'Geometry',
+  contents: [
+    { kind: 'block', type: 'euclid_construct_circle' },
+    { kind: 'block', type: 'euclid_circles_intersect' },
+    { kind: 'block', type: 'euclid_choose_triangle_vertex' },
+    { kind: 'block', type: 'euclid_equal_radii' },
+    { kind: 'block', type: 'euclid_finish_equilateral' },
+  ],
+};
+
 const LeanVariableCategory: CategoryItem = {
   kind: 'category',
   name: 'Variables',
@@ -211,6 +223,7 @@ const LeanTheoremsCategory: CategoryItem = {
 };
 
 const allCategories: CategoryItem[] = [
+  EuclidGeometryCategory,
   LeanTacticsCategory,
   LeanTheoremsCategory,
   LeanDefinitionsCategory,

@@ -388,6 +388,66 @@ describe('workspaceToLean', () => {
     });
   });
 
+  describe('Euclid geometry blocks', () => {
+    test('Euclid I.1 blocks emit named SyntheticEuclid4 construction steps', () => {
+      const finish: Block = {
+        type: 'euclid_finish_equilateral', id: 'finish',
+        fields: {
+          POINT: 'C', NE: 'hAB', A_ON_LINE: 'hAL', B_ON_LINE: 'hBL',
+          OFF_LINE: 'hCDL.1', RADIUS1: 'hABAC', RADIUS2: 'hBCBA',
+        },
+      };
+      const radii: Block = {
+        type: 'euclid_equal_radii', id: 'radii',
+        fields: {
+          FACT: 'hABAC', LEFT: 'length A B', RIGHT: 'length A C',
+          CENTER_FACT: 'hAα', POINT1_FACT: 'hBα', POINT2_FACT: 'hCα',
+        },
+        next: { block: finish },
+      };
+      const choose: Block = {
+        type: 'euclid_choose_triangle_vertex', id: 'choose',
+        fields: {
+          POINT: 'C', OTHER_POINT: 'D', LINE: 'L', CENTER1: 'hAα', CENTER2: 'hBβ',
+          INTER: 'hαβ', CENTER1_ON_LINE: 'hAL', CENTER2_ON_LINE: 'hBL',
+          ON1: 'hCα', ON2: 'hCβ', OTHER_ON1: 'hDα', OTHER_ON2: 'hDβ', DIFFSIDE: 'hCDL',
+        },
+        next: { block: radii },
+      };
+      const intersect: Block = {
+        type: 'euclid_circles_intersect', id: 'intersect',
+        fields: {
+          FACT: 'hαβ', CIRCLE1: 'α', CIRCLE2: 'β', B_ON_1: 'hBα', A_ON_2: 'hAβ',
+          A_CENTER_1: 'hAα', B_CENTER_2: 'hBβ',
+        },
+        next: { block: choose },
+      };
+      const circle: Block = {
+        type: 'euclid_construct_circle', id: 'circle',
+        fields: { CIRCLE: 'α', NE: 'hAB', CENTER_FACT: 'hAα', POINT_FACT: 'hBα' },
+        next: { block: intersect },
+      };
+
+      const { leanCode } = workspaceToLean(workspace(lemma(
+        'i1',
+        '[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ C, eq_tri A B C',
+        circle,
+      )));
+
+      expect(leanCode).toContain('rcases circle_of_ne hAB with ⟨α, hAα, hBα⟩');
+      expect(leanCode).toContain('have hαβ : CirclesInter α β := circlesinter_of_inside_on_circle');
+      expect(leanCode).toContain(
+        'rcases diffside_of_circlesinter hAα hBβ hαβ with ⟨C, D, L, hAL, hBL, hCα, hCβ, hDα, hDβ, hCDL⟩',
+      );
+      expect(leanCode).toContain(
+        'have hABAC : length A B = length A C := length_eq_of_oncircle hAα hBα hCα',
+      );
+      expect(leanCode).toContain(
+        'exact ⟨C, eq_tri_of_length_online hAB hAL hBL hCDL.1 hABAC hBCBA⟩',
+      );
+    });
+  });
+
   // ── Ported from the previous client/test/test-workspaceToLean.ts ────
   // The fixture below was originally written when lemma variables lived
   // in a separate `VARIABLES` input populated with `prop_declaration`

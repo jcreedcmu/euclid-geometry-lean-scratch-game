@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import type { World } from './gameData';
 import { Modal } from './Modal';
 import { Tutorial, isTutorialDone } from './Tutorial';
-import { WhyRealAnalysisDialogue } from './WhyRealAnalysisDialogue';
 import { init } from './worldOverview3DScene';
 import worldOverviewTutorial from './levels/worldOverviewTutorial';
 import './css/WorldOverview3D.css';
@@ -83,7 +82,7 @@ export function WorldOverview3D({ worlds, onSelectWorld }: Props) {
         style={{ position: 'absolute', top: 12, left: 12, zIndex: 20 }}
         onClick={() => setShowWhy(true)}
       >
-        Why Real Analysis?
+        Why formal geometry?
       </button>
       <div className="world-3d-controls">
         <button
@@ -126,7 +125,19 @@ export function WorldOverview3D({ worlds, onSelectWorld }: Props) {
       )}
       {showWhy && (
         <Modal onClose={() => setShowWhy(false)}>
-          <WhyRealAnalysisDialogue />
+          <div style={{ maxWidth: 620, padding: 24 }}>
+            <h2>Construct, name, prove</h2>
+            <p>
+              Each block creates real Lean code. Constructions introduce named
+              points, lines, circles, and named facts about them; Lean checks
+              every deduction.
+            </p>
+            <p>
+              The geometry panel shows one possible realization of the current
+              formal state. It supports intuition, but the picture is never the
+              proof—Lean is.
+            </p>
+          </div>
         </Modal>
       )}
     </div>

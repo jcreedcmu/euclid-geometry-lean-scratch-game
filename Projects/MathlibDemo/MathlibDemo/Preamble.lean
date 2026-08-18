@@ -12,6 +12,7 @@ Anything that varies per level (e.g. domain-specific definitions like
 `client/src/LevelEvaluator.ts`, not here.
 -/
 import Mathlib
+import SyntheticEuclid4
 
 /-
   Per-goal information extracted from the Lean `Expr` AST and served to
@@ -182,6 +183,95 @@ def getGoalInfo (p : GoalInfoParams) :
           hyps
           target := { affordances := targetAffordances }
         }
+
+/-
+  A small, stable geometry-state protocol for the game UI.  This is an
+  adapter over SyntheticEuclid4's real expressions; the browser never has to
+  guess geometry by parsing pretty-printed Lean text.
+-/
+open Lean Server Widget Elab in
+structure GeometryObject where
+  id : String
+  name : String
+  kind : String
+  deriving FromJson, ToJson
+
+open Lean Server Widget Elab in
+structure GeometryRelation where
+  hypId : String
+  hypName : String
+  kind : String
+  args : Array String
+  deriving FromJson, ToJson
+
+open Lean Server Widget Elab in
+structure GeometryState where
+  objects : Array GeometryObject
+  relations : Array GeometryRelation
+  deriving FromJson, ToJson
+
+open Lean Server Widget Elab Meta in
+private def geometryExprName (e : Expr) : MetaM String := do
+  match e with
+  | .fvar id => return (← id.getDecl).userName.toString
+  | _ => return toString (← ppExpr e)
+
+open Lean Server Widget Elab Meta in
+private def geometryObjectKind? (e : Expr) : Option String :=
+  if e.isAppOf ``IncidenceGeometry.Point then some "Point"
+  else if e.isAppOf ``IncidenceGeometry.Line then some "Line"
+  else if e.isAppOf ``IncidenceGeometry.Circle then some "Circle"
+  else none
+
+open Lean Server Widget Elab Meta in
+private def geometryRelation? (e : Expr) : MetaM (Option (String × Array String)) := do
+  let named (kind : String) (args : Array Expr) := do
+    return some (kind, ← args.mapM geometryExprName)
+  if let some (_, a, b, c) := e.app4? ``IncidenceGeometry.B then
+    named "Between" #[a, b, c]
+  else if let some (_, a, L) := e.app3? ``IncidenceGeometry.OnLine then
+    named "OnLine" #[a, L]
+  else if let some (_, a, C) := e.app3? ``IncidenceGeometry.OnCircle then
+    named "OnCircle" #[a, C]
+  else if let some (_, a, C) := e.app3? ``IncidenceGeometry.InCircle then
+    named "InCircle" #[a, C]
+  else if let some (_, a, C) := e.app3? ``IncidenceGeometry.CenterCircle then
+    named "CenterCircle" #[a, C]
+  else if let some (_, C, D) := e.app3? ``IncidenceGeometry.CirclesInter then
+    named "CirclesInter" #[C, D]
+  else
+    return none
+
+open Lean Server Widget Elab Meta in
+@[server_rpc_method]
+def getEuclideanState (p : GoalInfoParams) :
+    RequestM (RequestTask GeometryState) :=
+  RequestM.pureTask do
+    p.ctx.val.runMetaM {} do
+      let mvarId := MVarId.mk (parseLeanName p.mvarId)
+      let mctx ← getMCtx
+      let some mvarDecl := mctx.findDecl? mvarId
+        | return { objects := #[], relations := #[] }
+      withLCtx mvarDecl.lctx mvarDecl.localInstances do
+        let mut objects : Array GeometryObject := #[]
+        let mut relations : Array GeometryRelation := #[]
+        for decl in ← getLCtx do
+          if decl.isAuxDecl then continue
+          let tp ← instantiateMVars decl.type
+          if let some kind := geometryObjectKind? tp then
+            objects := objects.push {
+              id := toString decl.fvarId.name
+              name := decl.userName.toString
+              kind
+            }
+          if let some (kind, args) ← geometryRelation? tp then
+            relations := relations.push {
+              hypId := toString decl.fvarId.name
+              hypName := decl.userName.toString
+              kind
+              args
+            }
+        return { objects, relations }
 
 /-
   Conv navigation for goal subexpressions, served via the `getConvTargets`

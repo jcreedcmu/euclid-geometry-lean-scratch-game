@@ -1,0 +1,68 @@
+.geometry-panel {
+  border-bottom: 1px solid #d9dce8;
+  padding: 0.45rem 0.65rem 0.7rem;
+}
+
+.geometry-panel > summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.geometry-disclaimer {
+  color: #596070;
+  font-size: 0.78rem;
+  margin: 0.35rem 0;
+}
+
+.geometry-canvas {
+  min-height: 230px;
+  overflow: hidden;
+}
+
+.geometry-canvas .relative { position: relative; }
+.geometry-canvas .absolute { position: absolute; }
+.geometry-canvas .top-0 { top: 0; }
+.geometry-canvas .right-0 { right: 0; }
+.geometry-canvas .dib { display: inline-block; }
+.geometry-canvas .o-30 { opacity: 0.45; }
+
+.geometry-canvas svg {
+  display: block;
+  height: auto;
+  max-height: 330px;
+  max-width: 100%;
+}
+
+.geometry-object-label {
+  background: rgba(255, 255, 255, 0.84);
+  border-radius: 3px;
+  color: #171925;
+  font-family: JuliaMono, monospace;
+  padding: 0 0.18rem;
+  pointer-events: none;
+}
+
+.geometry-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 0.45rem;
+  max-height: 9rem;
+  overflow: auto;
+}
+
+.geometry-facts button {
+  background: #f5f6fb;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #303445;
+  cursor: default;
+  font-size: 0.75rem;
+  padding: 0.22rem 0.35rem;
+  text-align: left;
+}
+
+.geometry-facts button:hover {
+  background: #ebeefa;
+  border-color: #8c90c1;
+}

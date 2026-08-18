@@ -152,12 +152,132 @@ blockly.Extensions.register('lemma_init', function(this: blockly.Block) {
 export function defineBlocks() {
   defineLemma();
   defineProposition();
+  defineEuclidGeometry();
   defineTactics();
   defineMisc();
   defineExtraTactics();
   defineSpecialize();
   defineTermTheorems();
   defineCalc();
+}
+
+/** Pedagogical geometry blocks.  The editable names are display-friendly Lean
+ * identifiers; each construction deliberately exposes every object and fact
+ * it introduces instead of hiding proof state changes behind automation. */
+function defineEuclidGeometry() {
+  defineBlocksWithBeforePills([
+    {
+      type: 'euclid_construct_circle',
+      message0: 'Construct circle %1 centered at %2 through %3 using %4',
+      args0: [
+        { type: 'field_monospace_input', name: 'CIRCLE', text: 'α' },
+        { type: 'field_monospace_input', name: 'CENTER', text: 'A' },
+        { type: 'field_monospace_input', name: 'POINT', text: 'B' },
+        { type: 'field_monospace_input', name: 'NE', text: 'hAB' },
+      ],
+      message1: 'name facts %1 : center, %2 : on circle',
+      args1: [
+        { type: 'field_monospace_input', name: 'CENTER_FACT', text: 'hAα' },
+        { type: 'field_monospace_input', name: 'POINT_FACT', text: 'hBα' },
+      ],
+      previousStatement: 'tactic',
+      nextStatement: 'tactic',
+      colour: 205,
+      tooltip: 'Construct a circle and explicitly name its center and incidence facts.',
+      helpUrl: '',
+    },
+    {
+      type: 'euclid_circles_intersect',
+      message0: 'Have %1 : circles %2 and %3 intersect',
+      args0: [
+        { type: 'field_monospace_input', name: 'FACT', text: 'hαβ' },
+        { type: 'field_monospace_input', name: 'CIRCLE1', text: 'α' },
+        { type: 'field_monospace_input', name: 'CIRCLE2', text: 'β' },
+      ],
+      message1: 'from %1 %2 %3 %4',
+      args1: [
+        { type: 'field_monospace_input', name: 'B_ON_1', text: 'hBα' },
+        { type: 'field_monospace_input', name: 'A_ON_2', text: 'hAβ' },
+        { type: 'field_monospace_input', name: 'A_CENTER_1', text: 'hAα' },
+        { type: 'field_monospace_input', name: 'B_CENTER_2', text: 'hBβ' },
+      ],
+      previousStatement: 'tactic',
+      nextStatement: 'tactic',
+      colour: 205,
+      tooltip: 'Prove that the two constructed circles intersect.',
+      helpUrl: '',
+    },
+    {
+      type: 'euclid_choose_triangle_vertex',
+      message0: 'Choose intersection %1 of %2 and %3 using %4',
+      args0: [
+        { type: 'field_monospace_input', name: 'POINT', text: 'C' },
+        { type: 'field_monospace_input', name: 'CIRCLE1', text: 'α' },
+        { type: 'field_monospace_input', name: 'CIRCLE2', text: 'β' },
+        { type: 'field_monospace_input', name: 'INTER', text: 'hαβ' },
+      ],
+      message1: 'centers %1 %2; name %3 %4',
+      args1: [
+        { type: 'field_monospace_input', name: 'CENTER1', text: 'hAα' },
+        { type: 'field_monospace_input', name: 'CENTER2', text: 'hBβ' },
+        { type: 'field_monospace_input', name: 'ON1', text: 'hCα' },
+        { type: 'field_monospace_input', name: 'ON2', text: 'hCβ' },
+      ],
+      message2: 'auxiliary names point %1 line %2, facts %3 %4 %5 %6 %7',
+      args2: [
+        { type: 'field_monospace_input', name: 'OTHER_POINT', text: 'D' },
+        { type: 'field_monospace_input', name: 'LINE', text: 'L' },
+        { type: 'field_monospace_input', name: 'CENTER1_ON_LINE', text: 'hAL' },
+        { type: 'field_monospace_input', name: 'CENTER2_ON_LINE', text: 'hBL' },
+        { type: 'field_monospace_input', name: 'OTHER_ON1', text: 'hDα' },
+        { type: 'field_monospace_input', name: 'OTHER_ON2', text: 'hDβ' },
+        { type: 'field_monospace_input', name: 'DIFFSIDE', text: 'hCDL' },
+      ],
+      previousStatement: 'tactic',
+      nextStatement: 'tactic',
+      colour: 205,
+      tooltip: 'Choose an intersection and name the incidence and side facts needed for Euclid I.1.',
+      helpUrl: '',
+    },
+    {
+      type: 'euclid_equal_radii',
+      message0: 'Have %1 : %2 = %3 because they are radii',
+      args0: [
+        { type: 'field_monospace_input', name: 'FACT', text: 'hABAC' },
+        { type: 'field_monospace_input', name: 'LEFT', text: 'length A B' },
+        { type: 'field_monospace_input', name: 'RIGHT', text: 'length A C' },
+      ],
+      message1: 'using center %1 and points %2 %3',
+      args1: [
+        { type: 'field_monospace_input', name: 'CENTER_FACT', text: 'hAα' },
+        { type: 'field_monospace_input', name: 'POINT1_FACT', text: 'hBα' },
+        { type: 'field_monospace_input', name: 'POINT2_FACT', text: 'hCα' },
+      ],
+      previousStatement: 'tactic',
+      nextStatement: 'tactic',
+      colour: 260,
+      tooltip: 'Name the equality of two radii of a circle.',
+      helpUrl: '',
+    },
+    {
+      type: 'euclid_finish_equilateral',
+      message0: 'Finish with vertex %1 using %2 %3 %4 %5 %6 %7',
+      args0: [
+        { type: 'field_monospace_input', name: 'POINT', text: 'C' },
+        { type: 'field_monospace_input', name: 'NE', text: 'hAB' },
+        { type: 'field_monospace_input', name: 'A_ON_LINE', text: 'hAL' },
+        { type: 'field_monospace_input', name: 'B_ON_LINE', text: 'hBL' },
+        { type: 'field_monospace_input', name: 'OFF_LINE', text: 'hCDL.1' },
+        { type: 'field_monospace_input', name: 'RADIUS1', text: 'hABAC' },
+        { type: 'field_monospace_input', name: 'RADIUS2', text: 'hBCBA' },
+      ],
+      previousStatement: 'tactic',
+      nextStatement: 'tactic',
+      colour: 290,
+      tooltip: 'Supply the constructed point and assemble the equilateral-triangle proof.',
+      helpUrl: '',
+    },
+  ]);
 }
 
 /** Blocks for the corpus-coverage tactic vocabulary (see TOOLBOX_COVERAGE.md):

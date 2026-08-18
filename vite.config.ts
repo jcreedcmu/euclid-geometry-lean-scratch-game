@@ -5,6 +5,12 @@ import svgr from "vite-plugin-svgr"
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  // mathjax-full normally discovers this with eval('require'), which is not
+  // available in a browser ESM bundle. ProofWidgets/Penrose only needs the
+  // version constant here.
+  define: {
+    PACKAGE_VERSION: JSON.stringify('3.2.1'),
+  },
   optimizeDeps: {
     exclude: ['Projects']
   },
@@ -12,6 +18,8 @@ export default defineConfig({
     // Relative to the root
     // Note: This has to match the path in `server/index.mjs` and in `tsconfig.json`
     outDir: 'client/dist',
+    // Penrose's WASM optimizer initializes with top-level await.
+    target: 'esnext',
   },
   plugins: [
     react(),

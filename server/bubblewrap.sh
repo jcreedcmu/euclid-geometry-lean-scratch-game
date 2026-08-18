@@ -1,4 +1,4 @@
-#/bin/bash
+#!/bin/bash
 
 # Limit CPU time per process to 1h
 ulimit -t 3600

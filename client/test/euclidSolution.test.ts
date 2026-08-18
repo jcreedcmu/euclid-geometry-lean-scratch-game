@@ -1,0 +1,29 @@
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+import * as Blockly from 'blockly';
+
+import { defineBlocks } from '../src/blocks';
+
+describe('authored Euclid solutions', () => {
+  test('the Euclid I.1 boss solution deserializes in Blockly', () => {
+    defineBlocks();
+    const solutionPath = path.resolve(process.cwd(), 'EuclidGame/solutions/EuclidI1__2.json');
+    const savedState = JSON.parse(fs.readFileSync(solutionPath, 'utf8'));
+    // A headless Workspace cannot instantiate the SVG-only outer lemma block,
+    // so exercise the exact proof chain that App.graftSolutionBody inserts.
+    const proof = savedState.blocks.blocks[0].inputs.LEMMA_PROOF.block;
+    const state = { blocks: { languageVersion: 0, blocks: [proof] } };
+    const workspace = new Blockly.Workspace();
+
+    expect(() => Blockly.serialization.workspaces.load(state, workspace)).not.toThrow();
+    expect(workspace.getAllBlocks(false).map(block => block.type)).toEqual([
+      'euclid_construct_circle',
+      'euclid_construct_circle',
+      'euclid_circles_intersect',
+      'euclid_choose_triangle_vertex',
+      'euclid_equal_radii',
+      'euclid_equal_radii',
+      'euclid_finish_equilateral',
+    ]);
+  });
+});

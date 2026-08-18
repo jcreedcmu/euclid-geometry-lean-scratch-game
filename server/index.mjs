@@ -81,7 +81,9 @@ function startServerProcess(project) {
   let projectPath = path.join(projectsBasePath, project)
 
   let serverProcess
-  if (isDevelopment) {
+  // Bubblewrap is Linux-only. Local production builds on macOS/Windows still
+  // need to launch the pinned Lake project directly.
+  if (isDevelopment || process.platform !== 'linux') {
     if (!isGithubAction) {
       console.warn("Running without Bubblewrap container!")
     }

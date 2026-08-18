@@ -44,6 +44,8 @@ const DEFAULT_URI = 'file:///blockly/Blockly.lean';
 // live here.
 const DEFAULT_PRELUDE = `import MathlibDemo.Preamble
 
+open IncidenceGeometry
+
 -- Generated proofs include no-op skip anchors (gap markers); without this the
 -- unused-tactic linter would flag every one.
 set_option linter.unusedTactic false
@@ -113,6 +115,26 @@ export interface GoalInfo {
 /** mvarId → GoalInfo, for every leaf goal in the current evaluation. */
 export type GoalInfoMap = Map<string, GoalInfo>;
 
+export interface GeometryObject {
+  id: string;
+  name: string;
+  kind: 'Point' | 'Line' | 'Circle';
+}
+
+export interface GeometryRelation {
+  hypId: string;
+  hypName: string;
+  kind: 'Between' | 'OnLine' | 'OnCircle' | 'InCircle' | 'CenterCircle' | 'CirclesInter';
+  args: string[];
+}
+
+export interface GeometryState {
+  objects: GeometryObject[];
+  relations: GeometryRelation[];
+}
+
+export type GeometryStateMap = Map<string, GeometryState>;
+
 export interface ContributionDiagnostic {
   range: Range; // contribution-relative
   severity?: number;
@@ -132,6 +154,8 @@ export interface EvaluationResult {
   /** Server-extracted info about each leaf goal (hypothesis kinds and
    * target syntax), keyed by mvarId. */
   goalInfoMap: GoalInfoMap;
+  /** SyntheticEuclid4 objects and relations, normalized server-side for diagrams. */
+  geometryStateMap: GeometryStateMap;
   /** True iff there are no error diagnostics and no leaf goals. */
   complete: boolean;
 }
@@ -319,9 +343,12 @@ export class LevelEvaluator {
     // syntax) via the in-memory-prelude `getGoalInfo` RPC. Position
     // must be after the prelude so the method is registered.
     const goalInfoMap: GoalInfoMap = new Map();
+    const geometryStateMap: GeometryStateMap = new Map();
     for (const { goal } of leafGoals) {
       const info = await this.goalInfoForGoal(goal);
       if (info) goalInfoMap.set(info.mvarId, info);
+      const geometry = await this.geometryStateForGoal(goal);
+      if (geometry) geometryStateMap.set(goal.mvarId, geometry);
     }
 
     // `complete` must account for errors ANYWHERE in the file, not just
@@ -343,7 +370,7 @@ export class LevelEvaluator {
       });
     }
 
-    return { diagnostics, leafGoals, goalInfoMap, complete };
+    return { diagnostics, leafGoals, goalInfoMap, geometryStateMap, complete };
   }
 
   /**
@@ -394,6 +421,23 @@ export class LevelEvaluator {
       };
     } catch (err) {
       logError(TAG, 'getGoalInfo failed:', err);
+      return null;
+    }
+  }
+
+  /** Normalized SyntheticEuclid4 context used by the Penrose diagram panel. */
+  async geometryStateForGoal(goal: InteractiveGoal): Promise<GeometryState | null> {
+    if (!goal.ctx || !goal.mvarId) return null;
+    try {
+      const callPos: Position = { line: this.preludeLineCount, character: 0 };
+      return await this.session.widgetRpcCall<GeometryState>(
+        this.uri,
+        'getEuclideanState',
+        { ctx: goal.ctx, mvarId: goal.mvarId },
+        callPos,
+      );
+    } catch (err) {
+      logError(TAG, 'getEuclideanState failed:', err);
       return null;
     }
   }

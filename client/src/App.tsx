@@ -34,6 +34,7 @@ import type { NavigationState, LevelDefinition } from './gameData';
 import { Modal } from './Modal';
 import { useLevelTutorial } from './useLevelTutorial';
 import { WorldOverview3D } from './WorldOverview3D';
+import { GeometryDiagram } from './geometry/GeometryDiagram';
 
 // CSS
 import './css/App.css'
@@ -105,7 +106,7 @@ function App() {
   leafPillsRef.current = leafPills;
 
   const blocklyRef = useRef<BlocklyHandle>(null);
-  const [goalsPanelWidth, setGoalsPanelWidth] = useState(300);
+  const [goalsPanelWidth, setGoalsPanelWidth] = useState(430);
   // Resize whole layout on goals panel resize
   useLayoutEffect(() => {
     window.dispatchEvent(new Event('resize'));
@@ -657,6 +658,9 @@ function App() {
   const selectedTab = selection?.kind === 'leaf' ? selection.index : null;
   const overrideGoal = selection?.kind === 'pill' ? pillGoals : null;
   const goalInfoMap = evaluation?.goalInfoMap ?? new Map();
+  const selectedGeometry = selection?.kind === 'leaf'
+    ? evaluation?.geometryStateMap.get(evaluation.leafGoals[selection.index]?.goal.mvarId)
+    : undefined;
   const diagnostics = evaluation?.diagnostics ?? [];
 
   return <div className="app-root">
@@ -756,20 +760,23 @@ function App() {
             <span>Loading goals...</span>
           </div>
         ) : (
-          <Goals
-            goals={goalsForView}
-            selectedGoal={selectedTab}
-            onSelectGoal={selectLeaf}
-            overrideGoal={overrideGoal}
-            overrideGoalInfo={pillGoalInfo}
-            pending={pillPending}
-            convGoalTargets={pillConvTargets}
-            goalInfoMap={goalInfoMap}
-            allowedAffordances={getAllowedAffordances(effectivePermissions)}
-            onHypDragStart={(name, e, mode) => blocklyRef.current?.startHypDrag(name, e, mode)}
-            onGoalDragStart={(e, affordance) => blocklyRef.current?.startGoalDrag(e, affordance)}
-            onSubexprDrag={(enterArgs, e) => blocklyRef.current?.startEnterDrag(enterArgs, e)}
-          />
+          <>
+            <GeometryDiagram state={selectedGeometry} />
+            <Goals
+              goals={goalsForView}
+              selectedGoal={selectedTab}
+              onSelectGoal={selectLeaf}
+              overrideGoal={overrideGoal}
+              overrideGoalInfo={pillGoalInfo}
+              pending={pillPending}
+              convGoalTargets={pillConvTargets}
+              goalInfoMap={goalInfoMap}
+              allowedAffordances={getAllowedAffordances(effectivePermissions)}
+              onHypDragStart={(name, e, mode) => blocklyRef.current?.startHypDrag(name, e, mode)}
+              onGoalDragStart={(e, affordance) => blocklyRef.current?.startGoalDrag(e, affordance)}
+              onSubexprDrag={(enterArgs, e) => blocklyRef.current?.startEnterDrag(enterArgs, e)}
+            />
+          </>
         )}
         {diagnostics.length > 0 && (
           <div className="diagnostics">

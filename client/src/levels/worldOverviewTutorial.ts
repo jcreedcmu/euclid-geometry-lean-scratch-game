@@ -3,13 +3,13 @@ import type { TutorialStep } from '../gameData';
 const tutorial: TutorialStep[] = [
   {
     target: '.world-3d-container',
-    title: 'Welcome to Real Analysis, The Game!',
+    title: 'Welcome to Euclid Geometry, The Game!',
     content: 'This tutorial will show you around.',
     placement: 'center',
   },
   {
     target: '.world-3d-why-btn',
-    content: 'Want to know what our Course - ahem, Game - is all about? Click on "Why Real Analysis?".',
+    content: 'Learn why the game keeps formal proof separate from the sample diagram.',
     placement: 'bottom',
   },
   {
@@ -24,7 +24,7 @@ const tutorial: TutorialStep[] = [
   },
   {
     target: '.world-3d-first-world-anchor',
-    content: 'When you are ready to play, click on the Tutorial World to get started.  Enjoy the Game!',
+    content: 'When you are ready, click the Foundations world to begin constructing geometry.',
     placement: 'bottom',
   },
 ];

@@ -160,14 +160,14 @@ export function formatDisplay(level: LevelDefinition): string | undefined {
 // into a synchronous map of path → module.
 
 const jsonLevelModules = import.meta.glob<LevelDefinition & { index?: number }>(
-  '../../RealAnalysisGame/.lake/gamedata/level__*__*.json',
+  '../../EuclidGame/.lake/gamedata/level__*__*.json',
   { eager: true },
 );
 
 // Authored block solutions, one Blockly workspace per level, keyed by file
 // name "<World>__<N>" to match the emitted `level__<World>__<N>.json` ids.
 const solutionModules = import.meta.glob<{ default: BlocklyState }>(
-  '../../RealAnalysisGame/solutions/*/*.json',
+  '../../EuclidGame/solutions/**/*.json',
   { eager: true },
 );
 const solutionsByKey: Record<string, BlocklyState> = {};
@@ -200,6 +200,19 @@ for (const [, mod] of Object.entries(tutorialModules)) {
 
 // Group JSON levels by world, sorted by index.
 const levelsByWorld: Record<string, LevelDefinition[]> = {};
+const euclidBlockPermissions: LevelPermission[] = [
+  { t: 'allowTactic', tacticName: 'euclid_construct_circle' },
+  { t: 'allowTactic', tacticName: 'euclid_circles_intersect' },
+  { t: 'allowTactic', tacticName: 'euclid_choose_triangle_vertex' },
+  { t: 'allowTactic', tacticName: 'euclid_equal_radii' },
+  { t: 'allowTactic', tacticName: 'euclid_finish_equilateral' },
+  { t: 'allowTactic', tacticName: 'tactic_use' },
+  { t: 'allowTactic', tacticName: 'tactic_constructor' },
+  { t: 'allowTactic', tacticName: 'tactic_exact' },
+  { t: 'allowTactic', tacticName: 'prop' },
+  { t: 'allowAffordance', affordance: 'use' },
+  { t: 'allowAffordance', affordance: 'apply' },
+];
 for (const [path, data] of Object.entries(jsonLevelModules)) {
   const match = path.match(/level__([^_]+)__(\d+)\.json$/);
   if (!match || !data) continue;
@@ -207,7 +220,11 @@ for (const [path, data] of Object.entries(jsonLevelModules)) {
   const levelIdx = parseInt(match[2], 10);
   if (!levelsByWorld[worldId])
     levelsByWorld[worldId] = [];
-  levelsByWorld[worldId].push({ ...data, levelNumber: levelIdx });
+  levelsByWorld[worldId].push({
+    ...data,
+    permissions: euclidBlockPermissions,
+    levelNumber: levelIdx,
+  });
 }
 for (const worldId of Object.keys(levelsByWorld)) {
   levelsByWorld[worldId].sort((a, b) => (a.levelNumber ?? 0) - (b.levelNumber ?? 0));
@@ -235,7 +252,7 @@ const gameManifestModules = import.meta.glob<{
     nodes: Record<string, { title?: string }>;
     edges: [string, string][];
   };
-}>('../../RealAnalysisGame/.lake/gamedata/game.json', { eager: true });
+}>('../../EuclidGame/.lake/gamedata/game.json', { eager: true });
 const gameManifest = Object.values(gameManifestModules)[0];
 const worldNodes = gameManifest?.worlds.nodes ?? {};
 const worldEdges = gameManifest?.worlds.edges ?? [];

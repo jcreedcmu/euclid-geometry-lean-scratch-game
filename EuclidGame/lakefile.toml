@@ -1,0 +1,19 @@
+name = "EuclidGame"
+defaultTargets = ["EuclidGame"]
+
+leanOptions = [
+  { name = "linter.all", value = false },
+  { name = "tactic.hygienic", value = false }
+]
+
+[[require]]
+name = "LeanBlocksGame"
+path = "../LeanBlocksGame"
+
+[[require]]
+name = "synthetic_euclid_4"
+git = "https://github.com/ah1112/synthetic_euclid_4.git"
+rev = "4e20409da008849747314d734855ba4f745cd30a"
+
+[[lean_lib]]
+name = "EuclidGame"
