@@ -11,26 +11,26 @@ Lean context.
 "
 
 Level 1
+Title "Draw a line"
+Introduction "Draw a line through A and B, name each incidence fact, then finish using those facts by name."
+Statement [IncidenceGeometry] (A B : Point) :
+    ∃ l, OnLine A l ∧ OnLine B l := by
+  exact line_of_pts A B
+
+Level 2
 Title "Construct a circle"
 Introduction "Construct a circle centered at A and passing through B."
 Statement [IncidenceGeometry] (A B : Point) (hAB : A ≠ B) :
     ∃ α, CenterCircle A α ∧ OnCircle B α := by
   exact circle_of_ne hAB
 
-Level 2
+Level 3
 Title "Equal radii"
 Introduction "Points on the same circle have equal distance from its center."
 Statement [IncidenceGeometry] (A B C : Point) (α : Circle)
     (hAα : CenterCircle A α) (hBα : OnCircle B α) (hCα : OnCircle C α) :
     distance {A, B}ᵤ = distance {A, C}ᵤ := by
   exact distance_eq_of_oncircle hAα hBα hCα
-
-Level 3
-Title "Draw a line"
-Introduction "Draw a line through A and B, and name the fact that each point lies on it."
-Statement [IncidenceGeometry] (A B : Point) :
-    ∃ l, OnLine A l ∧ OnLine B l := by
-  exact line_of_pts A B
 
 Level 4
 Title "Make two circles intersect"

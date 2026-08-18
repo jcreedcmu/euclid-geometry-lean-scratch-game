@@ -27,6 +27,12 @@ const SOLUTIONS_DIR = 'RealAnalysisGame/solutions';
 /** Collapse whitespace so the comparison ignores indentation and line breaks. */
 const norm = (s: string): string => s.replace(/\s+/g, ' ').trim();
 
+/** The block generator intentionally disables `use`'s automatic discharger.
+ * Reference proofs predate that pedagogical annotation, so erase only the
+ * annotation when comparing their otherwise identical tactic transcripts. */
+const normForLedger = (s: string): string =>
+  norm(s).replace(/use \(discharger := skip\)/g, 'use');
+
 /** Proof body = everything after the lemma's first `:= by`, with the synthetic
  * trailing `skip` marker-anchor (added by the lemma codegen, not a real tactic)
  * dropped. */
@@ -67,7 +73,7 @@ describe('block solutions match their reference proofs', () => {
       expect(LEDGER[key]).toBeDefined();
       const state = JSON.parse(readFileSync(file, 'utf8')) as BlocklyState;
       const got = proofBody(workspaceToLean(state).leanCode);
-      expect(got).toBe(norm(LEDGER[key] ?? ''));
+      expect(normForLedger(got)).toBe(normForLedger(LEDGER[key] ?? ''));
     });
   }
 });

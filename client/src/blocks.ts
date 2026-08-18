@@ -236,6 +236,25 @@ function defineEuclidGeometry() {
       helpUrl: '',
     },
     {
+      type: 'euclid_finish_line',
+      message0: 'Finish with line %1 through %2 and %3',
+      args0: [
+        { type: 'field_geometry_name', name: 'LINE', text: 'l', kind: 'line' },
+        { type: 'field_geometry_name', name: 'POINT1', text: 'A', kind: 'point' },
+        { type: 'field_geometry_name', name: 'POINT2', text: 'B', kind: 'point' },
+      ],
+      message1: 'using named facts %1 for the first point and %2 for the second',
+      args1: [
+        { type: 'field_monospace_input', name: 'POINT1_FACT', text: 'hAl' },
+        { type: 'field_monospace_input', name: 'POINT2_FACT', text: 'hBl' },
+      ],
+      previousStatement: 'tactic',
+      nextStatement: 'tactic',
+      colour: 205,
+      tooltip: 'Finish the line-existence goal by assigning each incidence proof by name.',
+      helpUrl: '',
+    },
+    {
       type: 'euclid_construct_circle',
       message0: 'Construct circle %1 centered at %2 through %3 using %4',
       args0: [
@@ -603,7 +622,7 @@ function defineMisc() {
         'previousStatement': 'tactic',
         'nextStatement': 'tactic',
         'style': 'logic_blocks',
-        'tooltip': name,
+        'tooltip': 'Choose explicit witnesses without automatically solving the resulting goals.',
         'helpUrl': name,
         'mutator': 'multi_arg_tactic_buttons',
       };

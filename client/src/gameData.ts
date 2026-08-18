@@ -203,6 +203,7 @@ for (const [, mod] of Object.entries(tutorialModules)) {
 const levelsByWorld: Record<string, LevelDefinition[]> = {};
 const euclidBlockPermissions: LevelPermission[] = [
   { t: 'allowTactic', tacticName: 'euclid_construct_line' },
+  { t: 'allowTactic', tacticName: 'euclid_finish_line' },
   { t: 'allowTactic', tacticName: 'euclid_construct_circle' },
   { t: 'allowTactic', tacticName: 'euclid_circle_intersection' },
   { t: 'allowTactic', tacticName: 'euclid_circles_intersect' },

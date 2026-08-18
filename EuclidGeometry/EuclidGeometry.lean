@@ -101,6 +101,14 @@ theorem distance_comm (A B : Point) : distance {A, B}ᵤ = distance {B, A}ᵤ :=
 theorem line_of_pts (A B : Point) : ∃ l, OnLine A l ∧ OnLine B l :=
   IncidenceGeometry.line_of_pts A B
 
+/-- Package a line and its two named incidence facts as the existential goal.
+The proof arguments are named so callers need not remember the conjunction's
+internal left-to-right order. -/
+theorem line_exists_of_online {A B : Point} {l : Line}
+    (hA : OnLine A l) (hB : OnLine B l) :
+    ∃ l, OnLine A l ∧ OnLine B l :=
+  ⟨l, hA, hB⟩
+
 /-- Construct a circle with a named center and a named point on it. -/
 theorem circle_of_ne {A B : Point} (hAB : A ≠ B) :
     ∃ α, CenterCircle A α ∧ OnCircle B α :=
