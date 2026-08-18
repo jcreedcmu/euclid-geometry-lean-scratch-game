@@ -97,6 +97,10 @@ theorem between_ends_comm (A B C : Point) :
 theorem distance_comm (A B : Point) : distance {A, B}ᵤ = distance {B, A}ᵤ := by
   rw [pointPair_comm A B]
 
+/-- Draw a line through two points and name both incidence facts. -/
+theorem line_of_pts (A B : Point) : ∃ l, OnLine A l ∧ OnLine B l :=
+  IncidenceGeometry.line_of_pts A B
+
 /-- Construct a circle with a named center and a named point on it. -/
 theorem circle_of_ne {A B : Point} (hAB : A ≠ B) :
     ∃ α, CenterCircle A α ∧ OnCircle B α :=

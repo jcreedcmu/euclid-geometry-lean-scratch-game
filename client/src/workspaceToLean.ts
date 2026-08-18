@@ -203,6 +203,19 @@ function blockToChunks(
       return chunks; // Early return - no indent prefix for prop_declaration
     }
 
+    case 'euclid_construct_line': {
+      const line = fields['LINE'] ?? 'l';
+      const point1 = fields['POINT1'] ?? 'A';
+      const point2 = fields['POINT2'] ?? 'B';
+      const point1Fact = fields['POINT1_FACT'] ?? 'hAl';
+      const point2Fact = fields['POINT2_FACT'] ?? 'hBl';
+      chunks = [...indentChunk, chunk(
+        `rcases line_of_pts ${point1} ${point2} with ⟨${line}, ${point1Fact}, ${point2Fact}⟩\n`,
+        blockId,
+      )];
+      break;
+    }
+
     case 'euclid_construct_circle': {
       const circle = fields['CIRCLE'] ?? 'α';
       const centerFact = fields['CENTER_FACT'] ?? 'hCenter';
@@ -210,6 +223,23 @@ function blockToChunks(
       const ne = fields['NE'] ?? 'hAB';
       chunks = [...indentChunk, chunk(
         `rcases circle_of_ne ${ne} with ⟨${circle}, ${centerFact}, ${pointFact}⟩\n`, blockId,
+      )];
+      break;
+    }
+
+    case 'euclid_circle_intersection': {
+      const fact = fields['FACT'] ?? 'hαβ';
+      const circle1 = fields['CIRCLE1'] ?? 'α';
+      const circle2 = fields['CIRCLE2'] ?? 'β';
+      const point2On1 = fields['POINT2_ON_1'] ?? 'hBα';
+      const point1On2 = fields['POINT1_ON_2'] ?? 'hAβ';
+      const point1Inside1 = fields['POINT1_INSIDE_1'] ?? 'hAinα';
+      const point2Inside2 = fields['POINT2_INSIDE_2'] ?? 'hBinβ';
+      chunks = [...indentChunk, chunk(
+        `have ${fact} : CirclesInter ${circle1} ${circle2} := ` +
+        `circlesinter_of_inside_on_circle ${point2On1} ${point1On2} ` +
+        `${point1Inside1} ${point2Inside2}\n`,
+        blockId,
       )];
       break;
     }

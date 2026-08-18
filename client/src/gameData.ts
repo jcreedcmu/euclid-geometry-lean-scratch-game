@@ -202,7 +202,9 @@ for (const [, mod] of Object.entries(tutorialModules)) {
 // Group JSON levels by world, sorted by index.
 const levelsByWorld: Record<string, LevelDefinition[]> = {};
 const euclidBlockPermissions: LevelPermission[] = [
+  { t: 'allowTactic', tacticName: 'euclid_construct_line' },
   { t: 'allowTactic', tacticName: 'euclid_construct_circle' },
+  { t: 'allowTactic', tacticName: 'euclid_circle_intersection' },
   { t: 'allowTactic', tacticName: 'euclid_circles_intersect' },
   { t: 'allowTactic', tacticName: 'euclid_choose_triangle_vertex' },
   { t: 'allowTactic', tacticName: 'euclid_equal_radii' },

@@ -217,6 +217,25 @@ export function defineBlocks() {
 function defineEuclidGeometry() {
   defineBlocksWithBeforePills([
     {
+      type: 'euclid_construct_line',
+      message0: 'Draw line %1 through %2 and %3',
+      args0: [
+        { type: 'field_geometry_name', name: 'LINE', text: 'l', kind: 'line' },
+        { type: 'field_geometry_name', name: 'POINT1', text: 'A', kind: 'point' },
+        { type: 'field_geometry_name', name: 'POINT2', text: 'B', kind: 'point' },
+      ],
+      message1: 'name facts %1 : first point on line, %2 : second point on line',
+      args1: [
+        { type: 'field_monospace_input', name: 'POINT1_FACT', text: 'hAl' },
+        { type: 'field_monospace_input', name: 'POINT2_FACT', text: 'hBl' },
+      ],
+      previousStatement: 'tactic',
+      nextStatement: 'tactic',
+      colour: 205,
+      tooltip: 'Draw a line through two points and name both incidence facts.',
+      helpUrl: '',
+    },
+    {
       type: 'euclid_construct_circle',
       message0: 'Construct circle %1 centered at %2 through %3 using %4',
       args0: [
@@ -234,6 +253,32 @@ function defineEuclidGeometry() {
       nextStatement: 'tactic',
       colour: 205,
       tooltip: 'Construct a circle and explicitly name its center and incidence facts.',
+      helpUrl: '',
+    },
+    {
+      type: 'euclid_circle_intersection',
+      message0: 'Have %1 : circles %2 and %3 intersect',
+      args0: [
+        { type: 'field_monospace_input', name: 'FACT', text: 'hαβ' },
+        { type: 'field_geometry_name', name: 'CIRCLE1', text: 'α', kind: 'circle' },
+        { type: 'field_geometry_name', name: 'CIRCLE2', text: 'β', kind: 'circle' },
+      ],
+      message1: 'because %1 is inside the first circle by %2 and on the second by %3',
+      args1: [
+        { type: 'field_geometry_name', name: 'POINT1', text: 'A', kind: 'point' },
+        { type: 'field_monospace_input', name: 'POINT1_INSIDE_1', text: 'hAinα' },
+        { type: 'field_monospace_input', name: 'POINT1_ON_2', text: 'hAβ' },
+      ],
+      message2: 'and %1 is on the first circle by %2 and inside the second by %3',
+      args2: [
+        { type: 'field_geometry_name', name: 'POINT2', text: 'B', kind: 'point' },
+        { type: 'field_monospace_input', name: 'POINT2_ON_1', text: 'hBα' },
+        { type: 'field_monospace_input', name: 'POINT2_INSIDE_2', text: 'hBinβ' },
+      ],
+      previousStatement: 'tactic',
+      nextStatement: 'tactic',
+      colour: 205,
+      tooltip: 'Prove two circles intersect from reciprocal inside/on-circle witnesses.',
       helpUrl: '',
     },
     {

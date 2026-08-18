@@ -389,6 +389,35 @@ describe('workspaceToLean', () => {
   });
 
   describe('Euclid geometry blocks', () => {
+    test('foundation construction blocks expose line and circle-intersection facts', () => {
+      const intersection: Block = {
+        type: 'euclid_circle_intersection', id: 'intersection',
+        fields: {
+          FACT: 'hαβ', CIRCLE1: 'α', CIRCLE2: 'β', POINT1: 'A', POINT2: 'B',
+          POINT1_INSIDE_1: 'hAinα', POINT1_ON_2: 'hAβ',
+          POINT2_ON_1: 'hBα', POINT2_INSIDE_2: 'hBinβ',
+        },
+      };
+      const line: Block = {
+        type: 'euclid_construct_line', id: 'line',
+        fields: {
+          LINE: 'l', POINT1: 'A', POINT2: 'B', POINT1_FACT: 'hAl', POINT2_FACT: 'hBl',
+        },
+        next: { block: intersection },
+      };
+
+      const { leanCode } = workspaceToLean(workspace(lemma(
+        'foundations',
+        '[IncidenceGeometry] (A B : Point) (α β : Circle) : True',
+        line,
+      )));
+
+      expect(leanCode).toContain('rcases line_of_pts A B with ⟨l, hAl, hBl⟩');
+      expect(leanCode).toContain(
+        'have hαβ : CirclesInter α β := circlesinter_of_inside_on_circle hBα hAβ hAinα hBinβ',
+      );
+    });
+
     test('Euclid I.1 blocks emit the unordered EuclidGeometry façade', () => {
       const finish: Block = {
         type: 'euclid_finish_equilateral', id: 'finish',

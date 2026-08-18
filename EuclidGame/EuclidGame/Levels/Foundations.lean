@@ -24,3 +24,19 @@ Statement [IncidenceGeometry] (A B C : Point) (α : Circle)
     (hAα : CenterCircle A α) (hBα : OnCircle B α) (hCα : OnCircle C α) :
     distance {A, B}ᵤ = distance {A, C}ᵤ := by
   exact distance_eq_of_oncircle hAα hBα hCα
+
+Level 3
+Title "Draw a line"
+Introduction "Draw a line through A and B, and name the fact that each point lies on it."
+Statement [IncidenceGeometry] (A B : Point) :
+    ∃ l, OnLine A l ∧ OnLine B l := by
+  exact line_of_pts A B
+
+Level 4
+Title "Make two circles intersect"
+Introduction "A is inside α and on β, while B is on α and inside β. Use these reciprocal witnesses to show that the circles intersect."
+Statement [IncidenceGeometry] (A B : Point) (α β : Circle)
+    (hAinα : InCircle A α) (hAβ : OnCircle A β)
+    (hBα : OnCircle B α) (hBinβ : InCircle B β) :
+    CirclesInter α β := by
+  exact circlesinter_of_inside_on_circle hBα hAβ hAinα hBinβ
