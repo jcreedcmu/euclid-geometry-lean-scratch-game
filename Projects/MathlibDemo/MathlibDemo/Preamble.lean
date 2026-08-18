@@ -12,7 +12,7 @@ Anything that varies per level (e.g. domain-specific definitions like
 `client/src/LevelEvaluator.ts`, not here.
 -/
 import Mathlib
-import SyntheticEuclid4
+import EuclidGeometry
 
 /-
   Per-goal information extracted from the Lean `Expr` AST and served to
@@ -224,10 +224,27 @@ private def geometryObjectKind? (e : Expr) : Option String :=
   else none
 
 open Lean Server Widget Elab Meta in
+private def pointPairArgs? (e : Expr) : Option (Expr × Expr) :=
+  if let some (_, A, B) := e.app3? ``EuclidGeometry.pointPair then some (A, B)
+  else none
+
+open Lean Server Widget Elab Meta in
 private def geometryRelation? (e : Expr) : MetaM (Option (String × Array String)) := do
   let named (kind : String) (args : Array Expr) := do
     return some (kind, ← args.mapM geometryExprName)
-  if let some (_, a, b, c) := e.app4? ``IncidenceGeometry.B then
+  if let some (_, l, ends) := e.app3? ``EuclidGeometry.OppSide then
+    match pointPairArgs? ends with
+    | some (A, B) => named "OppSide" #[l, A, B]
+    | none => return none
+  else if let some (_, l, ends) := e.app3? ``EuclidGeometry.SameSide then
+    match pointPairArgs? ends with
+    | some (A, B) => named "SameSide" #[l, A, B]
+    | none => return none
+  else if let some (_, B, ends) := e.app3? ``EuclidGeometry.Between then
+    match pointPairArgs? ends with
+    | some (A, C) => named "Between" #[A, B, C]
+    | none => return none
+  else if let some (_, a, b, c) := e.app4? ``IncidenceGeometry.B then
     named "Between" #[a, b, c]
   else if let some (_, a, L) := e.app3? ``IncidenceGeometry.OnLine then
     named "OnLine" #[a, L]

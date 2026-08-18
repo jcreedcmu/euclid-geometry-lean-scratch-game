@@ -137,9 +137,34 @@ class FieldMonospaceInput extends FieldTextInput {
   }
 }
 
+export type GeometryNameKind = 'point' | 'line' | 'circle';
+
+const geometryNamePatterns: Record<GeometryNameKind, RegExp> = {
+  point: /^[A-Z](?:[0-9₀-₉']*)$/u,
+  line: /^[a-z](?:[0-9₀-₉']*)$/u,
+  circle: /^[α-ω](?:[0-9₀-₉']*)$/u,
+};
+
+/** The game convention is semantic, not merely a choice of defaults. */
+export function isGeometryName(kind: GeometryNameKind, value: string): boolean {
+  return geometryNamePatterns[kind].test(value);
+}
+
+class FieldGeometryName extends FieldMonospaceInput {
+  constructor(value: string, readonly kind: GeometryNameKind) {
+    super(value);
+    this.setValidator(candidate => isGeometryName(kind, candidate) ? candidate : null);
+  }
+
+  static fromJson(options: FieldConfig & { text?: string; kind: GeometryNameKind }): FieldGeometryName {
+    return new FieldGeometryName(options.text ?? '', options.kind);
+  }
+}
+
 // Register the custom field types
 blockly.fieldRegistry.register('field_theorem_statement', FieldTheoremStatement);
 blockly.fieldRegistry.register('field_monospace_input', FieldMonospaceInput);
+blockly.fieldRegistry.register('field_geometry_name', FieldGeometryName);
 
 // Register extensions (must happen exactly once, before any block definitions)
 blockly.Extensions.register('lemma_init', function(this: blockly.Block) {
@@ -170,9 +195,9 @@ function defineEuclidGeometry() {
       type: 'euclid_construct_circle',
       message0: 'Construct circle %1 centered at %2 through %3 using %4',
       args0: [
-        { type: 'field_monospace_input', name: 'CIRCLE', text: 'α' },
-        { type: 'field_monospace_input', name: 'CENTER', text: 'A' },
-        { type: 'field_monospace_input', name: 'POINT', text: 'B' },
+        { type: 'field_geometry_name', name: 'CIRCLE', text: 'α', kind: 'circle' },
+        { type: 'field_geometry_name', name: 'CENTER', text: 'A', kind: 'point' },
+        { type: 'field_geometry_name', name: 'POINT', text: 'B', kind: 'point' },
         { type: 'field_monospace_input', name: 'NE', text: 'hAB' },
       ],
       message1: 'name facts %1 : center, %2 : on circle',
@@ -191,8 +216,8 @@ function defineEuclidGeometry() {
       message0: 'Have %1 : circles %2 and %3 intersect',
       args0: [
         { type: 'field_monospace_input', name: 'FACT', text: 'hαβ' },
-        { type: 'field_monospace_input', name: 'CIRCLE1', text: 'α' },
-        { type: 'field_monospace_input', name: 'CIRCLE2', text: 'β' },
+        { type: 'field_geometry_name', name: 'CIRCLE1', text: 'α', kind: 'circle' },
+        { type: 'field_geometry_name', name: 'CIRCLE2', text: 'β', kind: 'circle' },
       ],
       message1: 'from %1 %2 %3 %4',
       args1: [
@@ -211,9 +236,9 @@ function defineEuclidGeometry() {
       type: 'euclid_choose_triangle_vertex',
       message0: 'Choose intersection %1 of %2 and %3 using %4',
       args0: [
-        { type: 'field_monospace_input', name: 'POINT', text: 'C' },
-        { type: 'field_monospace_input', name: 'CIRCLE1', text: 'α' },
-        { type: 'field_monospace_input', name: 'CIRCLE2', text: 'β' },
+        { type: 'field_geometry_name', name: 'POINT', text: 'C', kind: 'point' },
+        { type: 'field_geometry_name', name: 'CIRCLE1', text: 'α', kind: 'circle' },
+        { type: 'field_geometry_name', name: 'CIRCLE2', text: 'β', kind: 'circle' },
         { type: 'field_monospace_input', name: 'INTER', text: 'hαβ' },
       ],
       message1: 'centers %1 %2; name %3 %4',
@@ -225,13 +250,13 @@ function defineEuclidGeometry() {
       ],
       message2: 'auxiliary names point %1 line %2, facts %3 %4 %5 %6 %7',
       args2: [
-        { type: 'field_monospace_input', name: 'OTHER_POINT', text: 'D' },
-        { type: 'field_monospace_input', name: 'LINE', text: 'L' },
-        { type: 'field_monospace_input', name: 'CENTER1_ON_LINE', text: 'hAL' },
-        { type: 'field_monospace_input', name: 'CENTER2_ON_LINE', text: 'hBL' },
+        { type: 'field_geometry_name', name: 'OTHER_POINT', text: 'D', kind: 'point' },
+        { type: 'field_geometry_name', name: 'LINE', text: 'l', kind: 'line' },
+        { type: 'field_monospace_input', name: 'CENTER1_ON_LINE', text: 'hAl' },
+        { type: 'field_monospace_input', name: 'CENTER2_ON_LINE', text: 'hBl' },
         { type: 'field_monospace_input', name: 'OTHER_ON1', text: 'hDα' },
         { type: 'field_monospace_input', name: 'OTHER_ON2', text: 'hDβ' },
-        { type: 'field_monospace_input', name: 'DIFFSIDE', text: 'hCDL' },
+        { type: 'field_monospace_input', name: 'OPP_SIDE', text: 'hCDl' },
       ],
       previousStatement: 'tactic',
       nextStatement: 'tactic',
@@ -244,8 +269,8 @@ function defineEuclidGeometry() {
       message0: 'Have %1 : %2 = %3 because they are radii',
       args0: [
         { type: 'field_monospace_input', name: 'FACT', text: 'hABAC' },
-        { type: 'field_monospace_input', name: 'LEFT', text: 'length A B' },
-        { type: 'field_monospace_input', name: 'RIGHT', text: 'length A C' },
+        { type: 'field_monospace_input', name: 'LEFT', text: 'distance {A, B}ᵤ' },
+        { type: 'field_monospace_input', name: 'RIGHT', text: 'distance {A, C}ᵤ' },
       ],
       message1: 'using center %1 and points %2 %3',
       args1: [
@@ -263,11 +288,11 @@ function defineEuclidGeometry() {
       type: 'euclid_finish_equilateral',
       message0: 'Finish with vertex %1 using %2 %3 %4 %5 %6 %7',
       args0: [
-        { type: 'field_monospace_input', name: 'POINT', text: 'C' },
+        { type: 'field_geometry_name', name: 'POINT', text: 'C', kind: 'point' },
         { type: 'field_monospace_input', name: 'NE', text: 'hAB' },
-        { type: 'field_monospace_input', name: 'A_ON_LINE', text: 'hAL' },
-        { type: 'field_monospace_input', name: 'B_ON_LINE', text: 'hBL' },
-        { type: 'field_monospace_input', name: 'OFF_LINE', text: 'hCDL.1' },
+        { type: 'field_monospace_input', name: 'A_ON_LINE', text: 'hAl' },
+        { type: 'field_monospace_input', name: 'B_ON_LINE', text: 'hBl' },
+        { type: 'field_monospace_input', name: 'OPP_SIDE', text: 'hCDl' },
         { type: 'field_monospace_input', name: 'RADIUS1', text: 'hABAC' },
         { type: 'field_monospace_input', name: 'RADIUS2', text: 'hBCBA' },
       ],

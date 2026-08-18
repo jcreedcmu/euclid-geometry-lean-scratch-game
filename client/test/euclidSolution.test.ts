@@ -2,9 +2,19 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as Blockly from 'blockly';
 
-import { defineBlocks } from '../src/blocks';
+import { defineBlocks, isGeometryName } from '../src/blocks';
 
 describe('authored Euclid solutions', () => {
+  test('object names follow the point/line/circle convention', () => {
+    expect(isGeometryName('point', 'A')).toBe(true);
+    expect(isGeometryName('point', 'A₁')).toBe(true);
+    expect(isGeometryName('point', 'a')).toBe(false);
+    expect(isGeometryName('line', 'l')).toBe(true);
+    expect(isGeometryName('line', 'L')).toBe(false);
+    expect(isGeometryName('circle', 'α')).toBe(true);
+    expect(isGeometryName('circle', 'c')).toBe(false);
+  });
+
   test('the Euclid I.1 boss solution deserializes in Blockly', () => {
     defineBlocks();
     const solutionPath = path.resolve(process.cwd(), 'EuclidGame/solutions/EuclidI1__2.json');

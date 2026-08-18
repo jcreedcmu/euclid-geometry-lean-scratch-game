@@ -8,7 +8,7 @@
         "fields": {
           "THEOREM_BLOCK_LABEL": "Boss: construct an equilateral triangle",
           "THEOREM_NAME": "EuclidI1_2",
-          "THEOREM_DECLARATION": "[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ C, eq_tri A B C"
+          "THEOREM_DECLARATION": "[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ C, Equilateral A B C"
         },
         "inputs": {
           "LEMMA_PROOF": {
@@ -40,30 +40,30 @@
                     "fields": {
                       "POINT": "C", "CIRCLE1": "α", "CIRCLE2": "β", "INTER": "hαβ",
                       "CENTER1": "hAα", "CENTER2": "hBβ", "ON1": "hCα", "ON2": "hCβ",
-                      "OTHER_POINT": "D", "LINE": "L", "CENTER1_ON_LINE": "hAL",
-                      "CENTER2_ON_LINE": "hBL", "OTHER_ON1": "hDα", "OTHER_ON2": "hDβ",
-                      "DIFFSIDE": "hCDL"
+                      "OTHER_POINT": "D", "LINE": "l", "CENTER1_ON_LINE": "hAl",
+                      "CENTER2_ON_LINE": "hBl", "OTHER_ON1": "hDα", "OTHER_ON2": "hDβ",
+                      "OPP_SIDE": "hCDl"
                     },
                     "next": { "block": {
                       "type": "euclid_equal_radii",
                       "id": "radii-alpha",
                       "fields": {
-                        "FACT": "hABAC", "LEFT": "length A B", "RIGHT": "length A C",
+                        "FACT": "hABAC", "LEFT": "distance {A, B}ᵤ", "RIGHT": "distance {A, C}ᵤ",
                         "CENTER_FACT": "hAα", "POINT1_FACT": "hBα", "POINT2_FACT": "hCα"
                       },
                       "next": { "block": {
                         "type": "euclid_equal_radii",
                         "id": "radii-beta",
                         "fields": {
-                          "FACT": "hBCBA", "LEFT": "length B C", "RIGHT": "length B A",
+                          "FACT": "hBCBA", "LEFT": "distance {B, C}ᵤ", "RIGHT": "distance {B, A}ᵤ",
                           "CENTER_FACT": "hBβ", "POINT1_FACT": "hCβ", "POINT2_FACT": "hAβ"
                         },
                         "next": { "block": {
                           "type": "euclid_finish_equilateral",
                           "id": "finish-i1",
                           "fields": {
-                            "POINT": "C", "NE": "hAB", "A_ON_LINE": "hAL", "B_ON_LINE": "hBL",
-                            "OFF_LINE": "hCDL.1", "RADIUS1": "hABAC", "RADIUS2": "hBCBA"
+                            "POINT": "C", "NE": "hAB", "A_ON_LINE": "hAl", "B_ON_LINE": "hBl",
+                            "OPP_SIDE": "hCDl", "RADIUS1": "hABAC", "RADIUS2": "hBCBA"
                           }
                         }}
                       }}

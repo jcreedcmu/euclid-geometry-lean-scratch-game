@@ -64,6 +64,7 @@ complete!**.
 ## Where the pieces live
 
 - `EuclidGame/`: game metadata, worlds, levels, and authored block solutions.
+- `EuclidGeometry/`: the shared `Sym2`-based, order-independent student API.
 - `client/src/blocks.ts`: the pedagogical geometry block definitions.
 - `client/src/workspaceToLean.ts`: geometry-block to Lean compilation.
 - `Projects/MathlibDemo/MathlibDemo/Preamble.lean`: RPC adapter that recognizes
@@ -73,6 +74,7 @@ complete!**.
 - `client/src/PenroseCanvas.tsx` and `client/src/geometry/penrose/`: adapted
   Apache-2.0 ProofWidgets v0.0.87 Penrose components and Euclidean programs.
 - `docs/ARCHITECTURE.md`: data flow and extension points.
+- `docs/UNORDERED_GEOMETRY.md`: symmetric relations and naming conventions.
 - `docs/CURRICULUM.md`: current levels and the proposed teaching progression.
 
 ## Dependency pins

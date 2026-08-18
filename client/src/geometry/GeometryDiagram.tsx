@@ -23,6 +23,8 @@ function describe(relation: GeometryRelation): string {
   const [a, b, c] = relation.args;
   switch (relation.kind) {
     case 'Between': return `${b} lies between ${a} and ${c}`;
+    case 'OppSide': return `${b} and ${c} lie on opposite sides of line ${a}`;
+    case 'SameSide': return `${b} and ${c} lie on the same side of line ${a}`;
     case 'OnLine': return `${a} lies on line ${b}`;
     case 'OnCircle': return `${a} lies on circle ${b}`;
     case 'InCircle': return `${a} lies inside circle ${b}`;

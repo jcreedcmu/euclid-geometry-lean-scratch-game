@@ -44,7 +44,7 @@ const DEFAULT_URI = 'file:///blockly/Blockly.lean';
 // live here.
 const DEFAULT_PRELUDE = `import MathlibDemo.Preamble
 
-open IncidenceGeometry
+open EuclidGeometry
 
 -- Generated proofs include no-op skip anchors (gap markers); without this the
 -- unused-tactic linter would flag every one.
@@ -124,7 +124,7 @@ export interface GeometryObject {
 export interface GeometryRelation {
   hypId: string;
   hypName: string;
-  kind: 'Between' | 'OnLine' | 'OnCircle' | 'InCircle' | 'CenterCircle' | 'CirclesInter';
+  kind: 'Between' | 'OppSide' | 'SameSide' | 'OnLine' | 'OnCircle' | 'InCircle' | 'CenterCircle' | 'CirclesInter';
   args: string[];
 }
 

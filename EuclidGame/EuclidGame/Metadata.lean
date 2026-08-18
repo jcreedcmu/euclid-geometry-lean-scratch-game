@@ -1,6 +1,6 @@
 import LeanBlocksGame
-import SyntheticEuclid4
+import EuclidGeometry
 
 Game "EuclidGame"
 
-open IncidenceGeometry
+open EuclidGeometry

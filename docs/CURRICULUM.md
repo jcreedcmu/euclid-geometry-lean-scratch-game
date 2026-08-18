@@ -40,6 +40,10 @@ should be generated from the participating objects (`hCα`, `hABAC`, and so on).
 Levels should reward arguments from hypotheses, and diagrams should sometimes
 permit alternate layouts so students cannot safely infer facts from appearance.
 
+Points use capital Roman letters, lines lower-case Roman letters, and circles
+lower-case Greek letters. Symmetric relations use unordered point pairs, so a
+level must never teach endpoint-swapping lemmas as proof bureaucracy.
+
 ## Interaction roadmap
 
 - Hover synchronization among a block, Lean hypothesis, and diagram objects.

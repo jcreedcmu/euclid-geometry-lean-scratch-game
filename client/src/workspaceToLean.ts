@@ -233,17 +233,17 @@ function blockToChunks(
 
     case 'euclid_choose_triangle_vertex': {
       const names = [
-        fields['POINT'] ?? 'C', fields['OTHER_POINT'] ?? 'D', fields['LINE'] ?? 'L',
-        fields['CENTER1_ON_LINE'] ?? 'hAL', fields['CENTER2_ON_LINE'] ?? 'hBL',
+        fields['POINT'] ?? 'C', fields['OTHER_POINT'] ?? 'D', fields['LINE'] ?? 'l',
+        fields['CENTER1_ON_LINE'] ?? 'hAl', fields['CENTER2_ON_LINE'] ?? 'hBl',
         fields['ON1'] ?? 'hCα', fields['ON2'] ?? 'hCβ',
         fields['OTHER_ON1'] ?? 'hDα', fields['OTHER_ON2'] ?? 'hDβ',
-        fields['DIFFSIDE'] ?? 'hCDL',
+        fields['OPP_SIDE'] ?? 'hCDl',
       ];
       const center1 = fields['CENTER1'] ?? 'hAα';
       const center2 = fields['CENTER2'] ?? 'hBβ';
       const inter = fields['INTER'] ?? 'hαβ';
       chunks = [...indentChunk, chunk(
-        `rcases diffside_of_circlesinter ${center1} ${center2} ${inter} with ⟨${names.join(', ')}⟩\n`,
+        `rcases oppside_of_circlesinter ${center1} ${center2} ${inter} with ⟨${names.join(', ')}⟩\n`,
         blockId,
       )];
       break;
@@ -251,14 +251,14 @@ function blockToChunks(
 
     case 'euclid_equal_radii': {
       const fact = fields['FACT'] ?? 'hRadii';
-      const left = fields['LEFT'] ?? 'length A B';
-      const right = fields['RIGHT'] ?? 'length A C';
+      const left = fields['LEFT'] ?? 'distance {A, B}ᵤ';
+      const right = fields['RIGHT'] ?? 'distance {A, C}ᵤ';
       const centerFact = fields['CENTER_FACT'] ?? 'hAα';
       const point1Fact = fields['POINT1_FACT'] ?? 'hBα';
       const point2Fact = fields['POINT2_FACT'] ?? 'hCα';
       chunks = [...indentChunk, chunk(
         `have ${fact} : ${left} = ${right} := ` +
-        `length_eq_of_oncircle ${centerFact} ${point1Fact} ${point2Fact}\n`,
+        `distance_eq_of_oncircle ${centerFact} ${point1Fact} ${point2Fact}\n`,
         blockId,
       )];
       break;
@@ -266,13 +266,13 @@ function blockToChunks(
 
     case 'euclid_finish_equilateral': {
       const point = fields['POINT'] ?? 'C';
-      const args = ['NE', 'A_ON_LINE', 'B_ON_LINE', 'OFF_LINE', 'RADIUS1', 'RADIUS2']
+      const args = ['NE', 'A_ON_LINE', 'B_ON_LINE', 'OPP_SIDE', 'RADIUS1', 'RADIUS2']
         .map(name => fields[name] ?? ({
-          NE: 'hAB', A_ON_LINE: 'hAL', B_ON_LINE: 'hBL', OFF_LINE: 'hCDL.1',
+          NE: 'hAB', A_ON_LINE: 'hAl', B_ON_LINE: 'hBl', OPP_SIDE: 'hCDl',
           RADIUS1: 'hABAC', RADIUS2: 'hBCBA',
         } as Record<string, string>)[name]);
       chunks = [...indentChunk, chunk(
-        `exact ⟨${point}, eq_tri_of_length_online ${args.join(' ')}⟩\n`, blockId,
+        `exact ⟨${point}, eq_tri_of_distance_online ${args.join(' ')}⟩\n`, blockId,
       )];
       break;
     }

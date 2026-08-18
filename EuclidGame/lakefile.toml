@@ -11,9 +11,8 @@ name = "LeanBlocksGame"
 path = "../LeanBlocksGame"
 
 [[require]]
-name = "synthetic_euclid_4"
-git = "https://github.com/ah1112/synthetic_euclid_4.git"
-rev = "4e20409da008849747314d734855ba4f745cd30a"
+name = "EuclidGeometry"
+path = "../EuclidGeometry"
 
 [[lean_lib]]
 name = "EuclidGame"

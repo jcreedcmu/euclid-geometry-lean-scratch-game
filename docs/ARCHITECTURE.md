@@ -26,6 +26,10 @@ Blockly does not implement a parallel proof calculus. Every geometry block
 compiles to SyntheticEuclid4 definitions and lemmas, and the generated source
 is elaborated by Lean.
 
+The shared `EuclidGeometry` package is a thin student-facing façade over
+SyntheticEuclid4. Symmetric point arguments are represented by `Sym2 Point`;
+see [UNORDERED_GEOMETRY.md](UNORDERED_GEOMETRY.md).
+
 ## Named construction contract
 
 A construction block must expose both the new object and the facts returned by
@@ -42,8 +46,8 @@ context, diagnostics, and diagram fact list addressable by the same vocabulary.
 
 `MathlibDemo.Preamble.getEuclideanState` traverses a goal's local context. It
 recognizes `Point`, `Line`, and `Circle` objects plus the relations currently
-needed by the renderer: `B`, `OnLine`, `OnCircle`, `InCircle`, `CenterCircle`,
-and `CirclesInter`. It returns stable Lean identifiers, display names, relation
+needed by the renderer: `Between`, `OppSide`, `SameSide`, `OnLine`, `OnCircle`,
+`InCircle`, `CenterCircle`, and `CirclesInter`. It returns stable Lean identifiers, display names, relation
 kinds, argument identifiers, and hypothesis identifiers.
 
 To add a predicate:
@@ -70,9 +74,9 @@ its participating objects.
 | --- | --- |
 | Construct circle | `rcases circle_of_ne ...` |
 | Establish circle intersection | `circlesinter_of_inside_on_circle ...` |
-| Choose intersection | `diffside_of_circlesinter ...` |
-| Equal radii | `length_eq_of_oncircle ...` |
-| Finish equilateral triangle | witness plus `eq_tri_of_length_online ...` |
+| Choose intersection | `oppside_of_circlesinter ...` |
+| Equal radii | `distance_eq_of_oncircle ...` |
+| Finish equilateral triangle | witness plus `eq_tri_of_distance_online ...` |
 
 The intersection block currently exposes the auxiliary point, line, incidence,
 and different-side facts returned by André's theorem. A later UX pass can hide

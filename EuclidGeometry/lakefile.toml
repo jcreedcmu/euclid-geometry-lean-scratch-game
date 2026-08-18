@@ -1,0 +1,10 @@
+name = "EuclidGeometry"
+defaultTargets = ["EuclidGeometry"]
+
+[[require]]
+name = "synthetic_euclid_4"
+git = "https://github.com/ah1112/synthetic_euclid_4.git"
+rev = "4e20409da008849747314d734855ba4f745cd30a"
+
+[[lean_lib]]
+name = "EuclidGeometry"

@@ -1,6 +1,6 @@
 import EuclidGame.Metadata
 
-open IncidenceGeometry
+open EuclidGeometry
 
 World "Foundations"
 Title "Straightedge and Compass"
@@ -22,5 +22,5 @@ Title "Equal radii"
 Introduction "Points on the same circle have equal distance from its center."
 Statement [IncidenceGeometry] (A B C : Point) (α : Circle)
     (hAα : CenterCircle A α) (hBα : OnCircle B α) (hCα : OnCircle C α) :
-    length A B = length A C := by
-  exact length_eq_of_oncircle hAα hBα hCα
+    distance {A, B}ᵤ = distance {A, C}ᵤ := by
+  exact distance_eq_of_oncircle hAα hBα hCα

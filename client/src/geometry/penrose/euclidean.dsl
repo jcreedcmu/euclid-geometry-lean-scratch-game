@@ -4,6 +4,8 @@ type Line <: Object
 type Circle <: Object
 
 predicate Between(Point a, Point b, Point c)
+predicate OppSide(Line l, Point a, Point b)
+predicate SameSide(Line l, Point a, Point b)
 predicate OnLine(Point a, Line L)
 predicate OnCircle(Point a, Circle C)
 predicate InCircle(Point a, Circle C)
