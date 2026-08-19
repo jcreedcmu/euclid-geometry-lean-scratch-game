@@ -10,68 +10,38 @@
         "fields": {
           "THEOREM_BLOCK_LABEL": "theorem Foundations_1",
           "THEOREM_NAME": "Foundations_1",
-          "THEOREM_DECLARATION": "[IncidenceGeometry] (A B : Point) :\n    ∃ l, OnLine A l ∧ OnLine B l"
+          "THEOREM_DECLARATION": "[IncidenceGeometry] (A B : Point) (l : Line)\n    (hAl : OnLine A l) (hBl : OnLine B l) :\n    ∃ l, OnLine A l ∧ OnLine B l"
         },
         "inputs": {
           "LEMMA_PROOF": {
             "block": {
-              "type": "euclid_construct_line",
-              "id": "P*~+*NLIrSoRp[%,2QYY",
-              "fields": {
-                "LINE": "l",
-                "POINT1": "A",
-                "POINT2": "B",
-                "POINT1_FACT": "hAl",
-                "POINT2_FACT": "hBl"
+              "type": "tactic_use",
+              "id": "foundations-use-known-line",
+              "extraState": {
+                "argCount": 2
               },
-              "next": {
-                "block": {
-                  "type": "tactic_use",
-                  "id": "nKCWC,EabJ~6j*pBux)}",
-                  "extraState": {
-                    "argCount": 2
-                  },
-                  "inputs": {
-                    "ARG": {
-                      "block": {
-                        "type": "prop",
-                        "id": "8Mo-9ai+}bK!5[|w=z5V",
-                        "fields": {
-                          "PROP_NAME": "l"
-                        }
-                      }
-                    },
-                    "ARG1": {
-                      "shadow": {
-                        "type": "prop",
-                        "id": "1tyCGed?l05t]fk76$lX",
-                        "fields": {
-                          "PROP_NAME": "h"
-                        }
-                      },
-                      "block": {
-                        "type": "prop",
-                        "id": "/rtxQCQ8|KMYMq9*pUTZ",
-                        "fields": {
-                          "PROP_NAME": "hAl"
-                        }
-                      }
-                    },
-                    "ARG2": {
-                      "shadow": {
-                        "type": "prop",
-                        "id": "unJ5;-.IeNs4,M-Tm|hu",
-                        "fields": {
-                          "PROP_NAME": "h"
-                        }
-                      },
-                      "block": {
-                        "type": "prop",
-                        "id": "IrRIyq.f[0Z5l(5Yc:F]",
-                        "fields": {
-                          "PROP_NAME": "hBl"
-                        }
-                      }
+              "inputs": {
+                "ARG": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "l"
+                    }
+                  }
+                },
+                "ARG1": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "hAl"
+                    }
+                  }
+                },
+                "ARG2": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "hBl"
                     }
                   }
                 }

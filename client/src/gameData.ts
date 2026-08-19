@@ -216,6 +216,9 @@ const euclidBlockPermissions: LevelPermission[] = [
   { t: 'allowAffordance', affordance: 'use' },
   { t: 'allowAffordance', affordance: 'apply' },
 ];
+const useOnlyPermissions: LevelPermission[] = [
+  { t: 'allowTactic', tacticName: 'tactic_use' },
+];
 for (const [path, data] of Object.entries(jsonLevelModules)) {
   const match = path.match(/level__([^_]+)__(\d+)\.json$/);
   if (!match || !data) continue;
@@ -225,7 +228,9 @@ for (const [path, data] of Object.entries(jsonLevelModules)) {
     levelsByWorld[worldId] = [];
   levelsByWorld[worldId].push({
     ...data,
-    permissions: euclidBlockPermissions,
+    permissions: worldId === 'Foundations' && levelIdx === 1
+      ? useOnlyPermissions
+      : euclidBlockPermissions,
     levelNumber: levelIdx,
   });
 }

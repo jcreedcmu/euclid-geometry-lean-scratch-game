@@ -3,6 +3,7 @@ import * as path from 'node:path';
 import * as Blockly from 'blockly';
 
 import { defineBlocks, isGeometryName } from '../src/blocks';
+import { workspaceToLean } from '../src/workspaceToLean';
 
 describe('authored Euclid solutions', () => {
   test('object names follow the point/line/circle convention', () => {
@@ -42,5 +43,21 @@ describe('authored Euclid solutions', () => {
     expect(left?.getText()).toBe('distance (A, B)');
     left?.setValue('distance (X, Y)');
     expect(left?.getValue()).toBe('distance {X, Y}ᵤ');
+  });
+
+  test('the Foundations onboarding solution explicitly supplies all three inputs', () => {
+    const solutionPath = path.resolve(process.cwd(), 'EuclidGame/solutions/Foundations__1.json');
+    const savedState = JSON.parse(fs.readFileSync(solutionPath, 'utf8'));
+
+    expect(workspaceToLean(savedState).leanCode).toContain('use_only l, hAl, hBl');
+  });
+
+  test('the line-construction solution moved to Foundations level 2', () => {
+    const solutionPath = path.resolve(process.cwd(), 'EuclidGame/solutions/Foundations__2.json');
+    const savedState = JSON.parse(fs.readFileSync(solutionPath, 'utf8'));
+    const proof = savedState.blocks.blocks[0].inputs.LEMMA_PROOF.block;
+
+    expect(proof.type).toBe('euclid_construct_line');
+    expect(savedState.blocks.blocks[0].fields.THEOREM_NAME).toBe('Foundations_2');
   });
 });
