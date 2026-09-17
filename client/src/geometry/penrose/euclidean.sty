@@ -17,6 +17,7 @@ Colors {
 
 const {
   strokeWidth = 1.75
+  constructionStrokeWidth = 4.0
   textPadding = 0.1
   labelOffset = 15
   repelWeight = 0.3
@@ -58,7 +59,7 @@ forall Line L {
     start : (? in shape, ? in shape)
     end : (? in shape, ? in shape)
     strokeColor : L.color
-    strokeWidth : const.strokeWidth
+    strokeWidth : const.constructionStrokeWidth
     style : "solid"
   }
 
@@ -78,7 +79,7 @@ forall Circle C {
   C.icon = Circle {
     center : C.center
     r : C.radius
-    strokeWidth : const.strokeWidth
+    strokeWidth : const.constructionStrokeWidth
     strokeColor : C.color
     fillColor : Colors.none
   }
