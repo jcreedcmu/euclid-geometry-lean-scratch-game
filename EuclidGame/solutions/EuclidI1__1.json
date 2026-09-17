@@ -267,7 +267,7 @@
                                       "type": "euclid_equal_radii",
                                       "id": "2*;^ElyKd$^4a(g(mb]S",
                                       "fields": {
-                                        "FACT": "hBCAB",
+                                        "FACT": "hBCBA",
                                         "LEFT": "distance {B, C}ᵤ",
                                         "RIGHT": "distance {B, A}ᵤ"
                                       },
@@ -309,7 +309,7 @@
                                             "POINT_B": "B",
                                             "POINT_C": "C",
                                             "RADIUS1": "hACAB",
-                                            "RADIUS2": "hBCAB"
+                                            "RADIUS2": "hBCBA"
                                           }
                                         }
                                       }

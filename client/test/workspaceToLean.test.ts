@@ -434,7 +434,7 @@ describe('workspaceToLean', () => {
         type: 'euclid_finish_equilateral', id: 'finish',
         fields: {
           POINT_A: 'A', POINT_B: 'B', POINT_C: 'C',
-          RADIUS1: 'hACAB', RADIUS2: 'hBCAB',
+          RADIUS1: 'hACAB', RADIUS2: 'hBCBA',
         },
       };
       const radii: Block = {
@@ -497,7 +497,7 @@ describe('workspaceToLean', () => {
         '| simpa only [distance_comm] using (distance_eq_of_oncircle hAα hBα hCα).symm',
       );
       expect(leanCode).not.toContain('use C');
-      expect(leanCode).toContain('apply And.intro hACAB hBCAB');
+      expect(leanCode).toContain('apply And.intro hACAB hBCBA');
     });
   });
 

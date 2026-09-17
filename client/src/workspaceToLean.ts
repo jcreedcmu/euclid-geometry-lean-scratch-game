@@ -328,7 +328,7 @@ function blockToChunks(
 
     case 'euclid_finish_equilateral': {
       const radius1 = fields['RADIUS1'] ?? 'hACAB';
-      const radius2 = fields['RADIUS2'] ?? 'hBCAB';
+      const radius2 = fields['RADIUS2'] ?? 'hBCBA';
       chunks = [...indentChunk, chunk(
         `apply And.intro ${radius1} ${radius2}\n`, blockId,
       )];

@@ -51,6 +51,11 @@ open EuclidGeometry
 -- unused-tactic linter would flag every one.
 set_option linter.unusedTactic false
 
+-- Some presentation-friendly blocks deliberately try symmetric alternatives
+-- so their inputs may be supplied in either order. Once the first alternative
+-- succeeds, Lean otherwise warns that the fallback was never executed.
+set_option linter.unreachableTactic false
+
 attribute [grind .] inv_lt_of_inv_lt₀
 attribute [grind =] one_mul
 attribute [grind =] Nat.cast_le._simp_1

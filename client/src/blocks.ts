@@ -382,7 +382,7 @@ function defineEuclidGeometry() {
         { type: 'field_geometry_name', name: 'POINT_B', text: 'B', kind: 'point' },
         { type: 'field_geometry_name', name: 'POINT_C', text: 'C', kind: 'point' },
         { type: 'field_monospace_input', name: 'RADIUS1', text: 'hACAB' },
-        { type: 'field_monospace_input', name: 'RADIUS2', text: 'hBCAB' },
+        { type: 'field_monospace_input', name: 'RADIUS2', text: 'hBCBA' },
       ],
       previousStatement: 'tactic',
       nextStatement: 'tactic',
