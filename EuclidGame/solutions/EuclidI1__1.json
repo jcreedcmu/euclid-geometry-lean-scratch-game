@@ -1,0 +1,111 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [{
+      "type": "lemma",
+      "id": "solution-euclid-i1",
+      "fields": {
+        "THEOREM_BLOCK_LABEL": "Boss: Euclid's Proposition I.1",
+        "THEOREM_NAME": "EuclidI1_1",
+        "THEOREM_DECLARATION": "[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ C, Equilateral A B C"
+      },
+      "inputs": {
+        "LEMMA_PROOF": {
+          "block": {
+            "type": "euclid_construct_circle",
+            "id": "construct-alpha",
+            "fields": {
+              "CIRCLE": "α", "CENTER": "A", "POINT": "B", "NE": "hAB",
+              "CENTER_FACT": "hAα", "POINT_FACT": "hBα"
+            },
+            "next": {
+              "block": {
+                "type": "euclid_construct_circle",
+                "id": "construct-beta",
+                "fields": {
+                  "CIRCLE": "β", "CENTER": "B", "POINT": "A", "NE": "hAB.symm",
+                  "CENTER_FACT": "hBβ", "POINT_FACT": "hAβ"
+                },
+                "next": {
+                  "block": {
+                    "type": "euclid_circle_intersection",
+                    "id": "prove-intersection",
+                    "fields": {
+                      "FACT": "hαβ", "CIRCLE1": "α", "CIRCLE2": "β",
+                      "POINT1": "A", "POINT1_ON_2": "hAβ",
+                      "POINT2": "B", "POINT2_ON_1": "hBα"
+                    },
+                    "inputs": {
+                      "POINT1_INSIDE_1": {
+                        "block": {
+                          "type": "euclid_center_inside",
+                          "id": "center-a-inside-alpha",
+                          "inputs": {
+                            "CENTER_FACT": {
+                              "block": { "type": "prop", "fields": { "PROP_NAME": "hAα" } }
+                            }
+                          }
+                        }
+                      },
+                      "POINT2_INSIDE_2": {
+                        "block": {
+                          "type": "euclid_center_inside",
+                          "id": "center-b-inside-beta",
+                          "inputs": {
+                            "CENTER_FACT": {
+                              "block": { "type": "prop", "fields": { "PROP_NAME": "hBβ" } }
+                            }
+                          }
+                        }
+                      }
+                    },
+                            "next": {
+                              "block": {
+                                "type": "euclid_choose_triangle_vertex",
+                                "id": "choose-c",
+                                "fields": {
+                                  "POINT": "C", "CIRCLE1": "α", "CIRCLE2": "β", "INTER": "hαβ",
+                                  "ON1": "hCα", "ON2": "hCβ"
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "euclid_equal_radii",
+                                    "id": "radii-alpha",
+                                    "fields": {
+                                      "FACT": "hACAB", "LEFT": "distance {A, C}ᵤ", "RIGHT": "distance {A, B}ᵤ",
+                                      "CENTER_FACT": "hAα", "POINT1_FACT": "hCα", "POINT2_FACT": "hBα"
+                                    },
+                                    "next": {
+                                      "block": {
+                                        "type": "euclid_equal_radii",
+                                        "id": "radii-beta",
+                                        "fields": {
+                                          "FACT": "hBCAB", "LEFT": "distance {B, C}ᵤ", "RIGHT": "distance {A, B}ᵤ",
+                                          "CENTER_FACT": "hBβ", "POINT1_FACT": "hCβ", "POINT2_FACT": "hAβ"
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "euclid_finish_equilateral",
+                                            "id": "finish-i1",
+                                            "fields": {
+                                              "POINT_A": "A", "POINT_B": "B", "POINT_C": "C",
+                                              "RADIUS1": "hACAB", "RADIUS2": "hBCAB"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }]
+  }
+}

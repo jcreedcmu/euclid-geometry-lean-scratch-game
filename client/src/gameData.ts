@@ -204,6 +204,7 @@ const levelsByWorld: Record<string, LevelDefinition[]> = {};
 const euclidBlockPermissions: LevelPermission[] = [
   { t: 'allowTactic', tacticName: 'euclid_construct_line' },
   { t: 'allowTactic', tacticName: 'euclid_construct_circle' },
+  { t: 'allowTactic', tacticName: 'euclid_center_inside' },
   { t: 'allowTactic', tacticName: 'euclid_circle_intersection' },
   { t: 'allowTactic', tacticName: 'euclid_circles_intersect' },
   { t: 'allowTactic', tacticName: 'euclid_choose_triangle_vertex' },
@@ -211,7 +212,6 @@ const euclidBlockPermissions: LevelPermission[] = [
   { t: 'allowTactic', tacticName: 'euclid_finish_equilateral' },
   { t: 'allowTactic', tacticName: 'tactic_use' },
   { t: 'allowTactic', tacticName: 'tactic_constructor' },
-  { t: 'allowTactic', tacticName: 'tactic_exact' },
   { t: 'allowTactic', tacticName: 'prop' },
   { t: 'allowAffordance', affordance: 'use' },
   { t: 'allowAffordance', affordance: 'apply' },

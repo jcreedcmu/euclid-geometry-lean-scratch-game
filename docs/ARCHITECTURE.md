@@ -36,7 +36,7 @@ A construction block must expose both the new object and the facts returned by
 its existence theorem. For example, the circle block emits:
 
 ```lean
-rcases circle_of_ne hAB with ⟨α, hAα, hBα⟩
+choose α hAα hBα using circle_of_ne hAB
 ```
 
 The names remain editable in the block. This keeps the workspace, Lean local
@@ -72,15 +72,14 @@ its participating objects.
 
 | Block | Lean emitted |
 | --- | --- |
-| Construct circle | `rcases circle_of_ne ...` |
+| Construct circle | `choose ... using circle_of_ne ...` |
 | Establish circle intersection | `circlesinter_of_inside_on_circle ...` |
-| Choose intersection | `oppside_of_circlesinter ...` |
+| Choose intersection | `point_of_circlesinter ...` |
 | Equal radii | `distance_eq_of_oncircle ...` |
-| Finish equilateral triangle | witness plus `eq_tri_of_distance_online ...` |
+| Finish equilateral triangle | witness plus the two radius equalities |
 
-The intersection block currently exposes the auxiliary point, line, incidence,
-and different-side facts returned by André's theorem. A later UX pass can hide
-advanced outputs behind an expandable section without hiding them from Lean.
+The intersection block exposes one common point and its two circle-incidence
+facts. This is the deliberately simple form used by the initial Euclid I.1 boss.
 
 ## Source and license provenance
 

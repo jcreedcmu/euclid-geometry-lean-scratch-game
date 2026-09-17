@@ -11,10 +11,9 @@
 
 ### Euclid I.1
 
-1. **Two circles** — repeat a construction with reversed endpoints.
-2. **Boss: construct an equilateral triangle** — establish intersection,
-   choose a vertex, derive two radius equalities, provide a witness, and close
-   the proposition.
+1. **Boss: Euclid's Proposition I.1** — construct two circles, establish their
+   intersection, choose a common point, prove `AC = AB` and `BC = AB` from
+   equal radii, and conclude that `ABC` is equilateral.
 
 ## Recommended next worlds
 
@@ -30,13 +29,13 @@
 Each concept should progress through three representations:
 
 ```text
-friendly geometry phrase → explicit geometry theorem → ordinary Lean apply/exact
+friendly geometry phrase → explicit geometry theorem → ordinary Lean apply
 ```
 
 ## Authoring rule
 
 Every new object and every reusable fact gets a visible, editable name. Defaults
-should be generated from the participating objects (`hCα`, `hABAC`, and so on).
+should be generated from the participating objects (`hCα`, `hACAB`, and so on).
 Levels should reward arguments from hypotheses, and diagrams should sometimes
 permit alternate layouts so students cannot safely infer facts from appearance.
 

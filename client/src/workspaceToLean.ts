@@ -222,7 +222,7 @@ function blockToChunks(
       const pointFact = fields['POINT_FACT'] ?? 'hOnCircle';
       const ne = fields['NE'] ?? 'hAB';
       chunks = [...indentChunk, chunk(
-        `rcases circle_of_ne ${ne} with ⟨${circle}, ${centerFact}, ${pointFact}⟩\n`, blockId,
+        `choose ${circle} ${centerFact} ${pointFact} using circle_of_ne ${ne}\n`, blockId,
       )];
       break;
     }
@@ -233,14 +233,29 @@ function blockToChunks(
       const circle2 = fields['CIRCLE2'] ?? 'β';
       const point2On1 = fields['POINT2_ON_1'] ?? 'hBα';
       const point1On2 = fields['POINT1_ON_2'] ?? 'hAβ';
-      const point1Inside1 = fields['POINT1_INSIDE_1'] ?? 'hAinα';
-      const point2Inside2 = fields['POINT2_INSIDE_2'] ?? 'hBinβ';
-      chunks = [...indentChunk, chunk(
-        `have ${fact} : CirclesInter ${circle1} ${circle2} := ` +
-        `circlesinter_of_inside_on_circle ${point2On1} ${point1On2} ` +
-        `${point1Inside1} ${point2Inside2}\n`,
-        blockId,
-      )];
+      const point1Inside1 = blockToChunks(inputs['POINT1_INSIDE_1']?.block, '');
+      const point2Inside2 = blockToChunks(inputs['POINT2_INSIDE_2']?.block, '');
+      chunks = [
+        ...indentChunk,
+        chunk(
+          `have ${fact} : CirclesInter ${circle1} ${circle2} := ` +
+          `circlesinter_of_inside_on_circle ${point2On1} ${point1On2} (`,
+          blockId,
+        ),
+        ...point1Inside1,
+        text(') ('),
+        ...point2Inside2,
+        text(')\n'),
+      ];
+      break;
+    }
+
+    case 'euclid_center_inside': {
+      const centerFact = blockToChunks(inputs['CENTER_FACT']?.block, '');
+      chunks = [
+        chunk('inside_circle_of_center', blockId),
+        ...(centerFact.length > 0 ? [text(' '), ...centerFact] : []),
+      ];
       break;
     }
 
@@ -262,18 +277,12 @@ function blockToChunks(
     }
 
     case 'euclid_choose_triangle_vertex': {
-      const names = [
-        fields['POINT'] ?? 'C', fields['OTHER_POINT'] ?? 'D', fields['LINE'] ?? 'l',
-        fields['CENTER1_ON_LINE'] ?? 'hAl', fields['CENTER2_ON_LINE'] ?? 'hBl',
-        fields['ON1'] ?? 'hCα', fields['ON2'] ?? 'hCβ',
-        fields['OTHER_ON1'] ?? 'hDα', fields['OTHER_ON2'] ?? 'hDβ',
-        fields['OPP_SIDE'] ?? 'hCDl',
-      ];
-      const center1 = fields['CENTER1'] ?? 'hAα';
-      const center2 = fields['CENTER2'] ?? 'hBβ';
+      const point = fields['POINT'] ?? 'C';
+      const on1 = fields['ON1'] ?? 'hCα';
+      const on2 = fields['ON2'] ?? 'hCβ';
       const inter = fields['INTER'] ?? 'hαβ';
       chunks = [...indentChunk, chunk(
-        `rcases oppside_of_circlesinter ${center1} ${center2} ${inter} with ⟨${names.join(', ')}⟩\n`,
+        `choose ${point} ${on1} ${on2} using point_of_circlesinter ${inter}\n`,
         blockId,
       )];
       break;
@@ -281,13 +290,14 @@ function blockToChunks(
 
     case 'euclid_equal_radii': {
       const fact = fields['FACT'] ?? 'hRadii';
-      const left = fields['LEFT'] ?? 'distance {A, B}ᵤ';
-      const right = fields['RIGHT'] ?? 'distance {A, C}ᵤ';
+      const left = fields['LEFT'] ?? 'distance {A, C}ᵤ';
+      const right = fields['RIGHT'] ?? 'distance {A, B}ᵤ';
       const centerFact = fields['CENTER_FACT'] ?? 'hAα';
-      const point1Fact = fields['POINT1_FACT'] ?? 'hBα';
-      const point2Fact = fields['POINT2_FACT'] ?? 'hCα';
+      const point1Fact = fields['POINT1_FACT'] ?? 'hCα';
+      const point2Fact = fields['POINT2_FACT'] ?? 'hBα';
       chunks = [...indentChunk, chunk(
-        `have ${fact} : ${left} = ${right} := ` +
+        `have ${fact} : ${left} = ${right} := by\n` +
+        `    simpa only [distance_comm] using ` +
         `distance_eq_of_oncircle ${centerFact} ${point1Fact} ${point2Fact}\n`,
         blockId,
       )];
@@ -295,14 +305,11 @@ function blockToChunks(
     }
 
     case 'euclid_finish_equilateral': {
-      const point = fields['POINT'] ?? 'C';
-      const args = ['NE', 'A_ON_LINE', 'B_ON_LINE', 'OPP_SIDE', 'RADIUS1', 'RADIUS2']
-        .map(name => fields[name] ?? ({
-          NE: 'hAB', A_ON_LINE: 'hAl', B_ON_LINE: 'hBl', OPP_SIDE: 'hCDl',
-          RADIUS1: 'hABAC', RADIUS2: 'hBCBA',
-        } as Record<string, string>)[name]);
+      const point = fields['POINT_C'] ?? 'C';
+      const radius1 = fields['RADIUS1'] ?? 'hACAB';
+      const radius2 = fields['RADIUS2'] ?? 'hBCAB';
       chunks = [...indentChunk, chunk(
-        `exact ⟨${point}, eq_tri_of_distance_online ${args.join(' ')}⟩\n`, blockId,
+        `use ${point}\n  apply And.intro ${radius1} ${radius2}\n`, blockId,
       )];
       break;
     }

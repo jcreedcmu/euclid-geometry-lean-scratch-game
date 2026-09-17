@@ -174,6 +174,7 @@ const EuclidGeometryCategory: CategoryItem = {
   contents: [
     { kind: 'block', type: 'euclid_construct_line' },
     { kind: 'block', type: 'euclid_construct_circle' },
+    { kind: 'block', type: 'euclid_center_inside' },
     { kind: 'block', type: 'euclid_circle_intersection' },
     { kind: 'block', type: 'euclid_circles_intersect' },
     { kind: 'block', type: 'euclid_choose_triangle_vertex' },

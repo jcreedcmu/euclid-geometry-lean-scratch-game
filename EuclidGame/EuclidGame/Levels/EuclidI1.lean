@@ -6,38 +6,35 @@ World "EuclidI1"
 Title "Euclid I.1"
 
 Introduction "
-Construct an equilateral triangle on a given segment. Each construction names
-the object it creates and every fact it adds to the context.
+Given distinct points A and B, construct an equilateral triangle ABC using two
+circles. Each construction names the object it creates and every fact it adds
+to the context.
 "
 
 Level 1
-Title "Two circles"
-Statement [IncidenceGeometry] (A B : Point) (hAB : A ≠ B) :
-    ∃ α β, CenterCircle A α ∧ OnCircle B α ∧ CenterCircle B β ∧ OnCircle A β := by
-  rcases circle_of_ne hAB with ⟨α, hAα, hBα⟩
-  rcases circle_of_ne hAB.symm with ⟨β, hBβ, hAβ⟩
-  exact ⟨α, β, hAα, hBα, hBβ, hAβ⟩
-
-Level 2
-Title "Boss: construct an equilateral triangle"
+Title "Boss: Euclid's Proposition I.1"
 Introduction "
-Use two circles and their intersection to construct the point C. Deduce the
-equal sides from the named circle facts, then finish Euclid's first proposition.
+Construct the circle centered at A through B and the circle centered at B
+through A. Their centers lie inside them, so prove that the circles intersect
+and choose a common point C. Prove AC = AB and BC = AB from the radii, then
+conclude that ABC is equilateral.
 "
 Statement [IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ C, Equilateral A B C := by
-  rcases circle_of_ne hAB with ⟨α, hAα, hBα⟩
-  rcases circle_of_ne hAB.symm with ⟨β, hBβ, hAβ⟩
+  choose α hAα hBα using circle_of_ne hAB
+  choose β hBβ hAβ using circle_of_ne hAB.symm
+  have hAinα : InCircle A α := inside_circle_of_center hAα
+  have hBinβ : InCircle B β := inside_circle_of_center hBβ
   have hαβ : CirclesInter α β := circlesinter_of_inside_on_circle hBα hAβ
-    (inside_circle_of_center hAα) (inside_circle_of_center hBβ)
-  rcases oppside_of_circlesinter hAα hBβ hαβ with
-    ⟨C, D, l, hAl, hBl, hCα, hCβ, hDα, hDβ, hCDl⟩
-  have hABAC : distance {A, B}ᵤ = distance {A, C}ᵤ :=
-    distance_eq_of_oncircle hAα hBα hCα
-  have hBCBA : distance {B, C}ᵤ = distance {B, A}ᵤ :=
-    distance_eq_of_oncircle hBβ hCβ hAβ
-  exact ⟨C, eq_tri_of_distance_online hAB hAl hBl hCDl hABAC hBCBA⟩
+    hAinα hBinβ
+  choose C hCα hCβ using point_of_circlesinter hαβ
+  have hACAB : distance {A, C}ᵤ = distance {A, B}ᵤ := by
+    simpa only [distance_comm] using distance_eq_of_oncircle hAα hCα hBα
+  have hBCAB : distance {B, C}ᵤ = distance {A, B}ᵤ := by
+    simpa only [distance_comm] using distance_eq_of_oncircle hBβ hCβ hAβ
+  use C
+  apply And.intro hACAB hBCAB
 
 Conclusion "
-The construction is complete. The picture illustrated one realization; the
-named hypotheses and Lean proof establish that the triangle is equilateral.
+The common point C lies on both circles. Their radii give AC = AB and BC = AB,
+so ABC is equilateral.
 "

@@ -394,8 +394,11 @@ describe('workspaceToLean', () => {
         type: 'euclid_circle_intersection', id: 'intersection',
         fields: {
           FACT: 'hαβ', CIRCLE1: 'α', CIRCLE2: 'β', POINT1: 'A', POINT2: 'B',
-          POINT1_INSIDE_1: 'hAinα', POINT1_ON_2: 'hAβ',
-          POINT2_ON_1: 'hBα', POINT2_INSIDE_2: 'hBinβ',
+          POINT1_ON_2: 'hAβ', POINT2_ON_1: 'hBα',
+        },
+        inputs: {
+          POINT1_INSIDE_1: { block: { type: 'prop', fields: { PROP_NAME: 'hAinα' } } },
+          POINT2_INSIDE_2: { block: { type: 'prop', fields: { PROP_NAME: 'hBinβ' } } },
         },
       };
       const line: Block = {
@@ -419,7 +422,7 @@ describe('workspaceToLean', () => {
         intersection,
       )));
       expect(intersectionCode).toContain(
-        'have hαβ : CirclesInter α β := circlesinter_of_inside_on_circle hBα hAβ hAinα hBinβ',
+        'have hαβ : CirclesInter α β := circlesinter_of_inside_on_circle hBα hAβ (hAinα) (hBinβ)',
       );
     });
 
@@ -427,24 +430,22 @@ describe('workspaceToLean', () => {
       const finish: Block = {
         type: 'euclid_finish_equilateral', id: 'finish',
         fields: {
-          POINT: 'C', NE: 'hAB', A_ON_LINE: 'hAl', B_ON_LINE: 'hBl',
-          OPP_SIDE: 'hCDl', RADIUS1: 'hABAC', RADIUS2: 'hBCBA',
+          POINT_A: 'A', POINT_B: 'B', POINT_C: 'C',
+          RADIUS1: 'hACAB', RADIUS2: 'hBCAB',
         },
       };
       const radii: Block = {
         type: 'euclid_equal_radii', id: 'radii',
         fields: {
-          FACT: 'hABAC', LEFT: 'distance {A, B}ᵤ', RIGHT: 'distance {A, C}ᵤ',
-          CENTER_FACT: 'hAα', POINT1_FACT: 'hBα', POINT2_FACT: 'hCα',
+          FACT: 'hACAB', LEFT: 'distance {A, C}ᵤ', RIGHT: 'distance {A, B}ᵤ',
+          CENTER_FACT: 'hAα', POINT1_FACT: 'hCα', POINT2_FACT: 'hBα',
         },
         next: { block: finish },
       };
       const choose: Block = {
         type: 'euclid_choose_triangle_vertex', id: 'choose',
         fields: {
-          POINT: 'C', OTHER_POINT: 'D', LINE: 'l', CENTER1: 'hAα', CENTER2: 'hBβ',
-          INTER: 'hαβ', CENTER1_ON_LINE: 'hAl', CENTER2_ON_LINE: 'hBl',
-          ON1: 'hCα', ON2: 'hCβ', OTHER_ON1: 'hDα', OTHER_ON2: 'hDβ', OPP_SIDE: 'hCDl',
+          POINT: 'C', INTER: 'hαβ', ON1: 'hCα', ON2: 'hCβ',
         },
         next: { block: radii },
       };
@@ -468,16 +469,16 @@ describe('workspaceToLean', () => {
         circle,
       )));
 
-      expect(leanCode).toContain('rcases circle_of_ne hAB with ⟨α, hAα, hBα⟩');
+      expect(leanCode).toContain('choose α hAα hBα using circle_of_ne hAB');
       expect(leanCode).toContain('have hαβ : CirclesInter α β := circlesinter_of_inside_on_circle');
       expect(leanCode).toContain(
-        'rcases oppside_of_circlesinter hAα hBβ hαβ with ⟨C, D, l, hAl, hBl, hCα, hCβ, hDα, hDβ, hCDl⟩',
+        'choose C hCα hCβ using point_of_circlesinter hαβ',
       );
       expect(leanCode).toContain(
-        'have hABAC : distance {A, B}ᵤ = distance {A, C}ᵤ := distance_eq_of_oncircle hAα hBα hCα',
+        'have hACAB : distance {A, C}ᵤ = distance {A, B}ᵤ := by',
       );
       expect(leanCode).toContain(
-        'exact ⟨C, eq_tri_of_distance_online hAB hAl hBl hCDl hABAC hBCBA⟩',
+        'use C\n  apply And.intro hACAB hBCAB',
       );
     });
   });

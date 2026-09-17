@@ -18,7 +18,7 @@ describe('authored Euclid solutions', () => {
 
   test('the Euclid I.1 boss solution deserializes in Blockly', () => {
     defineBlocks();
-    const solutionPath = path.resolve(process.cwd(), 'EuclidGame/solutions/EuclidI1__2.json');
+    const solutionPath = path.resolve(process.cwd(), 'EuclidGame/solutions/EuclidI1__1.json');
     const savedState = JSON.parse(fs.readFileSync(solutionPath, 'utf8'));
     // A headless Workspace cannot instantiate the SVG-only outer lemma block,
     // so exercise the exact proof chain that App.graftSolutionBody inserts.
@@ -30,8 +30,12 @@ describe('authored Euclid solutions', () => {
     expect(workspace.getAllBlocks(false).map(block => block.type)).toEqual([
       'euclid_construct_circle',
       'euclid_construct_circle',
-      'euclid_circles_intersect',
+      'euclid_circle_intersection',
+      'euclid_center_inside',
+      'euclid_center_inside',
       'euclid_choose_triangle_vertex',
+      'prop',
+      'prop',
       'euclid_equal_radii',
       'euclid_equal_radii',
       'euclid_finish_equilateral',
@@ -39,10 +43,23 @@ describe('authored Euclid solutions', () => {
 
     const radiusBlock = workspace.getBlockById('radii-alpha');
     const left = radiusBlock?.getField('LEFT');
-    expect(left?.getValue()).toBe('distance {A, B}ᵤ');
-    expect(left?.getText()).toBe('distance (A, B)');
+    expect(left?.getValue()).toBe('distance {A, C}ᵤ');
+    expect(left?.getText()).toBe('distance (A, C)');
     left?.setValue('distance (X, Y)');
     expect(left?.getValue()).toBe('distance {X, Y}ᵤ');
+
+    const { leanCode } = workspaceToLean(savedState);
+    expect(leanCode).toContain(
+      'circlesinter_of_inside_on_circle hBα hAβ (inside_circle_of_center hAα) (inside_circle_of_center hBβ)',
+    );
+    expect(leanCode).toContain('choose C hCα hCβ using point_of_circlesinter hαβ');
+    expect(leanCode).toContain(
+      'have hACAB : distance {A, C}ᵤ = distance {A, B}ᵤ := by',
+    );
+    expect(leanCode).toContain(
+      'have hBCAB : distance {B, C}ᵤ = distance {A, B}ᵤ := by',
+    );
+    expect(leanCode).toContain('use C\n  apply And.intro hACAB hBCAB');
   });
 
   test('the Foundations onboarding solution explicitly supplies all three inputs', () => {

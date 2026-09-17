@@ -29,7 +29,6 @@ abbrev OnCircle := IncidenceGeometry.OnCircle
 abbrev InCircle := IncidenceGeometry.InCircle
 abbrev CenterCircle := IncidenceGeometry.CenterCircle
 abbrev CirclesInter := IncidenceGeometry.CirclesInter
-abbrev Equilateral := eq_tri
 
 /-- An unordered pair of points.  It is a quotient by endpoint exchange. -/
 abbrev PointPair := Sym2 Point
@@ -61,6 +60,12 @@ def Between (B : Point) : PointPair → Prop :=
 /-- The length of an unordered segment. -/
 def distance : PointPair → ℝ :=
   Sym2.lift ⟨IncidenceGeometry.length, IncidenceGeometry.length_symm⟩
+
+/-- The simple notion of equilateral used in the first version of Euclid I.1:
+both new sides have the same length as the given base. -/
+def Equilateral (A B C : Point) : Prop :=
+  distance {A, C}ᵤ = distance {A, B}ᵤ ∧
+  distance {B, C}ᵤ = distance {A, B}ᵤ
 
 /-- The (non-oriented) angle at `B` between two unordered ray points. -/
 def angleAt (B : Point) : PointPair → ℝ :=
@@ -114,6 +119,13 @@ theorem circlesinter_of_inside_on_circle {A B : Point} {α β : Circle}
     (hBα : OnCircle B α) (hAβ : OnCircle A β)
     (hAinα : InCircle A α) (hBinβ : InCircle B β) : CirclesInter α β :=
   IncidenceGeometry.circlesinter_of_inside_on_circle hBα hAβ hAinα hBinβ
+
+/-- Choose one point common to two intersecting circles. -/
+theorem point_of_circlesinter {α β : Circle} (hαβ : CirclesInter α β) :
+    ∃ C, OnCircle C α ∧ OnCircle C β := by
+  rcases IncidenceGeometry.pts_of_circlesinter hαβ with
+    ⟨C, _D, _hCD, hCα, hCβ, _hDα, _hDβ⟩
+  apply Exists.intro C (And.intro hCα hCβ)
 
 /-- Either member of an opposite-side pair is formally off the line.
 There is deliberately no "first" or "second" endpoint in this API. -/
