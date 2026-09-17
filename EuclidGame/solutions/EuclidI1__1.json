@@ -16,7 +16,7 @@
           "LEMMA_PROOF": {
             "block": {
               "type": "euclid_construct_circle",
-              "id": "construct-alpha",
+              "id": "B25;,UkI=KOPbUZN4CM/",
               "fields": {
                 "CIRCLE": "α",
                 "CENTER_FACT": "hAα",
@@ -26,7 +26,7 @@
                 "CENTER": {
                   "block": {
                     "type": "prop",
-                    "id": "UaM)#)!i-9_cM2^20wAD",
+                    "id": "eZhy;;z)7C?jYF~=5KeF",
                     "fields": {
                       "PROP_NAME": "A"
                     }
@@ -35,7 +35,7 @@
                 "POINT": {
                   "block": {
                     "type": "prop",
-                    "id": "oGJxo[#{SXq.RuW;=X0!",
+                    "id": "|=L|[XC7L?_G5dzOHJJ;",
                     "fields": {
                       "PROP_NAME": "B"
                     }
@@ -44,7 +44,7 @@
                 "NE": {
                   "block": {
                     "type": "prop",
-                    "id": "X^}11{4^hxHE*AGK{A$q",
+                    "id": "~huv=.Z9Cq;lO3nu9bqc",
                     "fields": {
                       "PROP_NAME": "hAB"
                     }
@@ -54,7 +54,7 @@
               "next": {
                 "block": {
                   "type": "euclid_construct_circle",
-                  "id": "construct-beta",
+                  "id": "370A1bhT6q+!0c![4Ch2",
                   "fields": {
                     "CIRCLE": "β",
                     "CENTER_FACT": "hBβ",
@@ -64,7 +64,7 @@
                     "CENTER": {
                       "block": {
                         "type": "prop",
-                        "id": "(_@91M!%y.=[xR/$j[lH",
+                        "id": "B3)tt{A:Sqf;2_3XhG,W",
                         "fields": {
                           "PROP_NAME": "B"
                         }
@@ -73,7 +73,7 @@
                     "POINT": {
                       "block": {
                         "type": "prop",
-                        "id": "X43VsFLitQ]eO!g);-Y:",
+                        "id": "q5]YU]dHOXP08#WDVDo_",
                         "fields": {
                           "PROP_NAME": "A"
                         }
@@ -82,7 +82,7 @@
                     "NE": {
                       "block": {
                         "type": "prop",
-                        "id": "8n1Fwf[^8UzJo;%xd:]=",
+                        "id": "869A%RM@d$?JEG/`i}x7",
                         "fields": {
                           "PROP_NAME": "hAB"
                         }
@@ -92,7 +92,7 @@
                   "next": {
                     "block": {
                       "type": "euclid_circle_intersection",
-                      "id": "prove-intersection",
+                      "id": "8M`e,3`%=!GB`l~})X9.",
                       "fields": {
                         "FACT": "hαβ"
                       },
@@ -100,7 +100,7 @@
                         "CIRCLE1": {
                           "block": {
                             "type": "prop",
-                            "id": "~x{`V#,E83U3=MaSbE]J",
+                            "id": "y;J/1LCd|Ui6|MS9uxi|",
                             "fields": {
                               "PROP_NAME": "α"
                             }
@@ -109,7 +109,7 @@
                         "CIRCLE2": {
                           "block": {
                             "type": "prop",
-                            "id": ":E{I[u`J5E^D1y+nLz;x",
+                            "id": "O8t8sP]j-830C.[=RqJf",
                             "fields": {
                               "PROP_NAME": "β"
                             }
@@ -118,7 +118,7 @@
                         "POINT1": {
                           "block": {
                             "type": "prop",
-                            "id": ",iV)dL}7@(HmiTQ3K7V:",
+                            "id": "JK:eCfnTb|?l3j^d9Uf9",
                             "fields": {
                               "PROP_NAME": "A"
                             }
@@ -127,12 +127,12 @@
                         "POINT1_INSIDE_1": {
                           "block": {
                             "type": "euclid_center_inside",
-                            "id": "center-a-inside-alpha",
+                            "id": "^BM0@(8~|:e@{*4C?;vk",
                             "inputs": {
                               "CENTER_FACT": {
                                 "block": {
                                   "type": "prop",
-                                  "id": "2zDIP:!JDS}XSYflrEMG",
+                                  "id": "rW?!qh}De:}bpj{|rx,u",
                                   "fields": {
                                     "PROP_NAME": "hAα"
                                   }
@@ -144,7 +144,7 @@
                         "POINT1_ON_2": {
                           "block": {
                             "type": "prop",
-                            "id": "%g!^`h5~,S%]9+U=YksI",
+                            "id": "IcIkU2IYi}T+G#Mzo0lL",
                             "fields": {
                               "PROP_NAME": "hAβ"
                             }
@@ -153,7 +153,7 @@
                         "POINT2": {
                           "block": {
                             "type": "prop",
-                            "id": "d4:VBPuFa)e|GY5tK_/.",
+                            "id": "C3hlYu9e0l9`ZwQFotnD",
                             "fields": {
                               "PROP_NAME": "B"
                             }
@@ -162,12 +162,12 @@
                         "POINT2_INSIDE_2": {
                           "block": {
                             "type": "euclid_center_inside",
-                            "id": "center-b-inside-beta",
+                            "id": "[D%,jknMck#Yq^PYA$(,",
                             "inputs": {
                               "CENTER_FACT": {
                                 "block": {
                                   "type": "prop",
-                                  "id": "E9HB(yH}:m-_jD5zU7].",
+                                  "id": "Wjeg+JvQ!trFIZd8E!7R",
                                   "fields": {
                                     "PROP_NAME": "hBβ"
                                   }
@@ -179,7 +179,7 @@
                         "POINT2_ON_1": {
                           "block": {
                             "type": "prop",
-                            "id": "{+Mbe5BRo2bwo[|`_BJ]",
+                            "id": "9e8A{QU:H.HgTBj3Bx6v",
                             "fields": {
                               "PROP_NAME": "hBα"
                             }
@@ -189,7 +189,7 @@
                       "next": {
                         "block": {
                           "type": "euclid_choose_triangle_vertex",
-                          "id": "choose-c",
+                          "id": "r@!EKgz(V?U4V-EZTIHf",
                           "fields": {
                             "POINT": "C",
                             "ON1": "hCα",
@@ -199,48 +199,119 @@
                             "INTER": {
                               "block": {
                                 "type": "prop",
-                                "fields": { "PROP_NAME": "hαβ" }
+                                "id": "`eXC(3DGKuhSUPUE/rb[",
+                                "fields": {
+                                  "PROP_NAME": "hαβ"
+                                }
                               }
                             }
                           },
                           "next": {
                             "block": {
-                              "type": "euclid_equal_radii",
-                              "id": "radii-alpha",
-                              "fields": {
-                                "FACT": "hACAB",
-                                "LEFT": "distance {A, C}ᵤ",
-                                "RIGHT": "distance {A, B}ᵤ"
+                              "type": "tactic_use",
+                              "id": "tutorial-toolbox-use",
+                              "extraState": {
+                                "argCount": 0
                               },
                               "inputs": {
-                                "CENTER_FACT": { "block": { "type": "prop", "fields": { "PROP_NAME": "hAα" } } },
-                                "POINT1_FACT": { "block": { "type": "prop", "fields": { "PROP_NAME": "hCα" } } },
-                                "POINT2_FACT": { "block": { "type": "prop", "fields": { "PROP_NAME": "hBα" } } }
+                                "ARG": {
+                                  "block": {
+                                    "type": "prop",
+                                    "id": "Rm4fBJEcnz.[lPNm{=D3",
+                                    "fields": {
+                                      "PROP_NAME": "C"
+                                    }
+                                  }
+                                }
                               },
                               "next": {
                                 "block": {
                                   "type": "euclid_equal_radii",
-                                  "id": "radii-beta",
+                                  "id": "~;uU2cOmUoPJ~CLv(x@R",
                                   "fields": {
-                                    "FACT": "hBCAB",
-                                    "LEFT": "distance {B, C}ᵤ",
+                                    "FACT": "hACAB",
+                                    "LEFT": "distance {A, C}ᵤ",
                                     "RIGHT": "distance {A, B}ᵤ"
                                   },
                                   "inputs": {
-                                    "CENTER_FACT": { "block": { "type": "prop", "fields": { "PROP_NAME": "hBβ" } } },
-                                    "POINT1_FACT": { "block": { "type": "prop", "fields": { "PROP_NAME": "hCβ" } } },
-                                    "POINT2_FACT": { "block": { "type": "prop", "fields": { "PROP_NAME": "hAβ" } } }
+                                    "CENTER_FACT": {
+                                      "block": {
+                                        "type": "prop",
+                                        "id": ",v}z?m4Z7diD$2w2rNd-",
+                                        "fields": {
+                                          "PROP_NAME": "hAα"
+                                        }
+                                      }
+                                    },
+                                    "POINT1_FACT": {
+                                      "block": {
+                                        "type": "prop",
+                                        "id": "#L7_KPD8+rp6qnjD1RfP",
+                                        "fields": {
+                                          "PROP_NAME": "hCα"
+                                        }
+                                      }
+                                    },
+                                    "POINT2_FACT": {
+                                      "block": {
+                                        "type": "prop",
+                                        "id": "O|l$*9R}ua;QeBEZI(t(",
+                                        "fields": {
+                                          "PROP_NAME": "hBα"
+                                        }
+                                      }
+                                    }
                                   },
                                   "next": {
                                     "block": {
-                                      "type": "euclid_finish_equilateral",
-                                      "id": "finish-i1",
+                                      "type": "euclid_equal_radii",
+                                      "id": "2*;^ElyKd$^4a(g(mb]S",
                                       "fields": {
-                                        "POINT_A": "A",
-                                        "POINT_B": "B",
-                                        "POINT_C": "C",
-                                        "RADIUS1": "hACAB",
-                                        "RADIUS2": "hBCAB"
+                                        "FACT": "hBCAB",
+                                        "LEFT": "distance {B, C}ᵤ",
+                                        "RIGHT": "distance {B, A}ᵤ"
+                                      },
+                                      "inputs": {
+                                        "CENTER_FACT": {
+                                          "block": {
+                                            "type": "prop",
+                                            "id": "AfgY/d$^-b(tSE#f@P7Z",
+                                            "fields": {
+                                              "PROP_NAME": "hBβ"
+                                            }
+                                          }
+                                        },
+                                        "POINT1_FACT": {
+                                          "block": {
+                                            "type": "prop",
+                                            "id": "go6J4EbVNlj[30aeBTtA",
+                                            "fields": {
+                                              "PROP_NAME": "hCβ"
+                                            }
+                                          }
+                                        },
+                                        "POINT2_FACT": {
+                                          "block": {
+                                            "type": "prop",
+                                            "id": "Rxah[pNgn{om]Z_-Xgzx",
+                                            "fields": {
+                                              "PROP_NAME": "hAβ"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "euclid_finish_equilateral",
+                                          "id": "k`dq{ShZ[+]Fb.yR-=Si",
+                                          "fields": {
+                                            "POINT_A": "A",
+                                            "POINT_B": "B",
+                                            "POINT_C": "C",
+                                            "RADIUS1": "hACAB",
+                                            "RADIUS2": "hBCAB"
+                                          }
+                                        }
                                       }
                                     }
                                   }

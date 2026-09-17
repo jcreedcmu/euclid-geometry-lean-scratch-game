@@ -318,8 +318,8 @@ function blockToChunks(
       chunks = [...indentChunk, chunk(
         `have ${fact} : ${left} = ${right} := by\n` +
         `    first | simpa only [distance_comm] using ` +
-        `distance_eq_of_oncircle ${centerFact} ${point1Fact} ${point2Fact}\n` +
-        `    | simpa only [distance_comm] using ` +
+        `distance_eq_of_oncircle ${centerFact} ${point1Fact} ${point2Fact} ` +
+        `| simpa only [distance_comm] using ` +
         `(distance_eq_of_oncircle ${centerFact} ${point1Fact} ${point2Fact}).symm\n`,
         blockId,
       )];

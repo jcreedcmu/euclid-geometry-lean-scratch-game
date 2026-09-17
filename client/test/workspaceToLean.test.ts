@@ -493,7 +493,8 @@ describe('workspaceToLean', () => {
         'have hACAB : distance {A, C}ᵤ = distance {A, B}ᵤ := by',
       );
       expect(leanCode).toContain(
-        '(distance_eq_of_oncircle hAα hBα hCα).symm',
+        'first | simpa only [distance_comm] using distance_eq_of_oncircle hAα hBα hCα ' +
+        '| simpa only [distance_comm] using (distance_eq_of_oncircle hAα hBα hCα).symm',
       );
       expect(leanCode).not.toContain('use C');
       expect(leanCode).toContain('apply And.intro hACAB hBCAB');

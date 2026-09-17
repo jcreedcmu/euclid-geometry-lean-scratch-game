@@ -12,7 +12,7 @@
 ### Euclid I.1
 
 1. **Big Boss: Euclid's Proposition I.1** — construct two circles, establish their
-   intersection, choose a common point, prove `AC = AB` and `BC = AB` from
+   intersection, choose a common point, prove `AC = AB` and `BC = BA` from
    equal radii, and conclude that `ABC` is equilateral.
 
 ## Recommended next worlds

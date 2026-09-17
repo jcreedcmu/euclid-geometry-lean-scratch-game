@@ -543,7 +543,7 @@ For this first simple version:
 
 Equilateral A B C :=
   dist A C = dist A B ∧
-  dist B C = dist A B
+  dist B C = dist B A
 
 The level proceeds as follows:
 
@@ -552,5 +552,5 @@ Construct the circle centered at \(B\) through \(A\).
 Use center_inside to prove that the two circles intersect.
 Choose a common point \(C\) from the circle intersection.
 Use equal radii to prove \(AC=AB\).
-Use equal radii to prove \(BC=AB\).
+Use equal radii to prove \(BC=BA\).
 Conclude that \(ABC\) is equilateral.

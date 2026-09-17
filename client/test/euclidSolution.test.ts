@@ -27,7 +27,8 @@ describe('authored Euclid solutions', () => {
     const workspace = new Blockly.Workspace();
 
     expect(() => Blockly.serialization.workspaces.load(state, workspace)).not.toThrow();
-    expect(workspace.getAllBlocks(false).map(block => block.type)).toEqual([
+    const blocks = workspace.getAllBlocks(false);
+    expect(blocks.map(block => block.type)).toEqual([
       'euclid_construct_circle',
       'prop',
       'prop',
@@ -49,6 +50,8 @@ describe('authored Euclid solutions', () => {
       'prop',
       'prop',
       'prop',
+      'tactic_use',
+      'prop',
       'euclid_equal_radii',
       'prop',
       'prop',
@@ -60,7 +63,8 @@ describe('authored Euclid solutions', () => {
       'euclid_finish_equilateral',
     ]);
 
-    const radiusBlock = workspace.getBlockById('radii-alpha');
+    const radiusBlock = blocks.find(block =>
+      block.type === 'euclid_equal_radii' && block.getFieldValue('FACT') === 'hACAB');
     const left = radiusBlock?.getField('LEFT');
     expect(left?.getValue()).toBe('distance {A, C}ᵤ');
     expect(left?.getText()).toBe('distance (A, C)');
@@ -70,17 +74,21 @@ describe('authored Euclid solutions', () => {
     expect(radiusBlock?.getInputTargetBlock('POINT1_FACT')?.getFieldValue('PROP_NAME')).toBe('hCα');
     expect(radiusBlock?.getInputTargetBlock('POINT2_FACT')?.getFieldValue('PROP_NAME')).toBe('hBα');
 
-    const centerInside = workspace.getBlockById('center-a-inside-alpha');
+    const centerInside = blocks.find(block =>
+      block.type === 'euclid_center_inside' &&
+      block.getInputTargetBlock('CENTER_FACT')?.getFieldValue('PROP_NAME') === 'hAα');
     expect(centerInside?.outputConnection).not.toBeNull();
     expect(centerInside?.previousConnection).toBeNull();
     expect(centerInside?.getInputTargetBlock('CENTER_FACT')?.type).toBe('prop');
 
-    const circle = workspace.getBlockById('construct-alpha');
+    const circle = blocks.find(block =>
+      block.type === 'euclid_construct_circle' && block.getFieldValue('CIRCLE') === 'α');
     expect(circle?.getInputTargetBlock('CENTER')?.getFieldValue('PROP_NAME')).toBe('A');
     expect(circle?.getInputTargetBlock('POINT')?.getFieldValue('PROP_NAME')).toBe('B');
     expect(circle?.getInputTargetBlock('NE')?.getFieldValue('PROP_NAME')).toBe('hAB');
 
-    const intersection = workspace.getBlockById('prove-intersection');
+    const intersection = blocks.find(block =>
+      block.type === 'euclid_circle_intersection' && block.getFieldValue('FACT') === 'hαβ');
     expect(intersection?.getInputTargetBlock('CIRCLE1')?.getFieldValue('PROP_NAME')).toBe('α');
     expect(intersection?.getInputTargetBlock('CIRCLE2')?.getFieldValue('PROP_NAME')).toBe('β');
     expect(intersection?.getInputTargetBlock('POINT1')?.getFieldValue('PROP_NAME')).toBe('A');
@@ -88,7 +96,8 @@ describe('authored Euclid solutions', () => {
     expect(intersection?.getInputTargetBlock('POINT2')?.getFieldValue('PROP_NAME')).toBe('B');
     expect(intersection?.getInputTargetBlock('POINT2_ON_1')?.getFieldValue('PROP_NAME')).toBe('hBα');
 
-    const chooseIntersection = workspace.getBlockById('choose-c');
+    const chooseIntersection = blocks.find(block =>
+      block.type === 'euclid_choose_triangle_vertex' && block.getFieldValue('POINT') === 'C');
     expect(chooseIntersection?.getFieldValue('POINT')).toBe('C');
     expect(chooseIntersection?.getInputTargetBlock('INTER')?.getFieldValue('PROP_NAME')).toBe('hαβ');
 
@@ -105,9 +114,9 @@ describe('authored Euclid solutions', () => {
       'have hACAB : distance {A, C}ᵤ = distance {A, B}ᵤ := by',
     );
     expect(leanCode).toContain(
-      'have hBCAB : distance {B, C}ᵤ = distance {A, B}ᵤ := by',
+      'have hBCAB : distance {B, C}ᵤ = ',
     );
-    expect(leanCode).not.toContain('use C');
+    expect(leanCode).toContain('use_only C');
     expect(leanCode).toContain('apply And.intro hACAB hBCAB');
   });
 

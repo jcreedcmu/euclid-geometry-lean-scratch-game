@@ -65,7 +65,7 @@ def distance : PointPair → ℝ :=
 both new sides have the same length as the given base. -/
 def Equilateral (A B C : Point) : Prop :=
   distance {A, C}ᵤ = distance {A, B}ᵤ ∧
-  distance {B, C}ᵤ = distance {A, B}ᵤ
+  distance {B, C}ᵤ = distance {B, A}ᵤ
 
 /-- The (non-oriented) angle at `B` between two unordered ray points. -/
 def angleAt (B : Point) : PointPair → ℝ :=

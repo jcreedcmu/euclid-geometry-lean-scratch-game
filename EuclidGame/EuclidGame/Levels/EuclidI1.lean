@@ -16,7 +16,7 @@ Title "Big Boss: Euclid's Proposition I.1"
 Introduction "
 Construct the circle centered at A through B and the circle centered at B
 through A. Their centers lie inside them, so prove that the circles intersect
-and choose a common point C. Prove AC = AB and BC = AB from the radii, then
+and choose a common point C. Prove AC = AB and BC = BA from the radii, then
 conclude that ABC is equilateral.
 "
 Statement [IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ C, Equilateral A B C := by
@@ -31,12 +31,12 @@ Statement [IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ C, Equilateral
   choose C hCα hCβ using point_of_circlesinter hαβ
   have hACAB : distance {A, C}ᵤ = distance {A, B}ᵤ := by
     simpa only [distance_comm] using distance_eq_of_oncircle hAα hCα hBα
-  have hBCAB : distance {B, C}ᵤ = distance {A, B}ᵤ := by
+  have hBCAB : distance {B, C}ᵤ = distance {B, A}ᵤ := by
     simpa only [distance_comm] using distance_eq_of_oncircle hBβ hCβ hAβ
   use C
   apply And.intro hACAB hBCAB
 
 Conclusion "
-The common point C lies on both circles. Their radii give AC = AB and BC = AB,
+The common point C lies on both circles. Their radii give AC = AB and BC = BA,
 so ABC is equilateral.
 "
