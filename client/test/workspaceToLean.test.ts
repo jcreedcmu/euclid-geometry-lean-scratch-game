@@ -448,8 +448,9 @@ describe('workspaceToLean', () => {
       const choose: Block = {
         type: 'euclid_choose_triangle_vertex', id: 'choose',
         fields: {
-          POINT: 'C', INTER: 'hαβ', ON1: 'hCα', ON2: 'hCβ',
+          POINT: 'C', ON1: 'hCα', ON2: 'hCβ',
         },
+        inputs: { INTER: { block: { type: 'prop', fields: { PROP_NAME: 'hαβ' } } } },
         next: { block: radii },
       };
       const intersect: Block = {

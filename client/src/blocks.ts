@@ -334,18 +334,18 @@ function defineEuclidGeometry() {
     },
     {
       type: 'euclid_choose_triangle_vertex',
-      message0: 'Choose intersection %1 of %2 and %3 using %4',
+      message0: 'Choose intersection %1 using %2 %3',
       args0: [
         { type: 'field_geometry_name', name: 'POINT', text: 'C', kind: 'point' },
-        { type: 'field_geometry_name', name: 'CIRCLE1', text: 'α', kind: 'circle' },
-        { type: 'field_geometry_name', name: 'CIRCLE2', text: 'β', kind: 'circle' },
-        { type: 'field_monospace_input', name: 'INTER', text: 'hαβ' },
+        { type: 'input_value', name: 'INTER', check: 'proposition' },
+        { type: 'input_end_row' },
       ],
       message1: 'name facts %1 : on first circle, %2 : on second circle',
       args1: [
         { type: 'field_monospace_input', name: 'ON1', text: 'hCα' },
         { type: 'field_monospace_input', name: 'ON2', text: 'hCβ' },
       ],
+      inputsInline: true,
       previousStatement: 'tactic',
       nextStatement: 'tactic',
       colour: 205,

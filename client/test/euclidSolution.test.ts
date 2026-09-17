@@ -48,6 +48,7 @@ describe('authored Euclid solutions', () => {
       'euclid_choose_triangle_vertex',
       'prop',
       'prop',
+      'prop',
       'euclid_equal_radii',
       'euclid_equal_radii',
       'euclid_finish_equilateral',
@@ -77,6 +78,10 @@ describe('authored Euclid solutions', () => {
     expect(intersection?.getInputTargetBlock('POINT1_ON_2')?.getFieldValue('PROP_NAME')).toBe('hAβ');
     expect(intersection?.getInputTargetBlock('POINT2')?.getFieldValue('PROP_NAME')).toBe('B');
     expect(intersection?.getInputTargetBlock('POINT2_ON_1')?.getFieldValue('PROP_NAME')).toBe('hBα');
+
+    const chooseIntersection = workspace.getBlockById('choose-c');
+    expect(chooseIntersection?.getFieldValue('POINT')).toBe('C');
+    expect(chooseIntersection?.getInputTargetBlock('INTER')?.getFieldValue('PROP_NAME')).toBe('hαβ');
 
     const { leanCode } = workspaceToLean(savedState);
     expect(leanCode).toContain(

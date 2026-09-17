@@ -296,7 +296,7 @@ function blockToChunks(
       const point = fields['POINT'] ?? 'C';
       const on1 = fields['ON1'] ?? 'hCα';
       const on2 = fields['ON2'] ?? 'hCβ';
-      const inter = fields['INTER'] ?? 'hαβ';
+      const inter = blockToChunks(inputs['INTER']?.block, '').map(c => c.text).join('').trim() || 'hαβ';
       chunks = [...indentChunk, chunk(
         `choose ${point} ${on1} ${on2} using point_of_circlesinter ${inter}\n`,
         blockId,
