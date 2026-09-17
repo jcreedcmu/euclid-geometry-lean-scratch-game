@@ -459,7 +459,12 @@ describe('workspaceToLean', () => {
       };
       const circle: Block = {
         type: 'euclid_construct_circle', id: 'circle',
-        fields: { CIRCLE: 'α', NE: 'hAB', CENTER_FACT: 'hAα', POINT_FACT: 'hBα' },
+        fields: { CIRCLE: 'α', CENTER_FACT: 'hAα', POINT_FACT: 'hBα' },
+        inputs: {
+          CENTER: { block: { type: 'prop', fields: { PROP_NAME: 'A' } } },
+          POINT: { block: { type: 'prop', fields: { PROP_NAME: 'B' } } },
+          NE: { block: { type: 'prop', fields: { PROP_NAME: 'hAB' } } },
+        },
         next: { block: intersect },
       };
 

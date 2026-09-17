@@ -5,7 +5,7 @@
       "type": "lemma",
       "id": "solution-euclid-i1",
       "fields": {
-        "THEOREM_BLOCK_LABEL": "Boss: Euclid's Proposition I.1",
+        "THEOREM_BLOCK_LABEL": "Prop I.1: Construct an equilateral triangle",
         "THEOREM_NAME": "EuclidI1_1",
         "THEOREM_DECLARATION": "[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ C, Equilateral A B C"
       },
@@ -15,16 +15,24 @@
             "type": "euclid_construct_circle",
             "id": "construct-alpha",
             "fields": {
-              "CIRCLE": "α", "CENTER": "A", "POINT": "B", "NE": "hAB",
-              "CENTER_FACT": "hAα", "POINT_FACT": "hBα"
+              "CIRCLE": "α", "CENTER_FACT": "hAα", "POINT_FACT": "hBα"
+            },
+            "inputs": {
+              "CENTER": { "block": { "type": "prop", "fields": { "PROP_NAME": "A" } } },
+              "POINT": { "block": { "type": "prop", "fields": { "PROP_NAME": "B" } } },
+              "NE": { "block": { "type": "prop", "fields": { "PROP_NAME": "hAB" } } }
             },
             "next": {
               "block": {
                 "type": "euclid_construct_circle",
                 "id": "construct-beta",
                 "fields": {
-                  "CIRCLE": "β", "CENTER": "B", "POINT": "A", "NE": "hAB",
-                  "CENTER_FACT": "hBβ", "POINT_FACT": "hAβ"
+                  "CIRCLE": "β", "CENTER_FACT": "hBβ", "POINT_FACT": "hAβ"
+                },
+                "inputs": {
+                  "CENTER": { "block": { "type": "prop", "fields": { "PROP_NAME": "B" } } },
+                  "POINT": { "block": { "type": "prop", "fields": { "PROP_NAME": "A" } } },
+                  "NE": { "block": { "type": "prop", "fields": { "PROP_NAME": "hAB" } } }
                 },
                 "next": {
                   "block": {

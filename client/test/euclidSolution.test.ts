@@ -29,7 +29,13 @@ describe('authored Euclid solutions', () => {
     expect(() => Blockly.serialization.workspaces.load(state, workspace)).not.toThrow();
     expect(workspace.getAllBlocks(false).map(block => block.type)).toEqual([
       'euclid_construct_circle',
+      'prop',
+      'prop',
+      'prop',
       'euclid_construct_circle',
+      'prop',
+      'prop',
+      'prop',
       'euclid_circle_intersection',
       'euclid_center_inside',
       'euclid_center_inside',
@@ -53,10 +59,15 @@ describe('authored Euclid solutions', () => {
     expect(centerInside?.previousConnection).toBeNull();
     expect(centerInside?.getInputTargetBlock('CENTER_FACT')?.type).toBe('prop');
 
+    const circle = workspace.getBlockById('construct-alpha');
+    expect(circle?.getInputTargetBlock('CENTER')?.getFieldValue('PROP_NAME')).toBe('A');
+    expect(circle?.getInputTargetBlock('POINT')?.getFieldValue('PROP_NAME')).toBe('B');
+    expect(circle?.getInputTargetBlock('NE')?.getFieldValue('PROP_NAME')).toBe('hAB');
+
     const { leanCode } = workspaceToLean(savedState);
     expect(leanCode).toContain(
       'choose β hBβ hAβ using circle_of_ne (A := B) (B := A) (by\n' +
-      '    solve_by_elim [hAB, Ne.symm hAB])',
+      '    solve_by_elim [hAB, Ne.symm (hAB)])',
     );
     expect(leanCode).toContain(
       'circlesinter_of_inside_on_circle hBα hAβ (inside_circle_of_center hAα) (inside_circle_of_center hBβ)',

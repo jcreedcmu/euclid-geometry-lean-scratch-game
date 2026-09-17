@@ -237,12 +237,12 @@ function defineEuclidGeometry() {
     },
     {
       type: 'euclid_construct_circle',
-      message0: 'Construct circle %1 centered at %2 through %3 using %4',
+      message0: 'Construct circle %1 centered at %2 through %3 which are distinct by %4',
       args0: [
         { type: 'field_geometry_name', name: 'CIRCLE', text: 'α', kind: 'circle' },
-        { type: 'field_geometry_name', name: 'CENTER', text: 'A', kind: 'point' },
-        { type: 'field_geometry_name', name: 'POINT', text: 'B', kind: 'point' },
-        { type: 'field_monospace_input', name: 'NE', text: 'hAB' },
+        { type: 'input_value', name: 'CENTER', check: 'proposition' },
+        { type: 'input_value', name: 'POINT', check: 'proposition' },
+        { type: 'input_value', name: 'NE', check: 'proposition' },
       ],
       message1: 'name facts %1 : center, %2 : on circle',
       args1: [

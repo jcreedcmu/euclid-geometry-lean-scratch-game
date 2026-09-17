@@ -59,6 +59,9 @@ export type LevelDefinition = {
    *  "theorem <theoremName>".
    *  Example: "Example", or "theorem ArchProp". */
   theoremBlockLabel?: string;
+  /** Optional display-only replacement for the formal theorem signature.
+   *  An empty string hides the signature while preserving it for codegen. */
+  theoremDisplay?: string;
   /** Non-Prop binders for structured display. Example: "{ε : ℝ}" */
   objects?: string;
   /** Prop binders for structured display. Example: "(hε : 0 < ε)" */
@@ -147,6 +150,7 @@ export function makeLevelState(level: LevelDefinition): BlocklyState {
  * Returns undefined if the level supplied none of the three sections.
  */
 export function formatDisplay(level: LevelDefinition): string | undefined {
+  if (level.theoremDisplay !== undefined) return level.theoremDisplay;
   if (!level.objects && !level.assumptions && !level.goal) return undefined;
   const lines: string[] = [];
   if (level.objects)     lines.push('Objects:',     `  ${studentFacingGeometryText(level.objects)}`);
@@ -224,10 +228,17 @@ for (const [path, data] of Object.entries(jsonLevelModules)) {
   if (!match || !data) continue;
   const worldId = match[1];
   const levelIdx = parseInt(match[2], 10);
+  const displayOverride = worldId === 'EuclidI1' && levelIdx === 1
+    ? {
+        theoremBlockLabel: 'Prop I.1: Construct an equilateral triangle',
+        theoremDisplay: '',
+      }
+    : {};
   if (!levelsByWorld[worldId])
     levelsByWorld[worldId] = [];
   levelsByWorld[worldId].push({
     ...data,
+    ...displayOverride,
     permissions: worldId === 'Foundations' && levelIdx === 1
       ? useOnlyPermissions
       : euclidBlockPermissions,

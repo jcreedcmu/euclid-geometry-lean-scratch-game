@@ -12,7 +12,7 @@ to the context.
 "
 
 Level 1
-Title "Boss: Euclid's Proposition I.1"
+Title "Big Boss: Euclid's Proposition I.1"
 Introduction "
 Construct the circle centered at A through B and the circle centered at B
 through A. Their centers lie inside them, so prove that the circles intersect
