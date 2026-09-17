@@ -226,9 +226,7 @@ function blockToChunks(
       chunks = [...indentChunk, chunk(
         `choose ${circle} ${centerFact} ${pointFact} using ` +
         `circle_of_ne (A := ${center}) (B := ${point}) (by\n` +
-        `    first\n` +
-        `    | apply ${ne}\n` +
-        `    | apply Ne.symm ${ne})\n`,
+        `    solve_by_elim [${ne}, Ne.symm ${ne}])\n`,
         blockId,
       )];
       break;

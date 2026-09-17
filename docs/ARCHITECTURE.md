@@ -37,9 +37,7 @@ its existence theorem. For example, the circle block emits:
 
 ```lean
 choose α hAα hBα using circle_of_ne (A := A) (B := B) (by
-  first
-  | apply hAB
-  | apply Ne.symm hAB)
+  solve_by_elim [hAB, Ne.symm hAB])
 ```
 
 The names remain editable in the block. This keeps the workspace, Lean local
