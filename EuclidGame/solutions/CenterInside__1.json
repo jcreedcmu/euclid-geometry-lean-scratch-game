@@ -1,0 +1,72 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "id": "lemma-CenterInside_1",
+        "x": 61,
+        "y": 61,
+        "fields": {
+          "THEOREM_BLOCK_LABEL": "theorem CenterInside_1",
+          "THEOREM_NAME": "CenterInside_1",
+          "THEOREM_DECLARATION": "[IncidenceGeometry] (A B : Point) (α : Circle)\n    (hAα : CenterCircle A α) (hBα : OnCircle B α) :\n    ∃ β, CenterCircle A β ∧ OnCircle B β"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_use",
+              "id": "_cVQW:EedVJk0qOz57@A",
+              "extraState": {
+                "argCount": 2
+              },
+              "inputs": {
+                "ARG": {
+                  "block": {
+                    "type": "prop",
+                    "id": "[grQ/SL`iBM8NI+hbGj8",
+                    "fields": {
+                      "PROP_NAME": "α"
+                    }
+                  }
+                },
+                "ARG1": {
+                  "shadow": {
+                    "type": "prop",
+                    "id": "|OgXc!zHsz)4wa/Z[5S#",
+                    "fields": {
+                      "PROP_NAME": "h"
+                    }
+                  },
+                  "block": {
+                    "type": "prop",
+                    "id": "kHmUt}Q6fn?lT#SSmPgi",
+                    "fields": {
+                      "PROP_NAME": "hAα"
+                    }
+                  }
+                },
+                "ARG2": {
+                  "shadow": {
+                    "type": "prop",
+                    "id": "$Ru:4,cAEcz6.ux5}T0J",
+                    "fields": {
+                      "PROP_NAME": "h"
+                    }
+                  },
+                  "block": {
+                    "type": "prop",
+                    "id": "9K$QzgOhGD/(d?1U(;6K",
+                    "fields": {
+                      "PROP_NAME": "hBα"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

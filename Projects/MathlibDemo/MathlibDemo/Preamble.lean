@@ -65,6 +65,13 @@ private partial def fillUseGoalsOnly (goal : MVarId)
 elab (name := useOnlySyntax) "use_only" args:term,+ : tactic => do
   let terms := args.getElems
   let witness := terms[0]!
+  let goals ← getGoals
+  if let goal :: _ := goals then
+    let target ← goal.withContext <| whnf (← goal.getType)
+    unless target.isAppOf ``And || target.isAppOf ``Exists do
+      let exactWitness ← `(tactic| exact $witness)
+      withoutRecover <| evalTactic exactWitness
+      return
   -- First introduce only the primary witness, with no automatic discharger.
   Mathlib.Tactic.runUse false (pure ()) [witness]
   if terms.size > 1 then

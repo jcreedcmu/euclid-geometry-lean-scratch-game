@@ -166,6 +166,10 @@ function blockToChunks(
   const fields = block.fields ?? {};
   const inputs = block.inputs ?? {};
   const blockId = block.id;
+  const valueText = (name: string, fallback: string): string => {
+    const value = blockToChunks(inputs[name]?.block, '').map(c => c.text).join('').trim();
+    return value || fallback;
+  };
 
   let chunks: CodeChunk[] = [];
 
@@ -333,6 +337,127 @@ function blockToChunks(
       const radius2 = fields['RADIUS2'] ?? 'hBCBA';
       chunks = [...indentChunk, chunk(
         `apply And.intro ${radius1} ${radius2}\n`, blockId,
+      )];
+      break;
+    }
+
+    case 'euclid_dist_self': {
+      const point = valueText('POINT', 'P');
+      chunks = [...indentChunk, chunk(
+        `have ${fields['FACT'] ?? 'hPP'} : distance {${point}, ${point}}ᵤ = 0 := dist_self ${point}\n`, blockId,
+      )];
+      break;
+    }
+
+    case 'euclid_dist_pos': {
+      const point1 = valueText('POINT1', 'P');
+      const point2 = valueText('POINT2', 'Q');
+      const ne = valueText('NE', 'hPQ');
+      const selfFact = valueText('SELF_FACT', '');
+      const positive = `dist_pos_of_ne (P := ${point1}) (Q := ${point2}) ${ne}`;
+      chunks = [...indentChunk, chunk(selfFact
+        ? `exact (${selfFact}).symm ▸ ${positive}\n`
+        : `apply ${positive}\n`, blockId)];
+      break;
+    }
+
+    case 'euclid_inside_dist': {
+      const center = valueText('CENTER_FACT', 'hAα');
+      const on = valueText('ON_FACT', 'hBα');
+      const lt = valueText('LT_FACT', '');
+      chunks = [...indentChunk, chunk(
+        `apply inside_of_dist_lt ${center} ${on}${lt ? ` ${lt}` : ''}\n`, blockId,
+      )];
+      break;
+    }
+
+    case 'euclid_radius_pos': {
+      const center = valueText('CENTER_FACT', 'hAα');
+      const on = valueText('ON_FACT', 'hBα');
+      const selfFact = valueText('SELF_FACT', '');
+      const positive = `radius_pos ${center} ${on}`;
+      chunks = [...indentChunk, chunk(selfFact
+        ? `exact (${selfFact}).symm ▸ ${positive}\n`
+        : `apply ${positive}\n`, blockId)];
+      break;
+    }
+
+    case 'euclid_intersection_rule': {
+      chunks = [...indentChunk, chunk(
+        `apply circlesInter_of_inside_on ${valueText('ON1', 'hBα')} ` +
+        `${valueText('ON2', 'hAβ')} ${valueText('IN1', 'hAin')} ` +
+        `${valueText('IN2', 'hBin')}\n`, blockId,
+      )];
+      break;
+    }
+
+    case 'euclid_centers_line': {
+      const line = valueText('LINE', 'L');
+      const center1 = valueText('CENTER1', 'A');
+      const center2 = valueText('CENTER2', 'B');
+      chunks = [...indentChunk, chunk(
+        `apply Exists.intro ${line}\n` +
+        `unfold CentersLine\n` +
+        `apply Exists.intro ${center1}\n` +
+        `apply Exists.intro ${center2}\n` +
+        `apply And.intro ${valueText('NE', 'hAB')}\n` +
+        `apply And.intro ${valueText('CENTER1_FACT', 'hAα')}\n` +
+        `apply And.intro ${valueText('CENTER2_FACT', 'hBβ')}\n` +
+        `apply And.intro ${valueText('LINE1_FACT', 'hAL')} ` +
+        `${valueText('LINE2_FACT', 'hBL')}\n`, blockId,
+      )];
+      break;
+    }
+
+    case 'euclid_same_side': {
+      chunks = [...indentChunk, chunk(`apply ${valueText('FACT', 'hPQ')}\n`, blockId)];
+      break;
+    }
+
+    case 'euclid_off_line_same_side': {
+      chunks = [...indentChunk, chunk(
+        `have ${fields['RESULT'] ?? 'hP'} := ` +
+        `not_onLine_of_sameSide ${valueText('FACT', 'hPQ')}\n`, blockId,
+      )];
+      break;
+    }
+
+    case 'euclid_point_off_line': {
+      chunks = [...indentChunk, chunk(
+        `choose ${fields['POINT'] ?? 'P'} ${fields['FACT'] ?? 'hP'} using ` +
+        `point_off_line ${valueText('LINE', 'L')}\n`, blockId,
+      )];
+      break;
+    }
+
+    case 'euclid_intersection_same_side': {
+      chunks = [...indentChunk, chunk(
+        `choose ${fields['POINT'] ?? 'C'} ${fields['ON1'] ?? 'hCα'} ` +
+        `${fields['ON2'] ?? 'hCβ'} ${fields['SAME_SIDE'] ?? 'hCP'} using ` +
+        `intersection_on_same_side ${valueText('CENTERS', 'hCenters')} ` +
+        `${valueText('OFF_LINE', 'hP')} ${valueText('INTERSECT', 'hαβ')}\n`, blockId,
+      )];
+      break;
+    }
+
+    case 'euclid_opposite_sides': {
+      const fact = valueText('FACT', 'hPQ');
+      chunks = [...indentChunk, chunk(`apply And.intro ${fact}.1 ${fact}.2.1\n`, blockId)];
+      break;
+    }
+
+    case 'euclid_point_opposite_side': {
+      chunks = [...indentChunk, chunk(
+        `choose ${fields['POINT'] ?? 'Q'} ${fields['FACT'] ?? 'hPQ'} using ` +
+        `point_on_opposite_side ${valueText('OFF_LINE', 'hP')}\n`, blockId,
+      )];
+      break;
+    }
+
+    case 'euclid_opposite_same_side': {
+      chunks = [...indentChunk, chunk(
+        `have ${fields['RESULT'] ?? 'hPR'} := oppositeSides_of_opposite_sameSide ` +
+        `${valueText('OPPOSITE', 'hPQ')} ${valueText('SAME_SIDE', 'hRQ')}\n`, blockId,
       )];
       break;
     }

@@ -391,6 +391,172 @@ function defineEuclidGeometry() {
       tooltip: 'After explicitly choosing C with “use C”, supply the two equal-side facts.',
       helpUrl: '',
     },
+    {
+      type: 'euclid_dist_self',
+      message0: 'Have %1 : distance from %2 to itself is zero',
+      args0: [
+        { type: 'field_monospace_input', name: 'FACT', text: 'hPP' },
+        { type: 'input_value', name: 'POINT', check: 'proposition' },
+      ],
+      inputsInline: true,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: 260,
+      tooltip: 'Name the fact that the distance from a point to itself is zero.', helpUrl: '',
+    },
+    {
+      type: 'euclid_dist_pos',
+      message0: 'Distance from %1 to %2 is positive using %3 %4',
+      args0: [
+        { type: 'input_value', name: 'POINT1', check: 'proposition' },
+        { type: 'input_value', name: 'POINT2', check: 'proposition' },
+        { type: 'input_value', name: 'NE', check: 'proposition' },
+        { type: 'input_end_row' },
+      ],
+      message1: 'compare after self-distance fact %1',
+      args1: [{ type: 'input_value', name: 'SELF_FACT', check: 'proposition' }],
+      inputsInline: true,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: 260,
+      tooltip: 'Apply positive distance for distinct points. Supply the optional self-distance fact when comparing the two distances.', helpUrl: '',
+    },
+    {
+      type: 'euclid_inside_dist',
+      message0: '%1 is inside %2 using center %3, point on circle %4, comparison %5',
+      args0: [
+        { type: 'input_value', name: 'POINT', check: 'proposition' },
+        { type: 'input_value', name: 'CIRCLE', check: 'proposition' },
+        { type: 'input_value', name: 'CENTER_FACT', check: 'proposition' },
+        { type: 'input_value', name: 'ON_FACT', check: 'proposition' },
+        { type: 'input_value', name: 'LT_FACT', check: 'proposition' },
+      ],
+      inputsInline: true,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      tooltip: 'Apply the rule that points closer than the radius are inside.', helpUrl: '',
+    },
+    {
+      type: 'euclid_radius_pos',
+      message0: 'Radius is positive using center %1 and point on circle %2 %3',
+      args0: [
+        { type: 'input_value', name: 'CENTER_FACT', check: 'proposition' },
+        { type: 'input_value', name: 'ON_FACT', check: 'proposition' },
+        { type: 'input_end_row' },
+      ],
+      message1: 'compare after self-distance fact %1',
+      args1: [{ type: 'input_value', name: 'SELF_FACT', check: 'proposition' }],
+      inputsInline: true,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: 260,
+      tooltip: 'Apply positivity of a circle radius. Supply the optional self-distance fact when comparing with a self-distance.', helpUrl: '',
+    },
+    {
+      type: 'euclid_intersection_rule',
+      message0: 'Circles intersect using on-circle facts %1 %2 and inside facts %3 %4',
+      args0: [
+        { type: 'input_value', name: 'ON1', check: 'proposition' },
+        { type: 'input_value', name: 'ON2', check: 'proposition' },
+        { type: 'input_value', name: 'IN1', check: 'proposition' },
+        { type: 'input_value', name: 'IN2', check: 'proposition' },
+      ],
+      inputsInline: true,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      tooltip: 'Apply the reciprocal inside/on-circle intersection rule.', helpUrl: '',
+    },
+    {
+      type: 'euclid_centers_line',
+      message0: 'Package centers line using %1 %2 %3 %4 %5 %6 %7 %8',
+      args0: [
+        { type: 'input_value', name: 'LINE', check: 'proposition' },
+        { type: 'input_value', name: 'CENTER1', check: 'proposition' },
+        { type: 'input_value', name: 'CENTER2', check: 'proposition' },
+        { type: 'input_value', name: 'NE', check: 'proposition' },
+        { type: 'input_value', name: 'CENTER1_FACT', check: 'proposition' },
+        { type: 'input_value', name: 'CENTER2_FACT', check: 'proposition' },
+        { type: 'input_value', name: 'LINE1_FACT', check: 'proposition' },
+        { type: 'input_value', name: 'LINE2_FACT', check: 'proposition' },
+      ],
+      inputsInline: true,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      tooltip: 'Package two distinct centers and their line as CentersLine.', helpUrl: '',
+    },
+    {
+      type: 'euclid_same_side',
+      message0: 'Use same-side fact %1',
+      args0: [{ type: 'input_value', name: 'FACT', check: 'proposition' }],
+      inputsInline: true,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      tooltip: 'Use a SameSide fact.', helpUrl: '',
+    },
+    {
+      type: 'euclid_off_line_same_side',
+      message0: 'Have %1 : first point is off the line using same-side fact %2',
+      args0: [
+        { type: 'field_monospace_input', name: 'RESULT', text: 'hP' },
+        { type: 'input_value', name: 'FACT', check: 'proposition' },
+      ],
+      inputsInline: true,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      tooltip: 'Apply strict same-sidedness to prove a point is off the line.', helpUrl: '',
+    },
+    {
+      type: 'euclid_point_off_line',
+      message0: 'Choose point %1 off line %2, name fact %3',
+      args0: [
+        { type: 'field_geometry_name', name: 'POINT', text: 'P', kind: 'point' },
+        { type: 'input_value', name: 'LINE', check: 'proposition' },
+        { type: 'field_monospace_input', name: 'FACT', text: 'hP' },
+      ],
+      inputsInline: true,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      tooltip: 'Choose and name a point off a line.', helpUrl: '',
+    },
+    {
+      type: 'euclid_intersection_same_side',
+      message0: 'Choose intersection %1 on the specified side using %2 %3 %4',
+      args0: [
+        { type: 'field_geometry_name', name: 'POINT', text: 'C', kind: 'point' },
+        { type: 'input_value', name: 'CENTERS', check: 'proposition' },
+        { type: 'input_value', name: 'OFF_LINE', check: 'proposition' },
+        { type: 'input_value', name: 'INTERSECT', check: 'proposition' },
+      ],
+      message1: 'name facts %1 %2 %3',
+      args1: [
+        { type: 'field_monospace_input', name: 'ON1', text: 'hCα' },
+        { type: 'field_monospace_input', name: 'ON2', text: 'hCβ' },
+        { type: 'field_monospace_input', name: 'SAME_SIDE', text: 'hCP' },
+      ],
+      inputsInline: true,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      tooltip: 'Choose the common point on the side of an off-line reference point.', helpUrl: '',
+    },
+    {
+      type: 'euclid_opposite_sides',
+      message0: 'Unpack opposite-sides fact %1',
+      args0: [{ type: 'input_value', name: 'FACT', check: 'proposition' }],
+      inputsInline: true,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      tooltip: 'Extract the two off-line facts from OppositeSides.', helpUrl: '',
+    },
+    {
+      type: 'euclid_point_opposite_side',
+      message0: 'Choose point %1 on the opposite side using %2, name fact %3',
+      args0: [
+        { type: 'field_geometry_name', name: 'POINT', text: 'Q', kind: 'point' },
+        { type: 'input_value', name: 'OFF_LINE', check: 'proposition' },
+        { type: 'field_monospace_input', name: 'FACT', text: 'hPQ' },
+      ],
+      inputsInline: true,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      tooltip: 'Choose a point strictly on the opposite side.', helpUrl: '',
+    },
+    {
+      type: 'euclid_opposite_same_side',
+      message0: 'Have %1 : opposite sides using %2 and same-side fact %3',
+      args0: [
+        { type: 'field_monospace_input', name: 'RESULT', text: 'hPR' },
+        { type: 'input_value', name: 'OPPOSITE', check: 'proposition' },
+        { type: 'input_value', name: 'SAME_SIDE', check: 'proposition' },
+      ],
+      inputsInline: true,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      tooltip: 'Move the second point within its side while preserving opposite-sidedness.', helpUrl: '',
+    },
   ]);
 }
 
@@ -714,6 +880,7 @@ function defineMisc() {
       function(this: blockly.Block) {
         const self = this as blockly.Block & { extraArgCount_: number };
         self.extraArgCount_ = 0;
+        setDefaultPropShadow(self, 'SOURCE');
         self.getInput('CONTROLS')!
           .appendField(new blockly.FieldImage(PLUS_ICON_URI, 14, 14, '+', () => {
             appendNameField(self, self.extraArgCount_ + 1);

@@ -389,6 +389,38 @@ describe('workspaceToLean', () => {
   });
 
   describe('Euclid geometry blocks', () => {
+    test('self-distance is named and reused without exposing rewrite', () => {
+      const positive: Block = {
+        type: 'euclid_dist_pos', id: 'positive',
+        inputs: {
+          POINT1: { block: { type: 'prop', fields: { PROP_NAME: 'A' } } },
+          POINT2: { block: { type: 'prop', fields: { PROP_NAME: 'B' } } },
+          NE: { block: { type: 'prop', fields: { PROP_NAME: 'hAB' } } },
+          SELF_FACT: { block: { type: 'prop', fields: { PROP_NAME: 'hAA' } } },
+        },
+      };
+      const selfDistance: Block = {
+        type: 'euclid_dist_self', id: 'self-distance', fields: { FACT: 'hAA' },
+        inputs: {
+          POINT: { block: { type: 'prop', fields: { PROP_NAME: 'A' } } },
+        },
+        next: { block: positive },
+      };
+
+      const { leanCode } = workspaceToLean(workspace(lemma(
+        'compare',
+        '[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : distance {A, A}ᵤ < distance {A, B}ᵤ',
+        selfDistance,
+      )));
+
+      expect(leanCode).toContain('have hAA : distance {A, A}ᵤ = 0 := dist_self A');
+      expect(leanCode).toContain(
+        'exact (hAA).symm ▸ dist_pos_of_ne (P := A) (Q := B) hAB',
+      );
+      expect(leanCode).not.toContain('rw [');
+      expect(leanCode).not.toContain('rewrite');
+    });
+
     test('foundation construction blocks expose line and circle-intersection facts', () => {
       const intersection: Block = {
         type: 'euclid_circle_intersection', id: 'intersection',

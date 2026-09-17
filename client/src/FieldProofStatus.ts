@@ -10,12 +10,15 @@ const DECORATION_GAP = 4;
 const SORRY_WIDTH = 46;
 const SORRY_FILL = '#ffeb3b';
 const SORRY_STROKE = '#f9a825';
+const COMPLETE_FILL = '#43a047';
+const COMPLETE_SELECTED_FILL = '#2e7d32';
+const COMPLETE_STROKE = '#1b5e20';
 
 type StatusDecoration = { text: string; fill: string };
 
 /** The text decoration drawn to the right of the pill, conveying good/bad. */
 const STATUS_DECORATION: Record<ProofStatus, StatusDecoration> = {
-  complete: { text: '✓', fill: '#fff' },     // good
+  complete: { text: '✓', fill: '#2e7d32' }, // successful proof
   incomplete: { text: 'sorry', fill: '#3d3200' }, // unfinished proof
   unknown: { text: '', fill: 'rgba(0,0,0,0)' }, // nothing yet
 };
@@ -64,6 +67,13 @@ export class FieldProofStatus extends Field<string> implements GoalPositionMarke
         this.pill_.setAttribute('width', String(SORRY_WIDTH));
         this.pill_.setAttribute('fill', SORRY_FILL);
         this.pill_.setAttribute('stroke', SORRY_STROKE);
+      } else if (this.status_ === 'complete') {
+        this.pill_.setAttribute('width', String(PILL_WIDTH));
+        this.pill_.setAttribute(
+          'fill',
+          this.selected_ ? COMPLETE_SELECTED_FILL : COMPLETE_FILL,
+        );
+        this.pill_.setAttribute('stroke', COMPLETE_STROKE);
       } else {
         this.pill_.setAttribute('width', String(PILL_WIDTH));
         updatePill(this.pill_, this.selected_);

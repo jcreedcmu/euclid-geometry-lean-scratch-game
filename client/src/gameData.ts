@@ -205,47 +205,70 @@ for (const [, mod] of Object.entries(tutorialModules)) {
 
 // Group JSON levels by world, sorted by index.
 const levelsByWorld: Record<string, LevelDefinition[]> = {};
-const basicProofPermissions: LevelPermission[] = [
+const useOnlyPermissions: LevelPermission[] = [
   { t: 'allowTactic', tacticName: 'tactic_use' },
-  { t: 'allowTactic', tacticName: 'tactic_apply' },
-  { t: 'allowTactic', tacticName: 'tactic_constructor' },
-  { t: 'allowTactic', tacticName: 'prop' },
   { t: 'allowAffordance', affordance: 'use' },
-  { t: 'allowAffordance', affordance: 'apply' },
 ];
-const rewriteProofPermissions: LevelPermission[] = [
-  ...basicProofPermissions,
-  { t: 'allowTactic', tacticName: 'tactic_rewrite' },
-  { t: 'allowAffordance', affordance: 'rewrite' },
-];
-const chooseProofPermissions: LevelPermission[] = [
-  ...rewriteProofPermissions,
-  { t: 'allowTactic', tacticName: 'tactic_choose' },
-  { t: 'allowAffordance', affordance: 'choose' },
-];
+const centerInsideUnlocks = [
+  'tactic_use',
+  'euclid_construct_circle',
+  'tactic_apply',
+  'euclid_dist_self',
+  'euclid_dist_pos',
+  'euclid_inside_dist',
+  'euclid_radius_pos',
+] as const;
+const intersectingCirclesUnlocks = [
+  'euclid_intersection_rule',
+  'euclid_construct_line',
+  'tactic_choose',
+  'euclid_centers_line',
+  'euclid_same_side',
+  'euclid_off_line_same_side',
+  'euclid_point_off_line',
+  'euclid_intersection_same_side',
+  'euclid_opposite_sides',
+  'euclid_point_opposite_side',
+  'euclid_opposite_same_side',
+] as const;
+
+function permissionsForBlocks(blocks: readonly string[], choose = false): LevelPermission[] {
+  const apply = blocks.includes('tactic_apply');
+  return [
+    ...blocks.map(tacticName => ({ t: 'allowTactic' as const, tacticName })),
+    { t: 'allowAffordance', affordance: 'use' },
+    ...(apply ? [{ t: 'allowAffordance' as const, affordance: 'apply' as const }] : []),
+    ...(choose ? [{ t: 'allowAffordance' as const, affordance: 'choose' as const }] : []),
+  ];
+}
 const euclidBossPermissions: LevelPermission[] = [
-  { t: 'allowTactic', tacticName: 'euclid_construct_line' },
   { t: 'allowTactic', tacticName: 'euclid_construct_circle' },
   { t: 'allowTactic', tacticName: 'euclid_center_inside' },
   { t: 'allowTactic', tacticName: 'euclid_circle_intersection' },
-  { t: 'allowTactic', tacticName: 'euclid_circles_intersect' },
   { t: 'allowTactic', tacticName: 'euclid_choose_triangle_vertex' },
   { t: 'allowTactic', tacticName: 'euclid_equal_radii' },
   { t: 'allowTactic', tacticName: 'euclid_finish_equilateral' },
   { t: 'allowTactic', tacticName: 'tactic_use' },
-  { t: 'allowTactic', tacticName: 'tactic_constructor' },
-  { t: 'allowTactic', tacticName: 'prop' },
   { t: 'allowAffordance', affordance: 'use' },
   { t: 'allowAffordance', affordance: 'apply' },
 ];
 
 function curriculumPermissions(worldId: string, levelNumber: number): LevelPermission[] {
   if (worldId === 'EuclidI1') return euclidBossPermissions;
-  if (worldId === 'CenterInside')
-    return levelNumber >= 5 ? rewriteProofPermissions : basicProofPermissions;
-  if (worldId === 'IntersectingCircles')
-    return levelNumber >= 3 ? chooseProofPermissions : rewriteProofPermissions;
-  return basicProofPermissions;
+  if (worldId === 'CenterInside') {
+    // Level 6 combines the two preceding distance rules, so it unlocks no
+    // additional block. Level 9 is the boss and likewise adds nothing.
+    const unlockedCount = levelNumber <= 5 ? levelNumber : levelNumber <= 8 ? levelNumber - 1 : 7;
+    return permissionsForBlocks(centerInsideUnlocks.slice(0, unlockedCount));
+  }
+  if (worldId === 'IntersectingCircles') {
+    const worldUnlockCount = Math.min(levelNumber, intersectingCirclesUnlocks.length);
+    return permissionsForBlocks(
+      [...centerInsideUnlocks, ...intersectingCirclesUnlocks.slice(0, worldUnlockCount)],
+      levelNumber >= 3,
+    );
+  }
+  return useOnlyPermissions;
 }
 for (const [path, data] of Object.entries(jsonLevelModules)) {
   const match = path.match(/level__([^_]+)__(\d+)\.json$/);
@@ -311,12 +334,13 @@ function authoredLevel(
 const centerInsideFallback: LevelDefinition[] = [
   authoredLevel('CenterInside', 1, 'Use a given circle', '[IncidenceGeometry] (A B : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) : ∃ β, CenterCircle A β ∧ OnCircle B β', '(A B : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α)', '∃ β, CenterCircle A β ∧ OnCircle B β', 'When the requested circle is already in the context, choose it with `use`.'),
   authoredLevel('CenterInside', 2, 'Construct a circle', '[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ α, CenterCircle A α ∧ OnCircle B α', '(A B : Point)', '(hAB : A ≠ B)', '∃ α, CenterCircle A α ∧ OnCircle B α', 'Two distinct points determine a genuine circle.'),
-  authoredLevel('CenterInside', 3, 'Distance to oneself', '[IncidenceGeometry] (P : Point) : distance {P, P}ᵤ = 0', '(P : Point)', '', 'distance {P, P}ᵤ = 0', 'The distance from a point to itself is zero.'),
-  authoredLevel('CenterInside', 4, 'Distinct points have positive distance', '[IncidenceGeometry] (P Q : Point) (hPQ : P ≠ Q) : 0 < distance {P, Q}ᵤ', '(P Q : Point)', '(hPQ : P ≠ Q)', '0 < distance {P, Q}ᵤ', 'Distinct points are separated by a positive distance.'),
-  authoredLevel('CenterInside', 5, 'Compare two distances', '[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : distance {A, A}ᵤ < distance {A, B}ᵤ', '(A B : Point)', '(hAB : A ≠ B)', 'distance {A, A}ᵤ < distance {A, B}ᵤ', 'Rewrite distance(A,A) as zero, then use positivity.'),
-  authoredLevel('CenterInside', 6, 'Closer than the radius', '[IncidenceGeometry] (A B C : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) (hC : distance {A, C}ᵤ < distance {A, B}ᵤ) : InCircle C α', '(A B C : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α) (hC : distance {A, C}ᵤ < distance {A, B}ᵤ)', 'InCircle C α', 'A point closer to the center than the radius is inside.'),
-  authoredLevel('CenterInside', 7, 'Radii are positive', '[IncidenceGeometry] (A B : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) : 0 < distance {A, B}ᵤ', '(A B : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α)', '0 < distance {A, B}ᵤ', 'Every circle has positive radius.'),
-  authoredLevel('CenterInside', 8, 'Big Boss: The center is inside', '[IncidenceGeometry] (A B : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) : InCircle A α', '(A B : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α)', 'InCircle A α', 'Combine the rules from this world; no new material is introduced.'),
+  authoredLevel('CenterInside', 3, 'Apply a given fact', '[IncidenceGeometry] (P : Point) (h : distance {P, P}ᵤ = 0) : distance {P, P}ᵤ = 0', '(P : Point)', '(h : distance {P, P}ᵤ = 0)', 'distance {P, P}ᵤ = 0', 'When a fact is exactly the goal, finish by applying it.'),
+  authoredLevel('CenterInside', 4, 'Distance to oneself', '[IncidenceGeometry] (P : Point) : distance {P, P}ᵤ = 0', '(P : Point)', '', 'distance {P, P}ᵤ = 0', 'Make self-distance into a named fact, then apply it.'),
+  authoredLevel('CenterInside', 5, 'Distinct points have positive distance', '[IncidenceGeometry] (P Q : Point) (hPQ : P ≠ Q) : 0 < distance {P, Q}ᵤ', '(P Q : Point)', '(hPQ : P ≠ Q)', '0 < distance {P, Q}ᵤ', 'Distinct points are separated by a positive distance.'),
+  authoredLevel('CenterInside', 6, 'Compare two distances', '[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : distance {A, A}ᵤ < distance {A, B}ᵤ', '(A B : Point)', '(hAB : A ≠ B)', 'distance {A, A}ᵤ < distance {A, B}ᵤ', 'Combine distance to oneself with positivity for distinct points.'),
+  authoredLevel('CenterInside', 7, 'Closer than the radius', '[IncidenceGeometry] (A B C : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) (hC : distance {A, C}ᵤ < distance {A, B}ᵤ) : InCircle C α', '(A B C : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α) (hC : distance {A, C}ᵤ < distance {A, B}ᵤ)', 'InCircle C α', 'A point closer to the center than the radius is inside.'),
+  authoredLevel('CenterInside', 8, 'Radii are positive', '[IncidenceGeometry] (A B : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) : 0 < distance {A, B}ᵤ', '(A B : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α)', '0 < distance {A, B}ᵤ', 'Every circle has positive radius.'),
+  authoredLevel('CenterInside', 9, 'Big Boss: The center is inside', '[IncidenceGeometry] (A B : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) : InCircle A α', '(A B : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α)', 'InCircle A α', 'Combine the rules from this world; no new material is introduced.'),
 ];
 
 const intersectingCirclesFallback: LevelDefinition[] = [

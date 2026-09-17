@@ -12,7 +12,10 @@ A level never introduces both a tactic and an axiom. When a new axiom is introdu
 
 The Big Boss at the end of each world introduces nothing new. It combines only previously introduced tactics, axioms, definitions, and proved lemmas.
 
-Elementary proof operations such as apply, constructor, and using a named hypothesis are assumed to have been covered in a very short preliminary Lean tutorial.
+The player-facing toolbox does not expose generic `rewrite` or `constructor`
+blocks. Each Euclidean rule has its own purpose-built block. The general proof
+blocks introduced by this curriculum are `use`, `apply`, and, when
+existential constructions must be unpacked, `choose`.
 
 Terminology throughout the game uses `choose` for unpacking existential constructions and `apply` for supplying proofs.
 
@@ -82,7 +85,27 @@ Two distinct points determine a circle centered at the first and passing through
 
 The level comments should explicitly note that A ≠ B is needed because circles have positive radius.
 
-### Level 3: Distance to oneself
+### Level 3: Apply a given fact
+
+#### New item
+
+The tactic:
+
+apply
+
+#### Level statement
+
+theorem level3
+    (P : Point)
+    (h : dist P P = 0) :
+    dist P P = 0 := by
+  apply h
+
+#### Lesson
+
+When a fact in the context is exactly the current goal, apply it.
+
+### Level 4: Distance to oneself
 
 #### New axiom
 
@@ -90,14 +113,15 @@ dist_self :
   dist P P = 0
 #### Level statement
 
-theorem level3 (P : Point) :
-    dist P P = 0 :=
-  dist_self P
+theorem level4 (P : Point) :
+    dist P P = 0 := by
+  have hPP : dist P P = 0 := dist_self P
+  apply hPP
 #### Lesson
 
 The distance from a point to itself is zero.
 
-### Level 4: Distinct points have positive distance
+### Level 5: Distinct points have positive distance
 
 #### New axiom
 
@@ -106,7 +130,7 @@ dist_pos_of_ne :
   0 < dist P Q
 #### Level statement
 
-theorem level4
+theorem level5
     (P Q : Point)
     (hPQ : P ≠ Q) :
     0 < dist P Q :=
@@ -115,29 +139,27 @@ theorem level4
 
 Distinct points are separated by a positive distance.
 
-### Level 5: Compare two distances
+### Level 6: Compare two distances
 
-#### New item
+#### No new item
 
-The tactic:
-
-rw
+Use the two distance rules from Levels 4 and 5 together.
 #### Level statement
 
-theorem level5
+theorem level6
     (A B : Point)
     (hAB : A ≠ B) :
     dist A A < dist A B := by
-  rw [dist_self]
-  apply dist_pos_of_ne hAB
+  have hAA : dist A A = 0 := dist_self A
+  exact hAA.symm ▸ dist_pos_of_ne hAB
 #### Lesson
 
-Rewrite a familiar expression into a simpler one.
+Combine the two familiar distance rules into one geometric comparison.
 
 The proof becomes:
 
 $$ \operatorname{dist}(A,A)=0<\operatorname{dist}(A,B). $$
-### Level 6: Points closer than the radius are inside
+### Level 7: Points closer than the radius are inside
 
 #### New axiom
 
@@ -148,7 +170,7 @@ inside_of_dist_lt :
   InCircle C α
 #### Level statement
 
-theorem level6
+theorem level7
     (hAα : CenterCircle A α)
     (hBα : OnCircle B α)
     (hC : dist A C < dist A B) :
@@ -158,7 +180,7 @@ theorem level6
 
 If \(A\) is the center, \(B\) is on the circle, and \(C\) is closer to \(A\) than \(B\) is, then \(C\) is inside the circle.
 
-### Level 7: Radii are positive
+### Level 8: Radii are positive
 
 #### New axiom
 
@@ -168,7 +190,7 @@ radius_pos :
   0 < dist A B
 #### Level statement
 
-theorem level7
+theorem level8
     (hAα : CenterCircle A α)
     (hBα : OnCircle B α) :
     0 < dist A B :=
@@ -177,7 +199,7 @@ theorem level7
 
 Every circle has positive radius. Thus Circle means a genuine, nondegenerate circle.
 
-### Level 8: Big Boss — the center is inside
+### Level 9: Big Boss — the center is inside
 
 #### No new material
 
@@ -187,9 +209,9 @@ theorem center_inside
     (hAα : CenterCircle A α)
     (hBα : OnCircle B α) :
     InCircle A α := by
-  apply inside_of_dist_lt hAα hBα (by
-    rw [dist_self]
-    apply radius_pos hAα hBα)
+  apply inside_of_dist_lt hAα hBα
+  have hAA : dist A A = 0 := dist_self A
+  exact hAA.symm ▸ radius_pos hAα hBα
 #### Mathematical proof
 
 Since
