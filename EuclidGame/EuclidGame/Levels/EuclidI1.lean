@@ -20,8 +20,14 @@ and choose a common point C. Prove AC = AB and BC = AB from the radii, then
 conclude that ABC is equilateral.
 "
 Statement [IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ C, Equilateral A B C := by
-  choose α hAα hBα using circle_of_ne hAB
-  choose β hBβ hAβ using circle_of_ne hAB.symm
+  choose α hAα hBα using circle_of_ne (A := A) (B := B) (by
+    first
+    | apply hAB
+    | apply Ne.symm hAB)
+  choose β hBβ hAβ using circle_of_ne (A := B) (B := A) (by
+    first
+    | apply hAB
+    | apply Ne.symm hAB)
   have hAinα : InCircle A α := inside_circle_of_center hAα
   have hBinβ : InCircle B β := inside_circle_of_center hBβ
   have hαβ : CirclesInter α β := circlesinter_of_inside_on_circle hBα hAβ

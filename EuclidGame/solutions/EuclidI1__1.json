@@ -23,7 +23,7 @@
                 "type": "euclid_construct_circle",
                 "id": "construct-beta",
                 "fields": {
-                  "CIRCLE": "β", "CENTER": "B", "POINT": "A", "NE": "hAB.symm",
+                  "CIRCLE": "β", "CENTER": "B", "POINT": "A", "NE": "hAB",
                   "CENTER_FACT": "hBβ", "POINT_FACT": "hAβ"
                 },
                 "next": {

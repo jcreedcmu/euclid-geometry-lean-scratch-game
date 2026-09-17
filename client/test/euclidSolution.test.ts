@@ -55,6 +55,10 @@ describe('authored Euclid solutions', () => {
 
     const { leanCode } = workspaceToLean(savedState);
     expect(leanCode).toContain(
+      'choose β hBβ hAβ using circle_of_ne (A := B) (B := A) (by\n' +
+      '    first\n    | apply hAB\n    | apply Ne.symm hAB)',
+    );
+    expect(leanCode).toContain(
       'circlesinter_of_inside_on_circle hBα hAβ (inside_circle_of_center hAα) (inside_circle_of_center hBβ)',
     );
     expect(leanCode).toContain('choose C hCα hCβ using point_of_circlesinter hαβ');

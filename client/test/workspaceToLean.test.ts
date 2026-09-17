@@ -469,7 +469,9 @@ describe('workspaceToLean', () => {
         circle,
       )));
 
-      expect(leanCode).toContain('choose α hAα hBα using circle_of_ne hAB');
+      expect(leanCode).toContain(
+        'choose α hAα hBα using circle_of_ne (A := A) (B := B) (by',
+      );
       expect(leanCode).toContain('have hαβ : CirclesInter α β := circlesinter_of_inside_on_circle');
       expect(leanCode).toContain(
         'choose C hCα hCβ using point_of_circlesinter hαβ',

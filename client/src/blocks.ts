@@ -252,7 +252,7 @@ function defineEuclidGeometry() {
       previousStatement: 'tactic',
       nextStatement: 'tactic',
       colour: 205,
-      tooltip: 'Construct a circle and explicitly name its center and incidence facts.',
+      tooltip: 'Construct a circle and name its facts. The inequality may be given in either direction.',
       helpUrl: '',
     },
     {

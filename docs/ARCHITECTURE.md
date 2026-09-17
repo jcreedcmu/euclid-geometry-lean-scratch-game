@@ -36,7 +36,10 @@ A construction block must expose both the new object and the facts returned by
 its existence theorem. For example, the circle block emits:
 
 ```lean
-choose α hAα hBα using circle_of_ne hAB
+choose α hAα hBα using circle_of_ne (A := A) (B := B) (by
+  first
+  | apply hAB
+  | apply Ne.symm hAB)
 ```
 
 The names remain editable in the block. This keeps the workspace, Lean local

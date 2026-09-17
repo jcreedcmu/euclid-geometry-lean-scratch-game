@@ -218,11 +218,18 @@ function blockToChunks(
 
     case 'euclid_construct_circle': {
       const circle = fields['CIRCLE'] ?? 'α';
+      const center = fields['CENTER'] ?? 'A';
+      const point = fields['POINT'] ?? 'B';
       const centerFact = fields['CENTER_FACT'] ?? 'hCenter';
       const pointFact = fields['POINT_FACT'] ?? 'hOnCircle';
       const ne = fields['NE'] ?? 'hAB';
       chunks = [...indentChunk, chunk(
-        `choose ${circle} ${centerFact} ${pointFact} using circle_of_ne ${ne}\n`, blockId,
+        `choose ${circle} ${centerFact} ${pointFact} using ` +
+        `circle_of_ne (A := ${center}) (B := ${point}) (by\n` +
+        `    first\n` +
+        `    | apply ${ne}\n` +
+        `    | apply Ne.symm ${ne})\n`,
+        blockId,
       )];
       break;
     }
