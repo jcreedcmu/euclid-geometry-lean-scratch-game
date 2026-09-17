@@ -137,6 +137,15 @@
                                     "PROP_NAME": "hAα"
                                   }
                                 }
+                              },
+                              "ON_CIRCLE_FACT": {
+                                "block": {
+                                  "type": "prop",
+                                  "id": "center-inside-on-alpha",
+                                  "fields": {
+                                    "PROP_NAME": "hBα"
+                                  }
+                                }
                               }
                             }
                           }
@@ -170,6 +179,15 @@
                                   "id": "Wjeg+JvQ!trFIZd8E!7R",
                                   "fields": {
                                     "PROP_NAME": "hBβ"
+                                  }
+                                }
+                              },
+                              "ON_CIRCLE_FACT": {
+                                "block": {
+                                  "type": "prop",
+                                  "id": "center-inside-on-beta",
+                                  "fields": {
+                                    "PROP_NAME": "hAβ"
                                   }
                                 }
                               }

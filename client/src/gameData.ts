@@ -205,7 +205,25 @@ for (const [, mod] of Object.entries(tutorialModules)) {
 
 // Group JSON levels by world, sorted by index.
 const levelsByWorld: Record<string, LevelDefinition[]> = {};
-const euclidBlockPermissions: LevelPermission[] = [
+const basicProofPermissions: LevelPermission[] = [
+  { t: 'allowTactic', tacticName: 'tactic_use' },
+  { t: 'allowTactic', tacticName: 'tactic_apply' },
+  { t: 'allowTactic', tacticName: 'tactic_constructor' },
+  { t: 'allowTactic', tacticName: 'prop' },
+  { t: 'allowAffordance', affordance: 'use' },
+  { t: 'allowAffordance', affordance: 'apply' },
+];
+const rewriteProofPermissions: LevelPermission[] = [
+  ...basicProofPermissions,
+  { t: 'allowTactic', tacticName: 'tactic_rewrite' },
+  { t: 'allowAffordance', affordance: 'rewrite' },
+];
+const chooseProofPermissions: LevelPermission[] = [
+  ...rewriteProofPermissions,
+  { t: 'allowTactic', tacticName: 'tactic_choose' },
+  { t: 'allowAffordance', affordance: 'choose' },
+];
+const euclidBossPermissions: LevelPermission[] = [
   { t: 'allowTactic', tacticName: 'euclid_construct_line' },
   { t: 'allowTactic', tacticName: 'euclid_construct_circle' },
   { t: 'allowTactic', tacticName: 'euclid_center_inside' },
@@ -220,9 +238,15 @@ const euclidBlockPermissions: LevelPermission[] = [
   { t: 'allowAffordance', affordance: 'use' },
   { t: 'allowAffordance', affordance: 'apply' },
 ];
-const useOnlyPermissions: LevelPermission[] = [
-  { t: 'allowTactic', tacticName: 'tactic_use' },
-];
+
+function curriculumPermissions(worldId: string, levelNumber: number): LevelPermission[] {
+  if (worldId === 'EuclidI1') return euclidBossPermissions;
+  if (worldId === 'CenterInside')
+    return levelNumber >= 5 ? rewriteProofPermissions : basicProofPermissions;
+  if (worldId === 'IntersectingCircles')
+    return levelNumber >= 3 ? chooseProofPermissions : rewriteProofPermissions;
+  return basicProofPermissions;
+}
 for (const [path, data] of Object.entries(jsonLevelModules)) {
   const match = path.match(/level__([^_]+)__(\d+)\.json$/);
   if (!match || !data) continue;
@@ -232,6 +256,8 @@ for (const [path, data] of Object.entries(jsonLevelModules)) {
     ? {
         theoremBlockLabel: 'Prop I.1: Construct an equilateral triangle',
         theoremDisplay: '',
+        introduction: 'Construct the two circles, prove that they intersect, choose a common point C, prove AC = AB and BC = BA from the radii, and conclude that ABC is equilateral.',
+        conclusion: 'The common point C lies on both circles. Their radii give AC = AB and BC = BA, so ABC is equilateral.',
       }
     : {};
   if (!levelsByWorld[worldId])
@@ -239,9 +265,7 @@ for (const [path, data] of Object.entries(jsonLevelModules)) {
   levelsByWorld[worldId].push({
     ...data,
     ...displayOverride,
-    permissions: worldId === 'Foundations' && levelIdx === 1
-      ? useOnlyPermissions
-      : euclidBlockPermissions,
+    permissions: curriculumPermissions(worldId, levelIdx),
     levelNumber: levelIdx,
   });
 }
@@ -258,32 +282,87 @@ function levelsFor(worldId: string): LevelDefinition[] {
   return levelsByWorld[worldId] ?? [];
 }
 
+// Development fallback: the browser can expose the redesigned curriculum
+// before MakeGame is next run. Generated level JSON takes precedence once it
+// exists, so these entries cannot drift at runtime after regeneration.
+function authoredLevel(
+  worldId: string,
+  levelNumber: number,
+  name: string,
+  theoremStatement: string,
+  objects: string,
+  assumptions: string,
+  goal: string,
+  introduction: string,
+): LevelDefinition {
+  return {
+    name,
+    theoremName: `${worldId}_${levelNumber}`,
+    theoremStatement,
+    objects,
+    assumptions,
+    goal,
+    introduction,
+    levelNumber,
+    permissions: curriculumPermissions(worldId, levelNumber),
+  };
+}
+
+const centerInsideFallback: LevelDefinition[] = [
+  authoredLevel('CenterInside', 1, 'Use a given circle', '[IncidenceGeometry] (A B : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) : ∃ β, CenterCircle A β ∧ OnCircle B β', '(A B : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α)', '∃ β, CenterCircle A β ∧ OnCircle B β', 'When the requested circle is already in the context, choose it with `use`.'),
+  authoredLevel('CenterInside', 2, 'Construct a circle', '[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ α, CenterCircle A α ∧ OnCircle B α', '(A B : Point)', '(hAB : A ≠ B)', '∃ α, CenterCircle A α ∧ OnCircle B α', 'Two distinct points determine a genuine circle.'),
+  authoredLevel('CenterInside', 3, 'Distance to oneself', '[IncidenceGeometry] (P : Point) : distance {P, P}ᵤ = 0', '(P : Point)', '', 'distance {P, P}ᵤ = 0', 'The distance from a point to itself is zero.'),
+  authoredLevel('CenterInside', 4, 'Distinct points have positive distance', '[IncidenceGeometry] (P Q : Point) (hPQ : P ≠ Q) : 0 < distance {P, Q}ᵤ', '(P Q : Point)', '(hPQ : P ≠ Q)', '0 < distance {P, Q}ᵤ', 'Distinct points are separated by a positive distance.'),
+  authoredLevel('CenterInside', 5, 'Compare two distances', '[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : distance {A, A}ᵤ < distance {A, B}ᵤ', '(A B : Point)', '(hAB : A ≠ B)', 'distance {A, A}ᵤ < distance {A, B}ᵤ', 'Rewrite distance(A,A) as zero, then use positivity.'),
+  authoredLevel('CenterInside', 6, 'Closer than the radius', '[IncidenceGeometry] (A B C : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) (hC : distance {A, C}ᵤ < distance {A, B}ᵤ) : InCircle C α', '(A B C : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α) (hC : distance {A, C}ᵤ < distance {A, B}ᵤ)', 'InCircle C α', 'A point closer to the center than the radius is inside.'),
+  authoredLevel('CenterInside', 7, 'Radii are positive', '[IncidenceGeometry] (A B : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) : 0 < distance {A, B}ᵤ', '(A B : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α)', '0 < distance {A, B}ᵤ', 'Every circle has positive radius.'),
+  authoredLevel('CenterInside', 8, 'Big Boss: The center is inside', '[IncidenceGeometry] (A B : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) : InCircle A α', '(A B : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α)', 'InCircle A α', 'Combine the rules from this world; no new material is introduced.'),
+];
+
+const intersectingCirclesFallback: LevelDefinition[] = [
+  authoredLevel('IntersectingCircles', 1, 'Recognize circle intersection', '[IncidenceGeometry] (A B : Point) (α β : Circle) (hBα : OnCircle B α) (hAβ : OnCircle A β) (hAin : InCircle A α) (hBin : InCircle B β) : CirclesInter α β', '(A B : Point) (α β : Circle)', '(hBα : OnCircle B α) (hAβ : OnCircle A β) (hAin : InCircle A α) (hBin : InCircle B β)', 'CirclesInter α β', 'Reciprocal inside/on-circle witnesses show that circles intersect.'),
+  authoredLevel('IntersectingCircles', 2, 'Construct a line', '[IncidenceGeometry] (A B : Point) : ∃ L, OnLine A L ∧ OnLine B L', '(A B : Point)', '', '∃ L, OnLine A L ∧ OnLine B L', 'Construct a line through two points.'),
+  authoredLevel('IntersectingCircles', 3, 'Unpack a construction', '[IncidenceGeometry] (A B : Point) : ∃ L, OnLine A L ∧ OnLine B L', '(A B : Point)', '', '∃ L, OnLine A L ∧ OnLine B L', 'Use `choose` to unpack an existential construction.'),
+  authoredLevel('IntersectingCircles', 4, 'The centers line', '[IncidenceGeometry] (A B : Point) (α β : Circle) (hAB : A ≠ B) (hAα : CenterCircle A α) (hBβ : CenterCircle B β) : ∃ L, CentersLine L α β', '(A B : Point) (α β : Circle)', '(hAB : A ≠ B) (hAα : CenterCircle A α) (hBβ : CenterCircle B β)', '∃ L, CentersLine L α β', 'Package the line through the distinct centers.'),
+  authoredLevel('IntersectingCircles', 5, 'Same side of a line', '[IncidenceGeometry] (P Q : Point) (L : Line) (hPQ : SameSide P Q L) : SameSide P Q L', '(P Q : Point) (L : Line)', '(hPQ : SameSide P Q L)', 'SameSide P Q L', 'SameSide is strict: neither point lies on the line.'),
+  authoredLevel('IntersectingCircles', 6, 'Same-side points are off the line', '[IncidenceGeometry] (P Q : Point) (L : Line) (hPQ : SameSide P Q L) : ¬OnLine P L', '(P Q : Point) (L : Line)', '(hPQ : SameSide P Q L)', '¬OnLine P L', 'A strictly same-side point cannot lie on the line.'),
+  authoredLevel('IntersectingCircles', 7, 'Choose a point off a line', '[IncidenceGeometry] (L : Line) : ∃ P, ¬OnLine P L', '(L : Line)', '', '∃ P, ¬OnLine P L', 'Every line has a point away from it.'),
+  authoredLevel('IntersectingCircles', 8, 'Choose an intersection on one side', '[IncidenceGeometry] (P : Point) (L : Line) (α β : Circle) (hCenters : CentersLine L α β) (hP : ¬OnLine P L) (hαβ : CirclesInter α β) : ∃ C, OnCircle C α ∧ OnCircle C β ∧ SameSide C P L', '(P : Point) (L : Line) (α β : Circle)', '(hCenters : CentersLine L α β) (hP : ¬OnLine P L) (hαβ : CirclesInter α β)', '∃ C, OnCircle C α ∧ OnCircle C β ∧ SameSide C P L', 'Choose the common point on a specified side.'),
+  authoredLevel('IntersectingCircles', 9, 'Opposite sides', '[IncidenceGeometry] (P Q : Point) (L : Line) (hPQ : OppositeSides P Q L) : ¬OnLine P L ∧ ¬OnLine Q L', '(P Q : Point) (L : Line)', '(hPQ : OppositeSides P Q L)', '¬OnLine P L ∧ ¬OnLine Q L', 'Unpack the strict opposite-side relation.'),
+  authoredLevel('IntersectingCircles', 10, 'Choose the opposite side', '[IncidenceGeometry] (P : Point) (L : Line) (hP : ¬OnLine P L) : ∃ Q, OppositeSides P Q L', '(P : Point) (L : Line)', '(hP : ¬OnLine P L)', '∃ Q, OppositeSides P Q L', 'Construct a point strictly on the opposite side.'),
+  authoredLevel('IntersectingCircles', 11, 'Move within one side', '[IncidenceGeometry] (P Q R : Point) (L : Line) (hPQ : OppositeSides P Q L) (hRQ : SameSide R Q L) : OppositeSides P R L', '(P Q R : Point) (L : Line)', '(hPQ : OppositeSides P Q L) (hRQ : SameSide R Q L)', 'OppositeSides P R L', 'Move the second point within its side.'),
+  authoredLevel('IntersectingCircles', 12, 'Big Boss: The two opposite intersections', '[IncidenceGeometry] (L : Line) (α β : Circle) (hCenters : CentersLine L α β) (hαβ : CirclesInter α β) : ∃ C D, OnCircle C α ∧ OnCircle C β ∧ OnCircle D α ∧ OnCircle D β ∧ OppositeSides C D L', '(L : Line) (α β : Circle)', '(hCenters : CentersLine L α β) (hαβ : CirclesInter α β)', '∃ C D, OnCircle C α ∧ OnCircle C β ∧ OnCircle D α ∧ OnCircle D β ∧ OppositeSides C D L', 'Combine the world’s constructions to choose opposite common points.'),
+];
+
 // ── World list ─────────────────────────────────────────────────────
 //
-// Derived from the world graph that `MakeGame` emits into `game.json`: each
-// node gives a world's id and authored display title, and the edges give the
-// dependency graph (`[from, to]` meaning `to` depends on `from`). This replaces
-// a previously hardcoded 4-world list, so every world in the game appears
-// automatically and stays in sync with the Lean sources.
+// Source files define the same graph; these fallbacks keep it visible before
+// the next permitted MakeGame regeneration.
 
-const gameManifestModules = import.meta.glob<{
-  worlds: {
-    nodes: Record<string, { title?: string }>;
-    edges: [string, string][];
-  };
-}>('../../EuclidGame/.lake/gamedata/game.json', { eager: true });
-const gameManifest = Object.values(gameManifestModules)[0];
-const worldNodes = gameManifest?.worlds.nodes ?? {};
-const worldEdges = gameManifest?.worlds.edges ?? [];
+const redesignedWorlds: World[] = [
+  {
+    id: 'CenterInside',
+    name: 'The Center Is Inside',
+    levels: levelsFor('CenterInside').length ? levelsFor('CenterInside') : centerInsideFallback,
+    dependsOn: [],
+  },
+  {
+    id: 'IntersectingCircles',
+    name: 'Intersecting Circles',
+    levels: levelsFor('IntersectingCircles').length
+      ? levelsFor('IntersectingCircles')
+      : intersectingCirclesFallback,
+    dependsOn: ['CenterInside'],
+  },
+  {
+    id: 'EuclidI1',
+    name: 'Euclid I.1',
+    levels: levelsFor('EuclidI1'),
+    dependsOn: ['IntersectingCircles'],
+  },
+];
 
-export const gameData: GameData = {
-  worlds: Object.keys(worldNodes).map((id) => ({
-    id,
-    name: worldNodes[id].title || id,
-    levels: levelsFor(id),
-    dependsOn: worldEdges.filter(([, to]) => to === id).map(([from]) => from),
-  })),
-};
+export const gameData: GameData = { worlds: redesignedWorlds };
 
 // ── Navigation helpers (unchanged) ──────────────────────────────────
 

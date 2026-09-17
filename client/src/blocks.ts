@@ -294,14 +294,15 @@ function defineEuclidGeometry() {
     },
     {
       type: 'euclid_center_inside',
-      message0: 'center is inside using %1',
+      message0: 'center is inside using center %1 and point on circle %2',
       args0: [
         { type: 'input_value', name: 'CENTER_FACT', check: 'proposition' },
+        { type: 'input_value', name: 'ON_CIRCLE_FACT', check: 'proposition' },
       ],
       inputsInline: true,
       output: 'proposition',
       colour: 205,
-      tooltip: 'Use the previously proved theorem that the center lies inside its circle.',
+      tooltip: 'Apply the previously proved theorem that the center of a genuine circle lies inside it.',
       helpUrl: '',
     },
     {

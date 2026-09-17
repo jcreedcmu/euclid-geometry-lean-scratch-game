@@ -24,9 +24,9 @@ Statement [IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ C, Equilateral
     solve_by_elim [hAB, Ne.symm hAB])
   choose β hBβ hAβ using circle_of_ne (A := B) (B := A) (by
     solve_by_elim [hAB, Ne.symm hAB])
-  have hAinα : InCircle A α := inside_circle_of_center hAα
-  have hBinβ : InCircle B β := inside_circle_of_center hBβ
-  have hαβ : CirclesInter α β := circlesinter_of_inside_on_circle hBα hAβ
+  have hAinα : InCircle A α := center_inside hAα hBα
+  have hBinβ : InCircle B β := center_inside hBβ hAβ
+  have hαβ : CirclesInter α β := circlesInter_of_inside_on hBα hAβ
     hAinα hBinβ
   choose C hCα hCβ using point_of_circlesinter hαβ
   have hACAB : distance {A, C}ᵤ = distance {A, B}ᵤ := by

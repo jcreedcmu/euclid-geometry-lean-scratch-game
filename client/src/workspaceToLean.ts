@@ -254,7 +254,7 @@ function blockToChunks(
         ...indentChunk,
         chunk(
           `have ${fact} : CirclesInter ${circle1} ${circle2} := ` +
-          `circlesinter_of_inside_on_circle (A := ${point1}) (B := ${point2}) ` +
+          `circlesInter_of_inside_on (A := ${point1}) (B := ${point2}) ` +
           `${point2On1} ${point1On2} (`,
           blockId,
         ),
@@ -268,9 +268,11 @@ function blockToChunks(
 
     case 'euclid_center_inside': {
       const centerFact = blockToChunks(inputs['CENTER_FACT']?.block, '');
+      const onCircleFact = blockToChunks(inputs['ON_CIRCLE_FACT']?.block, '');
       chunks = [
-        chunk('inside_circle_of_center', blockId),
+        chunk('center_inside', blockId),
         ...(centerFact.length > 0 ? [text(' '), ...centerFact] : []),
+        ...(onCircleFact.length > 0 ? [text(' '), ...onCircleFact] : []),
       ];
       break;
     }
@@ -285,8 +287,8 @@ function blockToChunks(
       const bCenter2 = fields['B_CENTER_2'] ?? 'hBβ';
       chunks = [...indentChunk, chunk(
         `have ${fact} : CirclesInter ${circle1} ${circle2} := ` +
-        `circlesinter_of_inside_on_circle ${bOn1} ${aOn2} ` +
-        `(inside_circle_of_center ${aCenter1}) (inside_circle_of_center ${bCenter2})\n`,
+        `circlesInter_of_inside_on ${bOn1} ${aOn2} ` +
+        `(center_inside ${aCenter1} ${bOn1}) (center_inside ${bCenter2} ${aOn2})\n`,
         blockId,
       )];
       break;

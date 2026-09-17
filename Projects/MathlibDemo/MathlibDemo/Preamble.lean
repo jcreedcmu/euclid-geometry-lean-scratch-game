@@ -306,10 +306,12 @@ private def geometryRelation? (e : Expr) : MetaM (Option (String × Array String
     match pointPairArgs? ends with
     | some (A, B) => named "OppSide" #[l, A, B]
     | none => return none
-  else if let some (_, l, ends) := e.app3? ``EuclidGeometry.SameSide then
+  else if let some (_, l, ends) := e.app3? ``EuclidGeometry.SameSidePair then
     match pointPairArgs? ends with
     | some (A, B) => named "SameSide" #[l, A, B]
     | none => return none
+  else if let some (_, P, Q, L) := e.app4? ``EuclidGeometry.OppositeSides then
+    named "OppSide" #[L, P, Q]
   else if let some (_, B, ends) := e.app3? ``EuclidGeometry.Between then
     match pointPairArgs? ends with
     | some (A, C) => named "Between" #[A, B, C]
@@ -331,6 +333,8 @@ private def geometryRelation? (e : Expr) : MetaM (Option (String × Array String
       named "CenterCircle" #[a, C]
     else if let some (_, C, D) := e.app3? ``IncidenceGeometry.CirclesInter then
       named "CirclesInter" #[C, D]
+    else if let some (_, P, Q, L) := e.app4? ``IncidenceGeometry.SameSide then
+      named "SameSide" #[L, P, Q]
     else
       return none
 

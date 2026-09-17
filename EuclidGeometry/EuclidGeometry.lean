@@ -47,8 +47,11 @@ def OppSide (l : Line) : PointPair → Prop :=
   Sym2.lift ⟨fun A B => diffside A B l, fun _A _B =>
     propext ⟨diffside_symm, diffside_symm⟩⟩
 
-/-- Two points are on the same side of a line.  The points are unordered. -/
-def SameSide (l : Line) : PointPair → Prop :=
+/-- Two points are on the same side of a line. -/
+abbrev SameSide := IncidenceGeometry.SameSide
+
+/-- Order-independent same-side relation retained for the façade's pair API. -/
+def SameSidePair (l : Line) : PointPair → Prop :=
   Sym2.lift ⟨fun A B => IncidenceGeometry.SameSide A B l, fun _A _B =>
     propext ⟨IncidenceGeometry.sameside_symm, IncidenceGeometry.sameside_symm⟩⟩
 
@@ -76,7 +79,7 @@ def angleAt (B : Point) : PointPair → ℝ :=
     OppSide l {A, B}ᵤ ↔ diffside A B l := Iff.rfl
 
 @[simp] theorem sameSide_pair (l : Line) (A B : Point) :
-    SameSide l {A, B}ᵤ ↔ IncidenceGeometry.SameSide A B l := Iff.rfl
+    SameSidePair l {A, B}ᵤ ↔ SameSide A B l := Iff.rfl
 
 @[simp] theorem between_pair (A B C : Point) :
     Between B {A, C}ᵤ ↔ IncidenceGeometry.B A B C := Iff.rfl
@@ -92,7 +95,7 @@ theorem oppSide_comm (l : Line) (A B : Point) :
   rw [pointPair_comm A B]
 
 theorem sameSide_comm (l : Line) (A B : Point) :
-    SameSide l {A, B}ᵤ ↔ SameSide l {B, A}ᵤ := by
+    SameSidePair l {A, B}ᵤ ↔ SameSidePair l {B, A}ᵤ := by
   rw [pointPair_comm A B]
 
 theorem between_ends_comm (A B C : Point) :
@@ -111,6 +114,41 @@ theorem circle_of_ne {A B : Point} (hAB : A ≠ B) :
     ∃ α, CenterCircle A α ∧ OnCircle B α :=
   IncidenceGeometry.circle_of_ne hAB
 
+/-- The distance from a point to itself is zero. -/
+theorem dist_self (P : Point) : distance {P, P}ᵤ = 0 := by
+  simpa only [distance_pair] using
+    (length_eq_zero_iff.mpr (rfl : P = P))
+
+/-- Distinct points have positive distance. -/
+theorem dist_pos_of_ne {P Q : Point} (hPQ : P ≠ Q) :
+    0 < distance {P, Q}ᵤ := by
+  simpa only [distance_pair] using len_pos_of_nq hPQ
+
+/-- A point closer to the center than a point on the circle is inside. -/
+theorem inside_of_dist_lt {A B C : Point} {α : Circle}
+    (hAα : CenterCircle A α) (hBα : OnCircle B α)
+    (hC : distance {A, C}ᵤ < distance {A, B}ᵤ) : InCircle C α := by
+  apply (in_circle_iff_length_lt hAα hBα).mp
+  simpa only [distance_pair] using hC
+
+/-- Every genuine circle has positive radius. -/
+theorem radius_pos {A B : Point} {α : Circle}
+    (hAα : CenterCircle A α) (hBα : OnCircle B α) :
+    0 < distance {A, B}ᵤ := by
+  have hAinα : InCircle A α := IncidenceGeometry.inside_circle_of_center hAα
+  have hAB : A ≠ B := by
+    intro h
+    subst B
+    exact (not_on_circle_of_inside hAinα) hBα
+  exact dist_pos_of_ne hAB
+
+/-- The center is strictly inside any circle with a named point on it. -/
+theorem center_inside {A B : Point} {α : Circle}
+    (hAα : CenterCircle A α) (hBα : OnCircle B α) : InCircle A α := by
+  apply inside_of_dist_lt hAα hBα
+  rw [dist_self]
+  exact radius_pos hAα hBα
+
 theorem inside_circle_of_center {A : Point} {α : Circle}
     (hAα : CenterCircle A α) : InCircle A α :=
   IncidenceGeometry.inside_circle_of_center hAα
@@ -119,6 +157,50 @@ theorem circlesinter_of_inside_on_circle {A B : Point} {α β : Circle}
     (hBα : OnCircle B α) (hAβ : OnCircle A β)
     (hAinα : InCircle A α) (hBinβ : InCircle B β) : CirclesInter α β :=
   IncidenceGeometry.circlesinter_of_inside_on_circle hBα hAβ hAinα hBinβ
+
+/-- Reciprocal inside/on-circle witnesses force two circles to intersect. -/
+theorem circlesInter_of_inside_on {A B : Point} {α β : Circle}
+    (hBα : OnCircle B α) (hAβ : OnCircle A β)
+    (hAinα : InCircle A α) (hBinβ : InCircle B β) : CirclesInter α β :=
+  circlesinter_of_inside_on_circle hBα hAβ hAinα hBinβ
+
+/-- `L` is the line through the distinct centers of `α` and `β`. -/
+def CentersLine (L : Line) (α β : Circle) : Prop :=
+  ∃ A B, A ≠ B ∧ CenterCircle A α ∧ CenterCircle B β ∧
+    OnLine A L ∧ OnLine B L
+
+/-- Strict opposite-sidedness, including the fact that both points are off `L`. -/
+def OppositeSides (P Q : Point) (L : Line) : Prop :=
+  ¬OnLine P L ∧ ¬OnLine Q L ∧ ¬SameSide P Q L
+
+theorem not_onLine_of_sameSide {P Q : Point} {L : Line}
+    (hPQ : SameSide P Q L) : ¬OnLine P L :=
+  not_online_of_sameside hPQ
+
+theorem point_off_line (L : Line) : ∃ P, ¬OnLine P L :=
+  not_online_of_line L
+
+theorem intersection_on_same_side {P : Point} {L : Line} {α β : Circle}
+    (hCenters : CentersLine L α β) (hP : ¬OnLine P L)
+    (hαβ : CirclesInter α β) :
+    ∃ C, OnCircle C α ∧ OnCircle C β ∧ SameSide C P L := by
+  rcases hCenters with ⟨A, B, _hAB, hAα, hBβ, hAL, hBL⟩
+  rcases pt_sameside_of_circlesinter hAL hBL hP hAα hBβ hαβ with
+    ⟨C, hCP, hCα, hCβ⟩
+  exact ⟨C, hCα, hCβ, hCP⟩
+
+theorem point_on_opposite_side {P : Point} {L : Line}
+    (hP : ¬OnLine P L) : ∃ Q, OppositeSides P Q L := by
+  rcases diffside_of_not_online hP with ⟨Q, hQ, hPQ⟩
+  exact ⟨Q, hP, hQ, hPQ⟩
+
+theorem oppositeSides_of_opposite_sameSide {P Q R : Point} {L : Line}
+    (hPQ : OppositeSides P Q L) (hRQ : SameSide R Q L) :
+    OppositeSides P R L := by
+  change diffside P Q L at hPQ
+  change diffside P R L
+  exact diffside_symm
+    (diffside_of_sameside_diffside (sameside_symm hRQ) (diffside_symm hPQ))
 
 /-- Choose one point common to two intersecting circles. -/
 theorem point_of_circlesinter {α β : Circle} (hαβ : CirclesInter α β) :

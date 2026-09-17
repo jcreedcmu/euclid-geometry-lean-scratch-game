@@ -28,38 +28,16 @@ describe('authored Euclid solutions', () => {
 
     expect(() => Blockly.serialization.workspaces.load(state, workspace)).not.toThrow();
     const blocks = workspace.getAllBlocks(false);
-    expect(blocks.map(block => block.type)).toEqual([
+    expect(blocks.filter(block => block.type !== 'prop').map(block => block.type)).toEqual([
       'euclid_construct_circle',
-      'prop',
-      'prop',
-      'prop',
       'euclid_construct_circle',
-      'prop',
-      'prop',
-      'prop',
       'euclid_circle_intersection',
-      'prop',
-      'prop',
-      'prop',
       'euclid_center_inside',
-      'prop',
-      'prop',
       'euclid_center_inside',
-      'prop',
       'euclid_choose_triangle_vertex',
-      'prop',
-      'prop',
-      'prop',
       'tactic_use',
-      'prop',
       'euclid_equal_radii',
-      'prop',
-      'prop',
-      'prop',
       'euclid_equal_radii',
-      'prop',
-      'prop',
-      'prop',
       'euclid_finish_equilateral',
     ]);
 
@@ -84,6 +62,7 @@ describe('authored Euclid solutions', () => {
     expect(centerInside?.outputConnection).not.toBeNull();
     expect(centerInside?.previousConnection).toBeNull();
     expect(centerInside?.getInputTargetBlock('CENTER_FACT')?.type).toBe('prop');
+    expect(centerInside?.getInputTargetBlock('ON_CIRCLE_FACT')?.getFieldValue('PROP_NAME')).toBe('hBα');
 
     const circle = blocks.find(block =>
       block.type === 'euclid_construct_circle' && block.getFieldValue('CIRCLE') === 'α');
@@ -111,7 +90,7 @@ describe('authored Euclid solutions', () => {
       '    solve_by_elim [hAB, Ne.symm (hAB)])',
     );
     expect(leanCode).toContain(
-      'circlesinter_of_inside_on_circle (A := A) (B := B) hBα hAβ (inside_circle_of_center hAα) (inside_circle_of_center hBβ)',
+      'circlesInter_of_inside_on (A := A) (B := B) hBα hAβ (center_inside hAα hBα) (center_inside hBβ hAβ)',
     );
     expect(leanCode).toContain('choose C hCα hCβ using point_of_circlesinter hαβ');
     expect(leanCode).toContain(

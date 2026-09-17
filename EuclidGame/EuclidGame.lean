@@ -1,4 +1,5 @@
-import EuclidGame.Levels.Foundations
+import EuclidGame.Levels.CenterInside
+import EuclidGame.Levels.IntersectingCircles
 import EuclidGame.Levels.EuclidI1
 
 Title "Euclid Geometry: The Game"
@@ -11,6 +12,6 @@ those facts to prove propositions. The diagram is a sample realization; Lean
 is the authority.
 "
 
-Dependency Foundations → EuclidI1
+Dependency CenterInside → IntersectingCircles → EuclidI1
 
 MakeGame

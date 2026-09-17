@@ -425,7 +425,7 @@ describe('workspaceToLean', () => {
         intersection,
       )));
       expect(intersectionCode).toContain(
-        'have hαβ : CirclesInter α β := circlesinter_of_inside_on_circle (A := A) (B := B) hBα hAβ (hAinα) (hBinβ)',
+        'have hαβ : CirclesInter α β := circlesInter_of_inside_on (A := A) (B := B) hBα hAβ (hAinα) (hBinβ)',
       );
     });
 
@@ -485,7 +485,7 @@ describe('workspaceToLean', () => {
       expect(leanCode).toContain(
         'choose α hAα hBα using circle_of_ne (A := A) (B := B) (by',
       );
-      expect(leanCode).toContain('have hαβ : CirclesInter α β := circlesinter_of_inside_on_circle');
+      expect(leanCode).toContain('have hαβ : CirclesInter α β := circlesInter_of_inside_on');
       expect(leanCode).toContain(
         'choose C hCα hCβ using point_of_circlesinter hαβ',
       );
