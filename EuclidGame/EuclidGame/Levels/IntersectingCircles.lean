@@ -31,8 +31,8 @@ Introduction "Use `choose` to name an object and the facts supplied by an existe
 Statement [IncidenceGeometry] (A B : Point) :
     ∃ L, OnLine A L ∧ OnLine B L := by
   choose L hAL hBL using line_of_pts A B
-  use L
-  apply ⟨hAL, hBL⟩
+  apply Exists.intro L
+  apply And.intro hAL hBL
 
 Level 4
 Title "The centers line"
@@ -41,8 +41,14 @@ Statement [IncidenceGeometry] (A B : Point) (α β : Circle)
     (hAB : A ≠ B) (hAα : CenterCircle A α) (hBβ : CenterCircle B β) :
     ∃ L, CentersLine L α β := by
   choose L hAL hBL using line_of_pts A B
-  use L
-  apply ⟨A, B, hAB, hAα, hBβ, hAL, hBL⟩
+  apply Exists.intro L
+  unfold CentersLine
+  apply Exists.intro A
+  apply Exists.intro B
+  apply And.intro hAB
+  apply And.intro hAα
+  apply And.intro hBβ
+  apply And.intro hAL hBL
 
 Level 5
 Title "Same side of a line"
@@ -78,7 +84,7 @@ Title "Opposite sides"
 Introduction "`OppositeSides P Q L` records that both points are off L and are not on the same side."
 Statement [IncidenceGeometry] (P Q : Point) (L : Line)
     (hPQ : OppositeSides P Q L) : ¬OnLine P L ∧ ¬OnLine Q L := by
-  apply ⟨hPQ.1, hPQ.2.1⟩
+  apply And.intro hPQ.1 hPQ.2.1
 
 Level 10
 Title "Choose the opposite side"
@@ -109,7 +115,11 @@ Statement [IncidenceGeometry] (L : Line) (α β : Circle)
     intersection_on_same_side hCenters hCQ.2.1 hαβ
   have hCD : OppositeSides C D L :=
     oppositeSides_of_opposite_sameSide hCQ hDQ
-  use C, D
-  apply ⟨hCα, hCβ, hDα, hDβ, hCD⟩
+  apply Exists.intro C
+  apply Exists.intro D
+  apply And.intro hCα
+  apply And.intro hCβ
+  apply And.intro hDα
+  apply And.intro hDβ hCD
 
 Conclusion "The two constructed common points lie strictly on opposite sides of the line through the circle centers."

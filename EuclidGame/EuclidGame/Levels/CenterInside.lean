@@ -16,8 +16,8 @@ Introduction "When the object requested by an existence goal is already in the c
 Statement [IncidenceGeometry] (A B : Point) (α : Circle)
     (hAα : CenterCircle A α) (hBα : OnCircle B α) :
     ∃ β, CenterCircle A β ∧ OnCircle B β := by
-  use α
-  apply ⟨hAα, hBα⟩
+  apply Exists.intro α
+  apply And.intro hAα hBα
 
 Level 2
 Title "Construct a circle"
