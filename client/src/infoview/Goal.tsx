@@ -4,6 +4,7 @@ import { Hyp, type HypInteractionProps } from './Hyp';
 import { InteractiveCode } from './InteractiveCode';
 import { SubexprTree } from './SubexprTree';
 import type { Affordance, GoalInfo } from '../LevelEvaluator';
+import { targetAffordancesForGoal } from './goalAffordances';
 
 export interface GoalFilterState {
   /** If true, reverse the order of hypotheses. */
@@ -164,6 +165,7 @@ export function Goal({
   const hasKindData = !!goalInfo && goalInfo.hyps.size > 0;
   const objectHyps = hasKindData ? hyps.filter(h => isAssumption(h, goalInfo) !== true) : hyps;
   const assumptionHyps = hasKindData ? hyps.filter(h => isAssumption(h, goalInfo) === true) : [];
+  const targetAffordances = targetAffordancesForGoal(goal.type, goalInfo);
 
   return (
     <div className="goal">
@@ -211,7 +213,7 @@ export function Goal({
               <span className="goal-type">
                 <InteractiveCode fmt={goal.type} onSubexprClick={interactionProps.onSubexprClick} />
               </span>
-              {interactionProps.onGoalDragStart && goalInfo?.target.affordances.map((a) => {
+              {interactionProps.onGoalDragStart && targetAffordances.map((a) => {
                 if (a.kind !== 'use' && a.kind !== 'intro') return null;
                 if (interactionProps.allowedAffordances &&
                     !interactionProps.allowedAffordances.has(a.kind)) return null;

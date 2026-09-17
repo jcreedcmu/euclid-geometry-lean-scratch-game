@@ -16,7 +16,7 @@
           "LEMMA_PROOF": {
             "block": {
               "type": "euclid_construct_circle",
-              "id": "!|~g;.(C)d5Iqm9e,Z12",
+              "id": "construct-alpha",
               "fields": {
                 "CIRCLE": "α",
                 "CENTER_FACT": "hAα",
@@ -54,7 +54,7 @@
               "next": {
                 "block": {
                   "type": "euclid_construct_circle",
-                  "id": "A`dEjMt6Y%14Q%2:m~r/",
+                  "id": "construct-beta",
                   "fields": {
                     "CIRCLE": "β",
                     "CENTER_FACT": "hBβ",
@@ -92,7 +92,7 @@
                   "next": {
                     "block": {
                       "type": "euclid_circle_intersection",
-                      "id": "oJjdrO@BeV*p,mg^9UV5",
+                      "id": "prove-intersection",
                       "fields": {
                         "FACT": "hαβ"
                       },
@@ -127,7 +127,7 @@
                         "POINT1_INSIDE_1": {
                           "block": {
                             "type": "euclid_center_inside",
-                            "id": "1cnHF4$HT!u5$=/bOCd?",
+                            "id": "center-a-inside-alpha",
                             "inputs": {
                               "CENTER_FACT": {
                                 "block": {
@@ -162,7 +162,7 @@
                         "POINT2_INSIDE_2": {
                           "block": {
                             "type": "euclid_center_inside",
-                            "id": "ame0^.939;0GUkchxzFz",
+                            "id": "center-b-inside-beta",
                             "inputs": {
                               "CENTER_FACT": {
                                 "block": {
@@ -185,6 +185,70 @@
                             }
                           }
                         }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "euclid_choose_triangle_vertex",
+                          "id": "choose-c",
+                          "fields": {
+                            "POINT": "C",
+                            "ON1": "hCα",
+                            "ON2": "hCβ"
+                          },
+                          "inputs": {
+                            "INTER": {
+                              "block": {
+                                "type": "prop",
+                                "fields": { "PROP_NAME": "hαβ" }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "euclid_equal_radii",
+                              "id": "radii-alpha",
+                              "fields": {
+                                "FACT": "hACAB",
+                                "LEFT": "distance {A, C}ᵤ",
+                                "RIGHT": "distance {A, B}ᵤ"
+                              },
+                              "inputs": {
+                                "CENTER_FACT": { "block": { "type": "prop", "fields": { "PROP_NAME": "hAα" } } },
+                                "POINT1_FACT": { "block": { "type": "prop", "fields": { "PROP_NAME": "hCα" } } },
+                                "POINT2_FACT": { "block": { "type": "prop", "fields": { "PROP_NAME": "hBα" } } }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "euclid_equal_radii",
+                                  "id": "radii-beta",
+                                  "fields": {
+                                    "FACT": "hBCAB",
+                                    "LEFT": "distance {B, C}ᵤ",
+                                    "RIGHT": "distance {A, B}ᵤ"
+                                  },
+                                  "inputs": {
+                                    "CENTER_FACT": { "block": { "type": "prop", "fields": { "PROP_NAME": "hBβ" } } },
+                                    "POINT1_FACT": { "block": { "type": "prop", "fields": { "PROP_NAME": "hCβ" } } },
+                                    "POINT2_FACT": { "block": { "type": "prop", "fields": { "PROP_NAME": "hAβ" } } }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "euclid_finish_equilateral",
+                                      "id": "finish-i1",
+                                      "fields": {
+                                        "POINT_A": "A",
+                                        "POINT_B": "B",
+                                        "POINT_C": "C",
+                                        "RADIUS1": "hACAB",
+                                        "RADIUS2": "hBCAB"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
                       }
                     }
                   }
@@ -192,20 +256,6 @@
               }
             }
           }
-        }
-      },
-      {
-        "type": "euclid_choose_triangle_vertex",
-        "id": "GOoGGrMt7eVc6)3ak$ir",
-        "x": 422,
-        "y": 634,
-        "fields": {
-          "POINT": "C",
-          "CIRCLE1": "α",
-          "CIRCLE2": "β",
-          "INTER": "hαβ",
-          "ON1": "hCα",
-          "ON2": "hCβ"
         }
       }
     ]

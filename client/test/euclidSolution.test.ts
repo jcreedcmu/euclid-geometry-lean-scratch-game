@@ -50,7 +50,13 @@ describe('authored Euclid solutions', () => {
       'prop',
       'prop',
       'euclid_equal_radii',
+      'prop',
+      'prop',
+      'prop',
       'euclid_equal_radii',
+      'prop',
+      'prop',
+      'prop',
       'euclid_finish_equilateral',
     ]);
 
@@ -60,6 +66,9 @@ describe('authored Euclid solutions', () => {
     expect(left?.getText()).toBe('distance (A, C)');
     left?.setValue('distance (X, Y)');
     expect(left?.getValue()).toBe('distance {X, Y}ᵤ');
+    expect(radiusBlock?.getInputTargetBlock('CENTER_FACT')?.getFieldValue('PROP_NAME')).toBe('hAα');
+    expect(radiusBlock?.getInputTargetBlock('POINT1_FACT')?.getFieldValue('PROP_NAME')).toBe('hCα');
+    expect(radiusBlock?.getInputTargetBlock('POINT2_FACT')?.getFieldValue('PROP_NAME')).toBe('hBα');
 
     const centerInside = workspace.getBlockById('center-a-inside-alpha');
     expect(centerInside?.outputConnection).not.toBeNull();
@@ -98,7 +107,8 @@ describe('authored Euclid solutions', () => {
     expect(leanCode).toContain(
       'have hBCAB : distance {B, C}ᵤ = distance {A, B}ᵤ := by',
     );
-    expect(leanCode).toContain('use C\n  apply And.intro hACAB hBCAB');
+    expect(leanCode).not.toContain('use C');
+    expect(leanCode).toContain('apply And.intro hACAB hBCAB');
   });
 
   test('the Foundations onboarding solution explicitly supplies all three inputs', () => {

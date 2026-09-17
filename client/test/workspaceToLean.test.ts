@@ -441,7 +441,11 @@ describe('workspaceToLean', () => {
         type: 'euclid_equal_radii', id: 'radii',
         fields: {
           FACT: 'hACAB', LEFT: 'distance {A, C}ᵤ', RIGHT: 'distance {A, B}ᵤ',
-          CENTER_FACT: 'hAα', POINT1_FACT: 'hCα', POINT2_FACT: 'hBα',
+        },
+        inputs: {
+          CENTER_FACT: { block: { type: 'prop', fields: { PROP_NAME: 'hAα' } } },
+          POINT1_FACT: { block: { type: 'prop', fields: { PROP_NAME: 'hBα' } } },
+          POINT2_FACT: { block: { type: 'prop', fields: { PROP_NAME: 'hCα' } } },
         },
         next: { block: finish },
       };
@@ -489,8 +493,10 @@ describe('workspaceToLean', () => {
         'have hACAB : distance {A, C}ᵤ = distance {A, B}ᵤ := by',
       );
       expect(leanCode).toContain(
-        'use C\n  apply And.intro hACAB hBCAB',
+        '(distance_eq_of_oncircle hAα hBα hCα).symm',
       );
+      expect(leanCode).not.toContain('use C');
+      expect(leanCode).toContain('apply And.intro hACAB hBCAB');
     });
   });
 

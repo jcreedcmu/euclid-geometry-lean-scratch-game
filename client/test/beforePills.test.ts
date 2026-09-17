@@ -57,11 +57,11 @@ describe('prependGoalMarker', () => {
 });
 
 describe('shouldGetBeforePill', () => {
-  it('includes every tactic block, even ones with sub-proof pills', () => {
+  it('includes ordinary tactic blocks, even ones with sub-proof pills', () => {
     for (const type of ['tactic_unfold', 'tactic_apply', 'tactic_exact',
-      'tactic_use', 'tactic_rewrite', 'tactic_rewrite_at', 'tactic_choose',
+      'tactic_rewrite', 'tactic_rewrite_at', 'tactic_choose',
       'tactic_at', 'tactic_refl', 'tactic_calc', 'tactic_have', 'tactic_show',
-      'tactic_constructor', 'tactic_transform', 'tactic_other']) {
+      'tactic_transform', 'tactic_other']) {
       expect(shouldGetBeforePill({ type, message0: 'x' })).toBe(true);
     }
   });
@@ -72,8 +72,10 @@ describe('shouldGetBeforePill', () => {
     }
   });
 
-  it('excludes conv-internal tactic_enter', () => {
-    expect(shouldGetBeforePill({ type: 'tactic_enter', message0: 'x' })).toBe(false);
+  it('excludes enter, use, and pair from leading pills', () => {
+    for (const type of ['tactic_enter', 'tactic_use', 'tactic_constructor']) {
+      expect(shouldGetBeforePill({ type, message0: 'x' })).toBe(false);
+    }
   });
 
   it('is idempotent: skips blocks that already start with a marker', () => {

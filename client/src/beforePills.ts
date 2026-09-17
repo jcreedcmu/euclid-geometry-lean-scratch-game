@@ -19,10 +19,13 @@ export type BlockJson = {
   [k: string]: unknown;
 };
 
-/** Tactic blocks that should NOT get a start pill: conv-mode navigation that
- * isn't a sequential tactic acting on an ordinary goal. */
+/** Tactic blocks that should NOT get a start pill. `use` and `pair` already
+ * make their goal transition visually explicit, while `enter` is conv-mode
+ * navigation rather than an ordinary sequential tactic. */
 export const NO_BEFORE_PILL = new Set<string>([
   'tactic_enter',
+  'tactic_use',
+  'tactic_constructor',
 ]);
 
 /** True if the block's first field is already a goal marker (intro, conv). */

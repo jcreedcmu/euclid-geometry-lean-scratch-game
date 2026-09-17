@@ -308,24 +308,29 @@ function blockToChunks(
       const fact = fields['FACT'] ?? 'hRadii';
       const left = fields['LEFT'] ?? 'distance {A, C}ᵤ';
       const right = fields['RIGHT'] ?? 'distance {A, B}ᵤ';
-      const centerFact = fields['CENTER_FACT'] ?? 'hAα';
-      const point1Fact = fields['POINT1_FACT'] ?? 'hCα';
-      const point2Fact = fields['POINT2_FACT'] ?? 'hBα';
+      const inputText = (name: string, fallback: string): string => {
+        const value = blockToChunks(inputs[name]?.block, '').map(c => c.text).join('').trim();
+        return value || fallback;
+      };
+      const centerFact = inputText('CENTER_FACT', 'hAα');
+      const point1Fact = inputText('POINT1_FACT', 'hCα');
+      const point2Fact = inputText('POINT2_FACT', 'hBα');
       chunks = [...indentChunk, chunk(
         `have ${fact} : ${left} = ${right} := by\n` +
-        `    simpa only [distance_comm] using ` +
-        `distance_eq_of_oncircle ${centerFact} ${point1Fact} ${point2Fact}\n`,
+        `    first | simpa only [distance_comm] using ` +
+        `distance_eq_of_oncircle ${centerFact} ${point1Fact} ${point2Fact}\n` +
+        `    | simpa only [distance_comm] using ` +
+        `(distance_eq_of_oncircle ${centerFact} ${point1Fact} ${point2Fact}).symm\n`,
         blockId,
       )];
       break;
     }
 
     case 'euclid_finish_equilateral': {
-      const point = fields['POINT_C'] ?? 'C';
       const radius1 = fields['RADIUS1'] ?? 'hACAB';
       const radius2 = fields['RADIUS2'] ?? 'hBCAB';
       chunks = [...indentChunk, chunk(
-        `use ${point}\n  apply And.intro ${radius1} ${radius2}\n`, blockId,
+        `apply And.intro ${radius1} ${radius2}\n`, blockId,
       )];
       break;
     }
