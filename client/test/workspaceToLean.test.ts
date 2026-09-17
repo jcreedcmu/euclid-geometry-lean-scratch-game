@@ -392,13 +392,16 @@ describe('workspaceToLean', () => {
     test('foundation construction blocks expose line and circle-intersection facts', () => {
       const intersection: Block = {
         type: 'euclid_circle_intersection', id: 'intersection',
-        fields: {
-          FACT: 'hαβ', CIRCLE1: 'α', CIRCLE2: 'β', POINT1: 'A', POINT2: 'B',
-          POINT1_ON_2: 'hAβ', POINT2_ON_1: 'hBα',
-        },
+        fields: { FACT: 'hαβ' },
         inputs: {
+          CIRCLE1: { block: { type: 'prop', fields: { PROP_NAME: 'α' } } },
+          CIRCLE2: { block: { type: 'prop', fields: { PROP_NAME: 'β' } } },
+          POINT1: { block: { type: 'prop', fields: { PROP_NAME: 'A' } } },
           POINT1_INSIDE_1: { block: { type: 'prop', fields: { PROP_NAME: 'hAinα' } } },
+          POINT1_ON_2: { block: { type: 'prop', fields: { PROP_NAME: 'hAβ' } } },
+          POINT2: { block: { type: 'prop', fields: { PROP_NAME: 'B' } } },
           POINT2_INSIDE_2: { block: { type: 'prop', fields: { PROP_NAME: 'hBinβ' } } },
+          POINT2_ON_1: { block: { type: 'prop', fields: { PROP_NAME: 'hBα' } } },
         },
       };
       const line: Block = {
@@ -422,7 +425,7 @@ describe('workspaceToLean', () => {
         intersection,
       )));
       expect(intersectionCode).toContain(
-        'have hαβ : CirclesInter α β := circlesinter_of_inside_on_circle hBα hAβ (hAinα) (hBinβ)',
+        'have hαβ : CirclesInter α β := circlesinter_of_inside_on_circle (A := A) (B := B) hBα hAβ (hAinα) (hBinβ)',
       );
     });
 

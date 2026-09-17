@@ -37,8 +37,14 @@ describe('authored Euclid solutions', () => {
       'prop',
       'prop',
       'euclid_circle_intersection',
+      'prop',
+      'prop',
+      'prop',
       'euclid_center_inside',
+      'prop',
+      'prop',
       'euclid_center_inside',
+      'prop',
       'euclid_choose_triangle_vertex',
       'prop',
       'prop',
@@ -64,13 +70,21 @@ describe('authored Euclid solutions', () => {
     expect(circle?.getInputTargetBlock('POINT')?.getFieldValue('PROP_NAME')).toBe('B');
     expect(circle?.getInputTargetBlock('NE')?.getFieldValue('PROP_NAME')).toBe('hAB');
 
+    const intersection = workspace.getBlockById('prove-intersection');
+    expect(intersection?.getInputTargetBlock('CIRCLE1')?.getFieldValue('PROP_NAME')).toBe('α');
+    expect(intersection?.getInputTargetBlock('CIRCLE2')?.getFieldValue('PROP_NAME')).toBe('β');
+    expect(intersection?.getInputTargetBlock('POINT1')?.getFieldValue('PROP_NAME')).toBe('A');
+    expect(intersection?.getInputTargetBlock('POINT1_ON_2')?.getFieldValue('PROP_NAME')).toBe('hAβ');
+    expect(intersection?.getInputTargetBlock('POINT2')?.getFieldValue('PROP_NAME')).toBe('B');
+    expect(intersection?.getInputTargetBlock('POINT2_ON_1')?.getFieldValue('PROP_NAME')).toBe('hBα');
+
     const { leanCode } = workspaceToLean(savedState);
     expect(leanCode).toContain(
       'choose β hBβ hAβ using circle_of_ne (A := B) (B := A) (by\n' +
       '    solve_by_elim [hAB, Ne.symm (hAB)])',
     );
     expect(leanCode).toContain(
-      'circlesinter_of_inside_on_circle hBα hAβ (inside_circle_of_center hAα) (inside_circle_of_center hBβ)',
+      'circlesinter_of_inside_on_circle (A := A) (B := B) hBα hAβ (inside_circle_of_center hAα) (inside_circle_of_center hBβ)',
     );
     expect(leanCode).toContain('choose C hCα hCβ using point_of_circlesinter hαβ');
     expect(leanCode).toContain(

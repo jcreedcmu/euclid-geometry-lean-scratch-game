@@ -238,17 +238,24 @@ function blockToChunks(
 
     case 'euclid_circle_intersection': {
       const fact = fields['FACT'] ?? 'hαβ';
-      const circle1 = fields['CIRCLE1'] ?? 'α';
-      const circle2 = fields['CIRCLE2'] ?? 'β';
-      const point2On1 = fields['POINT2_ON_1'] ?? 'hBα';
-      const point1On2 = fields['POINT1_ON_2'] ?? 'hAβ';
+      const inputText = (name: string, fallback: string): string => {
+        const value = blockToChunks(inputs[name]?.block, '').map(c => c.text).join('').trim();
+        return value || fallback;
+      };
+      const circle1 = inputText('CIRCLE1', 'α');
+      const circle2 = inputText('CIRCLE2', 'β');
+      const point1 = inputText('POINT1', 'A');
+      const point2 = inputText('POINT2', 'B');
+      const point2On1 = inputText('POINT2_ON_1', 'hBα');
+      const point1On2 = inputText('POINT1_ON_2', 'hAβ');
       const point1Inside1 = blockToChunks(inputs['POINT1_INSIDE_1']?.block, '');
       const point2Inside2 = blockToChunks(inputs['POINT2_INSIDE_2']?.block, '');
       chunks = [
         ...indentChunk,
         chunk(
           `have ${fact} : CirclesInter ${circle1} ${circle2} := ` +
-          `circlesinter_of_inside_on_circle ${point2On1} ${point1On2} (`,
+          `circlesinter_of_inside_on_circle (A := ${point1}) (B := ${point2}) ` +
+          `${point2On1} ${point1On2} (`,
           blockId,
         ),
         ...point1Inside1,
