@@ -48,6 +48,11 @@ describe('authored Euclid solutions', () => {
     left?.setValue('distance (X, Y)');
     expect(left?.getValue()).toBe('distance {X, Y}ᵤ');
 
+    const centerInside = workspace.getBlockById('center-a-inside-alpha');
+    expect(centerInside?.outputConnection).not.toBeNull();
+    expect(centerInside?.previousConnection).toBeNull();
+    expect(centerInside?.getInputTargetBlock('CENTER_FACT')?.type).toBe('prop');
+
     const { leanCode } = workspaceToLean(savedState);
     expect(leanCode).toContain(
       'circlesinter_of_inside_on_circle hBα hAβ (inside_circle_of_center hAα) (inside_circle_of_center hBβ)',
