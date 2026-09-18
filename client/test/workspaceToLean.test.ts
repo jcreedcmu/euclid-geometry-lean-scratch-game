@@ -407,11 +407,17 @@ describe('workspaceToLean', () => {
           NE: { block: { type: 'prop', fields: { PROP_NAME: 'hAB' } } },
         },
         next: { block: {
-          type: 'euclid_compare_dist', fields: { FACT: 'hcompare' },
-          inputs: {
-            ZERO_FACT: { block: { type: 'prop', fields: { PROP_NAME: 'hAA' } } },
-            POS_FACT: { block: { type: 'prop', fields: { PROP_NAME: 'hpos' } } },
+          type: 'tactic_calc', fields: {
+            NAME: 'hcompare', LHS: 'distance {A, A}ᵤ',
+            REL_0: 'EQ', RHS_0: '0', REL_1: 'LT', RHS_1: 'distance {A, B}ᵤ',
           },
+          inputs: {
+            CONCLUDE_0_0: { block: { type: 'prop', fields: { PROP_NAME: 'hAA' } } },
+            CONCLUDE_1_0: { block: { type: 'prop', fields: { PROP_NAME: 'hpos' } } },
+          },
+          next: { block: { type: 'tactic_apply', inputs: {
+            ARG: { block: { type: 'prop', fields: { PROP_NAME: 'hcompare' } } },
+          } } },
         } },
       };
       const selfDistance: Block = {
@@ -432,7 +438,10 @@ describe('workspaceToLean', () => {
       expect(leanCode).toContain(
         'have hpos := dist_pos_of_ne (P := A) (Q := B) hAB',
       );
-      expect(leanCode).toContain('have hcompare := lt_of_eq_of_lt hAA hpos');
+      expect(leanCode).toContain('have hcompare := calc\n');
+      expect(leanCode).toContain('distance {A, A}ᵤ = 0 := by conclude [hAA]');
+      expect(leanCode).toContain('_ < distance {A, B}ᵤ := by conclude [hpos]');
+      expect(leanCode).toContain('apply hcompare');
       expect(leanCode).not.toContain('rw [');
       expect(leanCode).not.toContain('rewrite');
     });

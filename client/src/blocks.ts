@@ -416,18 +416,6 @@ function defineEuclidGeometry() {
       tooltip: 'Name the positive-distance fact, then apply it to the goal.', helpUrl: '',
     },
     {
-      type: 'euclid_compare_dist',
-      message0: 'Have %1 : compare distances using zero-distance fact %2 and positive-distance fact %3',
-      args0: [
-        { type: 'field_monospace_input', name: 'FACT', text: 'hlt' },
-        { type: 'input_value', name: 'ZERO_FACT', check: 'proposition' },
-        { type: 'input_value', name: 'POS_FACT', check: 'proposition' },
-      ],
-      inputsInline: true,
-      previousStatement: 'tactic', nextStatement: 'tactic', colour: 260,
-      tooltip: 'Combine a distance equal to zero with a positive distance to name a strict comparison, then apply it.', helpUrl: '',
-    },
-    {
       type: 'euclid_inside_dist',
       message0: '%1 is inside %2 using center %3, point on circle %4, comparison %5',
       args0: [

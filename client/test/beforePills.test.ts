@@ -60,7 +60,7 @@ describe('shouldGetBeforePill', () => {
   it('includes ordinary tactic blocks, even ones with sub-proof pills', () => {
     for (const type of ['tactic_unfold', 'tactic_exact',
       'tactic_rewrite', 'tactic_rewrite_at', 'tactic_choose',
-      'tactic_at', 'tactic_refl', 'tactic_calc', 'tactic_have', 'tactic_show',
+      'tactic_at', 'tactic_refl', 'tactic_have', 'tactic_show',
       'tactic_transform', 'tactic_other']) {
       expect(shouldGetBeforePill({ type, message0: 'x' })).toBe(true);
     }
@@ -72,8 +72,8 @@ describe('shouldGetBeforePill', () => {
     }
   });
 
-  it('excludes enter, use, apply, and pair from leading pills', () => {
-    for (const type of ['tactic_enter', 'tactic_use', 'tactic_apply', 'tactic_constructor']) {
+  it('excludes enter, use, apply, pair, and calc from leading pills', () => {
+    for (const type of ['tactic_enter', 'tactic_use', 'tactic_apply', 'tactic_constructor', 'tactic_calc']) {
       expect(shouldGetBeforePill({ type, message0: 'x' })).toBe(false);
     }
   });

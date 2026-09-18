@@ -1,0 +1,135 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "id": "lemma-CenterInside_6",
+        "x": 61,
+        "y": 61,
+        "fields": {
+          "THEOREM_BLOCK_LABEL": "theorem CenterInside_6",
+          "THEOREM_NAME": "CenterInside_6",
+          "THEOREM_DECLARATION": "[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) :\n    distance {A, A}ᵤ < distance {A, B}ᵤ"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "euclid_dist_self",
+              "id": "T+,8SkGERv/.g4uG.=aV",
+              "fields": {
+                "FACT": "hPP"
+              },
+              "inputs": {
+                "POINT": {
+                  "block": {
+                    "type": "prop",
+                    "id": "S+hyZ7sGR|[N4|fhnH*)",
+                    "fields": {
+                      "PROP_NAME": "A"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "euclid_dist_pos",
+                  "id": "py-nW*1eAN]}(/SPvIm3",
+                  "fields": {
+                    "FACT": "hpos"
+                  },
+                  "inputs": {
+                    "POINT1": {
+                      "block": {
+                        "type": "prop",
+                        "id": "oo)8l`WVKOYlRugmO+@u",
+                        "fields": {
+                          "PROP_NAME": "A"
+                        }
+                      }
+                    },
+                    "POINT2": {
+                      "block": {
+                        "type": "prop",
+                        "id": "#Tk$RC?uS%N06_[IIy!E",
+                        "fields": {
+                          "PROP_NAME": "B"
+                        }
+                      }
+                    },
+                    "NE": {
+                      "block": {
+                        "type": "prop",
+                        "id": "L=)%N5D_A6mJz)jMVgsv",
+                        "fields": {
+                          "PROP_NAME": "hAB"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_calc",
+                      "id": "grOe@}b8d]?@`ThkIr^~",
+                      "extraState": {
+                        "bubbleCounts": [
+                          0,
+                          0
+                        ]
+                      },
+                      "fields": {
+                        "NAME": "h",
+                        "LHS": "distance {A, A}ᵤ",
+                        "REL_0": "EQ",
+                        "RHS_0": "0",
+                        "REL_1": "LT",
+                        "RHS_1": "distance {A, B}ᵤ"
+                      },
+                      "inputs": {
+                        "CONCLUDE_0_0": {
+                          "block": {
+                            "type": "prop",
+                            "id": "ut4m%@qP~+35a=jxsb}?",
+                            "fields": {
+                              "PROP_NAME": "hPP"
+                            }
+                          }
+                        },
+                        "CONCLUDE_1_0": {
+                          "block": {
+                            "type": "prop",
+                            "id": "~HiI@|i5;YZVEX.pIOhj",
+                            "fields": {
+                              "PROP_NAME": "hpos"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_apply",
+                          "id": ";hmKMH6qG7R*6eKyNaY.",
+                          "inputs": {
+                            "ARG": {
+                              "block": {
+                                "type": "prop",
+                                "id": "WMty_MP3Q)WTcm}z`C#x",
+                                "fields": {
+                                  "PROP_NAME": "h"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

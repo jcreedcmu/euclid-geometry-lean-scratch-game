@@ -358,13 +358,6 @@ function blockToChunks(
       break;
     }
 
-    case 'euclid_compare_dist': {
-      chunks = [...indentChunk, chunk(
-        `have ${fields['FACT'] ?? 'hlt'} := lt_of_eq_of_lt ${valueText('ZERO_FACT', 'hPP')} ${valueText('POS_FACT', 'hpos')}\n`, blockId,
-      )];
-      break;
-    }
-
     case 'euclid_inside_dist': {
       const center = valueText('CENTER_FACT', 'hAα');
       const on = valueText('ON_FACT', 'hBα');

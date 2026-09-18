@@ -19,13 +19,14 @@ export type BlockJson = {
   [k: string]: unknown;
 };
 
-/** Tactic blocks that should NOT get a start pill. `use`, `apply`, and `pair`
- * already make their goal transition visually explicit, while `enter` is
+/** Tactic blocks that should NOT get a start pill. `use`, `apply`, `pair`, and
+ * `calc` omit this extra visual marker, while `enter` is
  * conv-mode navigation rather than an ordinary sequential tactic. */
 export const NO_BEFORE_PILL = new Set<string>([
   'tactic_enter',
   'tactic_use',
   'tactic_apply',
+  'tactic_calc',
   'tactic_constructor',
 ]);
 

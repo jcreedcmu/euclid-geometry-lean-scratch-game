@@ -215,7 +215,7 @@ const centerInsideUnlocks = [
   'tactic_apply',
   'euclid_dist_self',
   'euclid_dist_pos',
-  'euclid_compare_dist',
+  'tactic_calc',
   'euclid_inside_dist',
   'euclid_radius_pos',
 ] as const;
@@ -257,7 +257,7 @@ const euclidBossPermissions: LevelPermission[] = [
 function curriculumPermissions(worldId: string, levelNumber: number): LevelPermission[] {
   if (worldId === 'EuclidI1') return euclidBossPermissions;
   if (worldId === 'CenterInside') {
-    // Level 6 introduces the explicit comparison step. The boss adds nothing.
+    // Level 6 introduces calc to chain the distance facts. The boss adds nothing.
     const unlockedCount = Math.min(levelNumber, centerInsideUnlocks.length);
     return permissionsForBlocks(centerInsideUnlocks.slice(0, unlockedCount));
   }

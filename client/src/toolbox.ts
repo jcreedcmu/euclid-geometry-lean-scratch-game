@@ -182,7 +182,6 @@ const EuclidGeometryCategory: CategoryItem = {
     { kind: 'block', type: 'euclid_finish_equilateral' },
     { kind: 'block', type: 'euclid_dist_self' },
     { kind: 'block', type: 'euclid_dist_pos' },
-    { kind: 'block', type: 'euclid_compare_dist' },
     { kind: 'block', type: 'euclid_inside_dist' },
     { kind: 'block', type: 'euclid_radius_pos' },
     { kind: 'block', type: 'euclid_intersection_rule' },

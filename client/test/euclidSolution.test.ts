@@ -6,6 +6,21 @@ import { defineBlocks, isGeometryName } from '../src/blocks';
 import { workspaceToLean } from '../src/workspaceToLean';
 
 describe('authored Euclid solutions', () => {
+  beforeAll(() => defineBlocks());
+  test('distance comparisons reuse the multi-row calc block', () => {
+    const workspace = new Blockly.Workspace();
+    const positive = workspace.newBlock('euclid_dist_pos');
+    const compare = Blockly.serialization.blocks.append({
+      type: 'tactic_calc', extraState: { bubbleCounts: [0, 0] },
+      fields: { NAME: 'hcompare', LHS: 'distance {A, A}ᵤ', REL_0: 'EQ', RHS_0: '0', REL_1: 'LT', RHS_1: 'distance {A, B}ᵤ' },
+    }, workspace);
+    expect(positive.getInput('SELF_FACT')).toBeNull();
+    expect(compare.getInput('CONCLUDE_0_0')).not.toBeNull();
+    expect(compare.getInput('CONCLUDE_1_0')).not.toBeNull();
+    expect(compare.getFieldValue('REL_1')).toBe('LT');
+    expect(compare.getField('GOAL_AT')).toBeNull();
+    workspace.dispose();
+  });
   test('object names follow the point/line/circle convention', () => {
     expect(isGeometryName('point', 'A')).toBe(true);
     expect(isGeometryName('point', 'A₁')).toBe(true);
@@ -17,7 +32,6 @@ describe('authored Euclid solutions', () => {
   });
 
   test('the Euclid I.1 boss solution deserializes in Blockly', () => {
-    defineBlocks();
     const solutionPath = path.resolve(process.cwd(), 'EuclidGame/solutions/EuclidI1__1.json');
     const savedState = JSON.parse(fs.readFileSync(solutionPath, 'utf8'));
     // A headless Workspace cannot instantiate the SVG-only outer lemma block,
