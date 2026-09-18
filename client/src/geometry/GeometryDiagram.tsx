@@ -15,10 +15,12 @@ type Props = {
 };
 type Element = JXG.Point | JXG.Line | JXG.Circle;
 const EPS = 0.015;
+const LABEL_RADIUS = 55; // Screen pixels: labels stay close at any board scale.
 
 export function GeometryDiagram(props: Props) {
   const id = `geometry-${useId().replace(/:/g, '')}`;
   const positions = useRef(new Map<string, [number, number]>());
+  const labelOffsets = useRef(new Map<string, [number, number]>());
   const pointElements = useRef(new Map<string, JXG.Point>());
   const lastState = useRef<GeometryState | undefined>(undefined);
   const [toolId, setToolId] = useState<string>();
@@ -73,7 +75,8 @@ export function GeometryDiagram(props: Props) {
       pending = pending.filter(n => {
         if ('parents' in n && n.parents.some(p => !elements.has(p))) return true;
         if (n.kind === 'intersection' && n.side?.some(p => !elements.has(p))) return true;
-        const attrs = { name: n.hidden ? '' : n.name, visible: !n.hidden, withLabel: !n.hidden, strokeWidth: 4, highlightStrokeWidth: 5 };
+        const attrs = { name: n.hidden ? '' : n.name, visible: !n.hidden, withLabel: !n.hidden, strokeWidth: 4, highlightStrokeWidth: 5,
+          label: { fixed: false, offset: labelOffsets.current.get(n.name) ?? [10, 10] as [number, number] } };
         let element: Element;
         if (n.kind === 'free') {
           element = board.create('point', positions.current.get(n.name) ?? n.xy, { ...attrs, size: 4, fixed: n.hidden, strokeColor: '#3451a4', fillColor: '#3451a4' });
@@ -115,6 +118,26 @@ export function GeometryDiagram(props: Props) {
         if (!n.hidden && state.objects.some(o => o.name === n.name && o.kind === 'Point')) {
           pointElements.current.set(n.name, element as JXG.Point);
           element.on('down', () => click(n.name));
+        }
+        if (!n.hidden) {
+          const label = element.label;
+          if (label) {
+            label.rendNode.style.cursor = 'grab';
+            label.on('drag', () => {
+              // Public JSXGraph method omitted from its bundled element typings.
+              const anchor = (element as Element & { getLabelAnchor(): JXG.Coords }).getLabelAnchor().usrCoords;
+              let dx = (label.X() - anchor[1]) * board.unitX;
+              let dy = (label.Y() - anchor[2]) * board.unitY;
+              const distance = Math.hypot(dx, dy);
+              if (distance > LABEL_RADIUS) {
+                dx *= LABEL_RADIUS / distance;
+                dy *= LABEL_RADIUS / distance;
+                label.setPosition(JXG.COORDS_BY_USER, [anchor[1] + dx / board.unitX, anchor[2] + dy / board.unitY]);
+                board.update();
+              }
+              labelOffsets.current.set(n.name, [dx, dy]);
+            });
+          }
         }
         return false;
       });

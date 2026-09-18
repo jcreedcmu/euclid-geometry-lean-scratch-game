@@ -13,6 +13,10 @@ state, never Lean assumptions. Preserve free-point coordinates across proof
 updates; keep dependent points dependent. An intersection cannot be dragged
 independently of its parents.
 
+Point, circle and line labels can be dragged independently, within 55 screen
+pixels of their label anchor. Their offsets survive proof-driven scene updates and follow their objects
+when the construction moves. Coordinate infoboxes are disabled.
+
 Extend the graph using constructions in the connected proof, only when their
 output objects are present in the selected Lean context. Resolve names against
 that context; detached blocks and future proof steps must not add objects.

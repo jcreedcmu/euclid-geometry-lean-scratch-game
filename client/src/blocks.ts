@@ -411,7 +411,7 @@ function defineEuclidGeometry() {
         { type: 'input_value', name: 'NE', check: 'proposition' },
         { type: 'input_end_row' },
       ],
-      message1: 'compare after self-distance fact %1',
+      message1: 'compare TEST after self-distance fact %1',
       args1: [{ type: 'input_value', name: 'SELF_FACT', check: 'proposition' }],
       inputsInline: true,
       previousStatement: 'tactic', nextStatement: 'tactic', colour: 260,

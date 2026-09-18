@@ -1,6 +1,26 @@
 describe('JSXGraph proof tools', () => {
   const board = (win: any) => Object.values(win.JXG.boards)[0] as any;
   const point = (b: any, name: string) => b.objectsList.find((o: any) => o.name === name);
+  it('moves point labels independently, limits their distance, and follows the point', () => {
+    cy.visit('/#CenterInside/1');
+    cy.get('.modal-close').click();
+    cy.contains('.geometry-toolbar button', 'Circle', { timeout: 90000 }).should('be.enabled');
+    cy.window().then((win: any) => {
+      const b = board(win), p = point(b, 'A'), label = p.label;
+      const original = [p.X(), p.Y()];
+      expect(label.visProp.fixed).eq(false);
+      label.setPosition(win.JXG.COORDS_BY_USER, [p.X() + 200 / b.unitX, p.Y()]);
+      b.update(); label.triggerEventHandlers(['drag'], []);
+      expect([p.X(), p.Y()]).deep.eq(original);
+      const dx = (label.X() - p.X()) * b.unitX;
+      const dy = (label.Y() - p.Y()) * b.unitY;
+      expect(Math.hypot(dx, dy)).closeTo(55, 0.001);
+      p.setPosition(win.JXG.COORDS_BY_USER, [p.X(), p.Y() + 1]);
+      b.update(); p.triggerEventHandlers(['drag'], []);
+      expect((label.X() - p.X()) * b.unitX).closeTo(dx, 0.001);
+      expect((label.Y() - p.Y()) * b.unitY).closeTo(dy, 0.001);
+    });
+  });
   it('gates the circle tool, selects its inputs, and creates a populated Blockly block', () => {
     cy.visit('/#CenterInside/1');
     cy.get('.modal-close').click();
@@ -27,6 +47,13 @@ describe('JSXGraph proof tools', () => {
       p.triggerEventHandlers(['drag'], []);
       expect(c.Radius()).closeTo(a.Dist(p), 0.0001);
       expect(p.X()).closeTo(3, 0.0001);
+      const label = c.label, anchor = c.getLabelAnchor().usrCoords;
+      const geometryBefore = [a.X(), a.Y(), p.X(), p.Y(), c.Radius()];
+      expect(label.visProp.fixed).eq(false);
+      label.setPosition(win.JXG.COORDS_BY_USER, [anchor[1] + 150 / b.unitX, anchor[2]]);
+      b.update(); label.triggerEventHandlers(['drag'], []);
+      expect(Math.hypot((label.X() - anchor[1]) * b.unitX, (label.Y() - anchor[2]) * b.unitY)).closeTo(55, 0.001);
+      expect([a.X(), a.Y(), p.X(), p.Y(), c.Radius()]).deep.eq(geometryBefore);
       p.setPosition(win.JXG.COORDS_BY_USER, [a.X(), a.Y()]); b.update();
       p.triggerEventHandlers(['drag'], []);
       expect(p.X()).closeTo(3, 0.0001);
