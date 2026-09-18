@@ -19,6 +19,12 @@ existential constructions must be unpacked, `choose`.
 
 Terminology throughout the game uses `choose` for unpacking existential constructions and `apply` for supplying proofs.
 
+Geometry-rule blocks create named facts with **Have**; they do not silently
+close the current goal. The player explicitly uses `apply` afterward when the
+new fact is the desired conclusion. Construction blocks remain the exception:
+they introduce and name new objects and their accompanying facts. A block whose
+explicit purpose is “Conclude …” may also close the current goal.
+
 ## World 1: The Center Is Inside
 
 The JSXGraph diagram and construction toolbar are hidden throughout this world.
@@ -126,6 +132,10 @@ The proof becomes:
 $$ \operatorname{dist}(A,A)=0<\operatorname{dist}(A,B). $$
 ### Level 5: Points closer than the radius are inside
 
+The rule block reads `Have [hCα] : [C] is inside [α] ...` and adds the named
+fact to the context. The player then applies `hCα`; invoking the rule itself
+does not finish the level.
+
 #### New axiom
 
 inside_of_dist_lt :
@@ -146,6 +156,9 @@ theorem level7
 If \(A\) is the center, \(B\) is on the circle, and \(C\) is closer to \(A\) than \(B\) is, then \(C\) is inside the circle.
 
 ### Level 6: Radii are positive
+
+The rule likewise creates a named positivity fact, displayed as
+`Have [hpos] : 0 < [dist ○ ○] ...`, before the player applies it.
 
 #### New axiom
 

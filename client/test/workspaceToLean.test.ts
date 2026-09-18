@@ -398,6 +398,52 @@ describe('workspaceToLean', () => {
       expect(leanCode).not.toContain('apply dist_pos_of_ne');
     });
 
+    test('geometry rules name facts instead of closing the current goal', () => {
+      const inside: Block = {
+        type: 'euclid_inside_dist', fields: { FACT: 'hCα' }, inputs: {
+          POINT: { block: prop('C') }, CIRCLE: { block: prop('α') },
+          CENTER_FACT: { block: prop('hAα') }, ON_FACT: { block: prop('hBα') },
+          LT_FACT: { block: prop('hC') },
+        }, next: { block: {
+          type: 'euclid_radius_pos', fields: { FACT: 'hradius' }, inputs: {
+            DISTANCE: { block: { type: 'euclid_distance', inputs: {
+              POINT1: { block: prop('A') }, POINT2: { block: prop('B') },
+            } } },
+            CENTER_FACT: { block: prop('hAα') }, ON_FACT: { block: prop('hBα') },
+          },
+        } },
+      };
+      const { leanCode } = workspaceToLean(workspace(lemma('facts',
+        '[IncidenceGeometry] (A B C : Point) (α : Circle) (hAα : CenterCircle A α) ' +
+        '(hBα : OnCircle B α) (hC : distance {A, C}ᵤ < distance {A, B}ᵤ) : True', inside)));
+      expect(leanCode).toContain(
+        'have hCα : InCircle C α := inside_of_dist_lt hAα hBα hC',
+      );
+      expect(leanCode).toContain(
+        'have hradius : 0 < distance {A, B}ᵤ := by\n    geometry_apply (radius_pos hAα hBα)',
+      );
+      expect(leanCode).not.toContain('apply inside_of_dist_lt');
+    });
+
+    test('later relation rules also produce named facts', () => {
+      const intersection: Block = {
+        type: 'euclid_intersection_rule', fields: { FACT: 'hαβ' }, inputs: {
+          CIRCLE1: { block: prop('α') }, CIRCLE2: { block: prop('β') },
+          ON1: { block: prop('hBα') }, ON2: { block: prop('hAβ') },
+          IN1: { block: prop('hAin') }, IN2: { block: prop('hBin') },
+        },
+      };
+      const { leanCode } = workspaceToLean(workspace(lemma('intersectionFact',
+        '[IncidenceGeometry] (A B : Point) (α β : Circle) (hBα : OnCircle B α) ' +
+        '(hAβ : OnCircle A β) (hAin : InCircle A α) (hBin : InCircle B β) : True',
+        intersection)));
+      expect(leanCode).toContain('have hαβ : CirclesInter α β := by');
+      expect(leanCode).toContain(
+        'geometry_apply (circlesInter_of_inside_on hBα hAβ hAin hBin)',
+      );
+      expect(leanCode).not.toContain('apply circlesInter_of_inside_on');
+    });
+
     test('self-distance is named and reused without exposing rewrite', () => {
       const positive: Block = {
         type: 'euclid_dist_pos', id: 'positive',

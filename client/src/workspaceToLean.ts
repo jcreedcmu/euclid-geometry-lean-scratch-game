@@ -375,55 +375,67 @@ function blockToChunks(
     }
 
     case 'euclid_inside_dist': {
+      const point = valueText('POINT', 'C');
+      const circle = valueText('CIRCLE', 'α');
       const center = valueText('CENTER_FACT', 'hAα');
       const on = valueText('ON_FACT', 'hBα');
-      const lt = valueText('LT_FACT', '');
+      const lt = valueText('LT_FACT', 'hC');
       chunks = [...indentChunk, chunk(
-        `apply inside_of_dist_lt ${center} ${on}${lt ? ` ${lt}` : ''}\n`, blockId,
+        `have ${fields['FACT'] ?? 'hCα'} : InCircle ${point} ${circle} := ` +
+        `inside_of_dist_lt ${center} ${on} ${lt}\n`, blockId,
       )];
       break;
     }
 
     case 'euclid_radius_pos': {
+      const distance = valueText('DISTANCE', 'distance {A, B}ᵤ');
       const center = valueText('CENTER_FACT', 'hAα');
       const on = valueText('ON_FACT', 'hBα');
-      const selfFact = valueText('SELF_FACT', '');
-      const positive = `radius_pos ${center} ${on}`;
-      chunks = [...indentChunk, chunk(selfFact
-        ? `exact (${selfFact}).symm ▸ ${positive}\n`
-        : `apply ${positive}\n`, blockId)];
+      chunks = [...indentChunk, chunk(
+        `have ${fields['FACT'] ?? 'hpos'} : 0 < ${distance} := by\n` +
+        `${indent}  geometry_apply (radius_pos ${center} ${on})\n`, blockId,
+      )];
       break;
     }
 
     case 'euclid_intersection_rule': {
+      const circle1 = valueText('CIRCLE1', 'α');
+      const circle2 = valueText('CIRCLE2', 'β');
       chunks = [...indentChunk, chunk(
-        `apply circlesInter_of_inside_on ${valueText('ON1', 'hBα')} ` +
-        `${valueText('ON2', 'hAβ')} ${valueText('IN1', 'hAin')} ` +
-        `${valueText('IN2', 'hBin')}\n`, blockId,
+        `have ${fields['FACT'] ?? 'hαβ'} : CirclesInter ${circle1} ${circle2} := by\n` +
+        `${indent}  geometry_apply (circlesInter_of_inside_on ` +
+        `${valueText('ON1', 'hBα')} ${valueText('ON2', 'hAβ')} ` +
+        `${valueText('IN1', 'hAin')} ${valueText('IN2', 'hBin')})\n`, blockId,
       )];
       break;
     }
 
     case 'euclid_centers_line': {
       const line = valueText('LINE', 'L');
+      const circle1 = valueText('CIRCLE1', 'α');
+      const circle2 = valueText('CIRCLE2', 'β');
       const center1 = valueText('CENTER1', 'A');
       const center2 = valueText('CENTER2', 'B');
       chunks = [...indentChunk, chunk(
-        `apply Exists.intro ${line}\n` +
-        `unfold CentersLine\n` +
-        `apply Exists.intro ${center1}\n` +
-        `apply Exists.intro ${center2}\n` +
-        `apply And.intro ${valueText('NE', 'hAB')}\n` +
-        `apply And.intro ${valueText('CENTER1_FACT', 'hAα')}\n` +
-        `apply And.intro ${valueText('CENTER2_FACT', 'hBβ')}\n` +
-        `apply And.intro ${valueText('LINE1_FACT', 'hAL')} ` +
+        `have ${fields['RESULT'] ?? 'hCenters'} : CentersLine ${line} ${circle1} ${circle2} := by\n` +
+        `${indent}  unfold CentersLine\n` +
+        `${indent}  apply Exists.intro ${center1}\n` +
+        `${indent}  apply Exists.intro ${center2}\n` +
+        `${indent}  apply And.intro ${valueText('NE', 'hAB')}\n` +
+        `${indent}  apply And.intro ${valueText('CENTER1_FACT', 'hAα')}\n` +
+        `${indent}  apply And.intro ${valueText('CENTER2_FACT', 'hBβ')}\n` +
+        `${indent}  apply And.intro ${valueText('LINE1_FACT', 'hAL')} ` +
         `${valueText('LINE2_FACT', 'hBL')}\n`, blockId,
       )];
       break;
     }
 
     case 'euclid_same_side': {
-      chunks = [...indentChunk, chunk(`apply ${valueText('FACT', 'hPQ')}\n`, blockId)];
+      chunks = [...indentChunk, chunk(
+        `have ${fields['RESULT'] ?? 'hSame'} : SameSide ` +
+        `${valueText('POINT1', 'P')} ${valueText('POINT2', 'Q')} ` +
+        `${valueText('LINE', 'L')} := by geometry_apply (${valueText('FACT', 'hPQ')})\n`, blockId,
+      )];
       break;
     }
 
@@ -455,7 +467,10 @@ function blockToChunks(
 
     case 'euclid_opposite_sides': {
       const fact = valueText('FACT', 'hPQ');
-      chunks = [...indentChunk, chunk(`apply And.intro ${fact}.1 ${fact}.2.1\n`, blockId)];
+      chunks = [...indentChunk, chunk(
+        `have ${fields['RESULT1'] ?? 'hP'} := ${fact}.1\n` +
+        `${indent}have ${fields['RESULT2'] ?? 'hQ'} := ${fact}.2.1\n`, blockId,
+      )];
       break;
     }
 

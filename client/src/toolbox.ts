@@ -189,7 +189,9 @@ const EuclidCirclesCategory: CategoryItem = {
     { kind: 'block', type: 'euclid_center_inside' },
     { kind: 'block', type: 'euclid_equal_radii' },
     { kind: 'block', type: 'euclid_inside_dist' },
-    { kind: 'block', type: 'euclid_radius_pos' },
+    { kind: 'block', type: 'euclid_radius_pos', inputs: {
+      DISTANCE: { block: { type: 'euclid_distance' } },
+    } },
   ],
 };
 

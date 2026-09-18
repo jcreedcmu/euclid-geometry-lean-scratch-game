@@ -20,6 +20,46 @@ example (hPQ : P ≠ Q) : 0 < distance {Q, P}ᵤ := by
     first | apply (hPQ) | apply Ne.symm (hPQ)
   geometry_apply hpos
 
+example (C : Point) (α : Circle) (hAα : CenterCircle A α)
+    (hBα : OnCircle B α) (hC : distance {A, C}ᵤ < distance {A, B}ᵤ) :
+    InCircle C α := by
+  have hCα : InCircle C α := inside_of_dist_lt hAα hBα hC
+  geometry_apply hCα
+
+example (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) :
+    0 < distance {B, A}ᵤ := by
+  have hradius : 0 < distance {B, A}ᵤ := by
+    geometry_apply (radius_pos hAα hBα)
+  geometry_apply hradius
+
+example (α β : Circle) (hBα : OnCircle B α) (hAβ : OnCircle A β)
+    (hAin : InCircle A α) (hBin : InCircle B β) : CirclesInter α β := by
+  have hαβ : CirclesInter α β := by
+    geometry_apply (circlesInter_of_inside_on hBα hAβ hAin hBin)
+  geometry_apply hαβ
+
+example (α β : Circle) (l : Line) (hAB : A ≠ B)
+    (hAα : CenterCircle A α) (hBβ : CenterCircle B β)
+    (hAl : OnLine A l) (hBl : OnLine B l) : CentersLine l α β := by
+  have hCenters : CentersLine l α β := by
+    unfold CentersLine
+    apply Exists.intro A
+    apply Exists.intro B
+    apply And.intro hAB
+    apply And.intro hAα
+    apply And.intro hBβ
+    apply And.intro hAl hBl
+  geometry_apply hCenters
+
+example (l : Line) (hPQ : SameSide P Q l) : SameSide P Q l := by
+  have hSame : SameSide P Q l := by geometry_apply (hPQ)
+  geometry_apply hSame
+
+example (l : Line) (hPQ : OppositeSides P Q l) : ¬OnLine P l ∧ ¬OnLine Q l := by
+  have hP := hPQ.1
+  have hQ := hPQ.2.1
+  apply And.intro hP hQ
+
 example (h : distance {A, A}ᵤ < distance {B, A}ᵤ) :
     distance {A, A}ᵤ < distance {A, B}ᵤ := by
   geometry_apply h
