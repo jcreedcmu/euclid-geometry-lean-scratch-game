@@ -12,6 +12,25 @@ const code = (state: SerializedWorkspace) => workspaceToLean({ blocks: { blocks:
 
 describe('calc expression sockets', () => {
   beforeAll(() => defineBlocks());
+  test('positive distance contains a draggable distance and preserves legacy endpoints', () => {
+    const old = { type: 'euclid_dist_pos', fields: { FACT: 'hpos' },
+      inputs: { POINT1: prop('Q'), POINT2: prop('P'), NE: prop('hPQ') } };
+    const migrated = migrateCalcInputs(old);
+    expect(migrateCalcInputs(migrated)).toEqual(migrated);
+    expect(old.inputs.POINT1).toEqual(prop('Q'));
+    const ws = new Blockly.Workspace();
+    const positive = Blockly.serialization.blocks.append(migrated, ws);
+    expect(positive.getInput('POINT1')).toBeNull();
+    const distance = positive.getInputTargetBlock('DISTANCE');
+    expect(distance?.type).toBe('euclid_distance');
+    expect(distance?.getInputTargetBlock('POINT1')?.getFieldValue('PROP_NAME')).toBe('Q');
+    expect(distance?.getInputTargetBlock('POINT2')?.getFieldValue('PROP_NAME')).toBe('P');
+    const saved = Blockly.serialization.workspaces.save(ws);
+    expect(code(saved)).toContain('have hpos : 0 < distance {Q, P}ᵤ := by\n    apply dist_pos_of_ne\n    first | apply (hPQ) | apply Ne.symm (hPQ)');
+    Blockly.serialization.workspaces.load(saved, ws);
+    expect(code(Blockly.serialization.workspaces.save(ws))).toBe(code(saved));
+    ws.dispose();
+  });
   test('a single calc row is parenthesized too', () => {
     const result = code({ blocks: { blocks: [{ type: 'tactic_calc',
       fields: { NAME: 'h', REL_0: 'EQ' },

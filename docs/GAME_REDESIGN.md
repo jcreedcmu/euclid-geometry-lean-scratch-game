@@ -84,6 +84,10 @@ The distance from a point to itself is zero.
 
 ### Level 3: Distinct points have positive distance
 
+Introduce the round `dist ○ ○` expression block here. The positivity block is
+`Have [hpos] : 0 < (dist ○ ○); distinct using: ○`, with a pre-inserted,
+draggable distance block. The distinctness proof may use either endpoint order.
+
 #### New axiom
 
 dist_pos_of_ne :
@@ -104,7 +108,7 @@ Distinct points are separated by a positive distance.
 
 #### No new item
 
-Use the two distance rules from Levels 4 and 5 together.
+Use the two distance rules from Levels 2 and 3 together; introduce `calc`.
 #### Level statement
 
 theorem level6

@@ -419,11 +419,10 @@ function defineEuclidGeometry() {
     },
     {
       type: 'euclid_dist_pos',
-      message0: 'Have %1 : distance from %2 to %3 is positive using %4',
+      message0: 'Have %1 : 0 < %2; distinct using: %3',
       args0: [
         { type: 'field_monospace_input', name: 'FACT', text: 'hpos' },
-        { type: 'input_value', name: 'POINT1', check: 'proposition' },
-        { type: 'input_value', name: 'POINT2', check: 'proposition' },
+        { type: 'input_value', name: 'DISTANCE', check: 'proposition' },
         { type: 'input_value', name: 'NE', check: 'proposition' },
       ],
       inputsInline: true,

@@ -17,7 +17,7 @@ describe('Round calc expressions', () => {
       };
       const self = make('euclid_dist_self', { FACT: 'hAA' }); plug(self, 'POINT', prop('A'));
       const pos = make('euclid_dist_pos', { FACT: 'hpos' });
-      plug(pos, 'POINT1', prop('B')); plug(pos, 'POINT2', prop('A')); plug(pos, 'NE', prop('hAB'));
+      plug(pos, 'DISTANCE', distance('B', 'A')); plug(pos, 'NE', prop('hAB'));
       const calc = make('tactic_calc', { NAME: 'hcompare', REL_0: 'EQ' });
       calc.loadExtraState({ bubbleCounts: [0, 0] }); calc.setFieldValue('LT', 'REL_1');
       plug(calc, 'LHS', distance('A', 'A')); plug(calc, 'RHS_0', make('term_zero'));

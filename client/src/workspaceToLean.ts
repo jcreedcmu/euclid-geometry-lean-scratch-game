@@ -358,6 +358,14 @@ function blockToChunks(
     }
 
     case 'euclid_dist_pos': {
+      if (block.inputs?.DISTANCE) {
+        const distance = valueText('DISTANCE', '_');
+        const ne = valueText('NE', '_');
+        chunks = [...indentChunk, chunk(
+          `have ${fields['FACT'] ?? 'hpos'} : 0 < ${distance} := by\n${indent}  apply dist_pos_of_ne\n${indent}  first | apply (${ne}) | apply Ne.symm (${ne})\n`, blockId,
+        )];
+        break;
+      }
       const point1 = valueText('POINT1', 'P');
       const point2 = valueText('POINT2', 'Q');
       const ne = valueText('NE', 'hPQ');

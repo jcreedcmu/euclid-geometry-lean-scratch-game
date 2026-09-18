@@ -8,6 +8,18 @@ set_option linter.unusedVariables false
 section
 variable [IncidenceGeometry] (A B P Q R S : Point)
 
+example (hPQ : P ≠ Q) : 0 < distance {P, Q}ᵤ := by
+  have hpos : 0 < distance {P, Q}ᵤ := by
+    apply dist_pos_of_ne
+    first | apply (hPQ) | apply Ne.symm (hPQ)
+  geometry_apply hpos
+
+example (hPQ : P ≠ Q) : 0 < distance {Q, P}ᵤ := by
+  have hpos : 0 < distance {Q, P}ᵤ := by
+    apply dist_pos_of_ne
+    first | apply (hPQ) | apply Ne.symm (hPQ)
+  geometry_apply hpos
+
 example (h : distance {A, A}ᵤ < distance {B, A}ᵤ) :
     distance {A, A}ᵤ < distance {A, B}ᵤ := by
   geometry_apply h
