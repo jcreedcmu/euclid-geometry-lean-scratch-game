@@ -16,7 +16,7 @@
           "LEMMA_PROOF": {
             "block": {
               "type": "euclid_dist_self",
-              "id": "-:Z5^%*yw@THqq9`l-Pc",
+              "id": "W)Ku[fTilYo-3DQm-[sH",
               "fields": {
                 "FACT": "hPP"
               },
@@ -24,7 +24,7 @@
                 "POINT": {
                   "block": {
                     "type": "prop",
-                    "id": "?iJ*/saWm6g1MB(TD)@a",
+                    "id": "KOr7IV.GL.:qW2EfpU:L",
                     "fields": {
                       "PROP_NAME": "P"
                     }
@@ -34,12 +34,12 @@
               "next": {
                 "block": {
                   "type": "tactic_apply",
-                  "id": "?%J23]b$NHZS0HAdX$;(",
+                  "id": "Bkw,yFv(($2SO}a=48X*",
                   "inputs": {
                     "ARG": {
                       "block": {
                         "type": "prop",
-                        "id": ";!nOUq*#D`_5Jb`uu.c/",
+                        "id": "{(X=*=z|Io|Jz3gNm6vI",
                         "fields": {
                           "PROP_NAME": "hPP"
                         }

@@ -215,6 +215,9 @@ export function defineBlocks() {
  * identifiers; each construction deliberately exposes every object and fact
  * it introduces instead of hiding proof state changes behind automation. */
 function defineEuclidGeometry() {
+  const ACTION_COLOUR = 205;
+  const RULE_COLOUR = 260;
+  const EXPRESSION_COLOUR = 230;
   defineBlocksWithBeforePills([
     {
       type: 'euclid_construct_line',
@@ -231,7 +234,7 @@ function defineEuclidGeometry() {
       ],
       previousStatement: 'tactic',
       nextStatement: 'tactic',
-      colour: 205,
+      colour: ACTION_COLOUR,
       tooltip: 'Draw a line through two points and name both incidence facts.',
       helpUrl: '',
     },
@@ -258,7 +261,7 @@ function defineEuclidGeometry() {
       inputsInline: true,
       previousStatement: 'tactic',
       nextStatement: 'tactic',
-      colour: 205,
+      colour: ACTION_COLOUR,
       tooltip: 'Construct a circle and name its facts. The inequality may be given in either direction.',
       helpUrl: '',
     },
@@ -288,7 +291,7 @@ function defineEuclidGeometry() {
       inputsInline: true,
       previousStatement: 'tactic',
       nextStatement: 'tactic',
-      colour: 205,
+      colour: RULE_COLOUR,
       tooltip: 'Prove two circles intersect from reciprocal inside/on-circle witnesses.',
       helpUrl: '',
     },
@@ -301,7 +304,7 @@ function defineEuclidGeometry() {
       ],
       inputsInline: true,
       output: 'proposition',
-      colour: 205,
+      colour: RULE_COLOUR,
       tooltip: 'Apply the previously proved theorem that the center of a genuine circle lies inside it.',
       helpUrl: '',
     },
@@ -329,7 +332,7 @@ function defineEuclidGeometry() {
       inputsInline: true,
       previousStatement: 'tactic',
       nextStatement: 'tactic',
-      colour: 205,
+      colour: RULE_COLOUR,
       tooltip: 'Prove that the two constructed circles intersect.',
       helpUrl: '',
     },
@@ -349,7 +352,7 @@ function defineEuclidGeometry() {
       inputsInline: true,
       previousStatement: 'tactic',
       nextStatement: 'tactic',
-      colour: 205,
+      colour: ACTION_COLOUR,
       tooltip: 'Choose one point common to the two intersecting circles.',
       helpUrl: '',
     },
@@ -371,7 +374,7 @@ function defineEuclidGeometry() {
       inputsInline: true,
       previousStatement: 'tactic',
       nextStatement: 'tactic',
-      colour: 260,
+      colour: RULE_COLOUR,
       tooltip: 'Name the equality of two radii. The two on-circle facts may be supplied in either order.',
       helpUrl: '',
     },
@@ -387,7 +390,7 @@ function defineEuclidGeometry() {
       ],
       previousStatement: 'tactic',
       nextStatement: 'tactic',
-      colour: 290,
+      colour: RULE_COLOUR,
       tooltip: 'After explicitly choosing C with “use C”, supply the two equal-side facts.',
       helpUrl: '',
     },
@@ -398,12 +401,12 @@ function defineEuclidGeometry() {
         { type: 'input_value', name: 'POINT1', check: 'proposition' },
         { type: 'input_value', name: 'POINT2', check: 'proposition' },
       ],
-      inputsInline: true, output: 'proposition', colour: 260,
+      inputsInline: true, output: 'proposition', colour: EXPRESSION_COLOUR,
       tooltip: 'The distance between two points.', helpUrl: '',
     },
     {
       type: 'term_zero', message0: '0',
-      output: 'proposition', colour: 260,
+      output: 'proposition', colour: EXPRESSION_COLOUR,
       tooltip: 'Zero.', helpUrl: '',
     },
     {
@@ -414,7 +417,7 @@ function defineEuclidGeometry() {
         { type: 'input_value', name: 'POINT', check: 'proposition' },
       ],
       inputsInline: true,
-      previousStatement: 'tactic', nextStatement: 'tactic', colour: 260,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: RULE_COLOUR,
       tooltip: 'Name the fact that the distance from a point to itself is zero.', helpUrl: '',
     },
     {
@@ -426,7 +429,7 @@ function defineEuclidGeometry() {
         { type: 'input_value', name: 'NE', check: 'proposition' },
       ],
       inputsInline: true,
-      previousStatement: 'tactic', nextStatement: 'tactic', colour: 260,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: RULE_COLOUR,
       tooltip: 'Name the positive-distance fact, then apply it to the goal.', helpUrl: '',
     },
     {
@@ -440,7 +443,7 @@ function defineEuclidGeometry() {
         { type: 'input_value', name: 'LT_FACT', check: 'proposition' },
       ],
       inputsInline: true,
-      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: RULE_COLOUR,
       tooltip: 'Apply the rule that points closer than the radius are inside.', helpUrl: '',
     },
     {
@@ -454,7 +457,7 @@ function defineEuclidGeometry() {
       message1: 'compare after self-distance fact %1',
       args1: [{ type: 'input_value', name: 'SELF_FACT', check: 'proposition' }],
       inputsInline: true,
-      previousStatement: 'tactic', nextStatement: 'tactic', colour: 260,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: RULE_COLOUR,
       tooltip: 'Apply positivity of a circle radius. Supply the optional self-distance fact when comparing with a self-distance.', helpUrl: '',
     },
     {
@@ -467,7 +470,7 @@ function defineEuclidGeometry() {
         { type: 'input_value', name: 'IN2', check: 'proposition' },
       ],
       inputsInline: true,
-      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: RULE_COLOUR,
       tooltip: 'Apply the reciprocal inside/on-circle intersection rule.', helpUrl: '',
     },
     {
@@ -484,7 +487,7 @@ function defineEuclidGeometry() {
         { type: 'input_value', name: 'LINE2_FACT', check: 'proposition' },
       ],
       inputsInline: true,
-      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: RULE_COLOUR,
       tooltip: 'Package two distinct centers and their line as CentersLine.', helpUrl: '',
     },
     {
@@ -492,7 +495,7 @@ function defineEuclidGeometry() {
       message0: 'Use same-side fact %1',
       args0: [{ type: 'input_value', name: 'FACT', check: 'proposition' }],
       inputsInline: true,
-      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: RULE_COLOUR,
       tooltip: 'Use a SameSide fact.', helpUrl: '',
     },
     {
@@ -503,7 +506,7 @@ function defineEuclidGeometry() {
         { type: 'input_value', name: 'FACT', check: 'proposition' },
       ],
       inputsInline: true,
-      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: RULE_COLOUR,
       tooltip: 'Apply strict same-sidedness to prove a point is off the line.', helpUrl: '',
     },
     {
@@ -515,7 +518,7 @@ function defineEuclidGeometry() {
         { type: 'field_monospace_input', name: 'FACT', text: 'hP' },
       ],
       inputsInline: true,
-      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: ACTION_COLOUR,
       tooltip: 'Choose and name a point off a line.', helpUrl: '',
     },
     {
@@ -534,7 +537,7 @@ function defineEuclidGeometry() {
         { type: 'field_monospace_input', name: 'SAME_SIDE', text: 'hCP' },
       ],
       inputsInline: true,
-      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: ACTION_COLOUR,
       tooltip: 'Choose the common point on the side of an off-line reference point.', helpUrl: '',
     },
     {
@@ -542,7 +545,7 @@ function defineEuclidGeometry() {
       message0: 'Unpack opposite-sides fact %1',
       args0: [{ type: 'input_value', name: 'FACT', check: 'proposition' }],
       inputsInline: true,
-      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: RULE_COLOUR,
       tooltip: 'Extract the two off-line facts from OppositeSides.', helpUrl: '',
     },
     {
@@ -554,7 +557,7 @@ function defineEuclidGeometry() {
         { type: 'field_monospace_input', name: 'FACT', text: 'hPQ' },
       ],
       inputsInline: true,
-      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: ACTION_COLOUR,
       tooltip: 'Choose a point strictly on the opposite side.', helpUrl: '',
     },
     {
@@ -566,7 +569,7 @@ function defineEuclidGeometry() {
         { type: 'input_value', name: 'SAME_SIDE', check: 'proposition' },
       ],
       inputsInline: true,
-      previousStatement: 'tactic', nextStatement: 'tactic', colour: 205,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: RULE_COLOUR,
       tooltip: 'Move the second point within its side while preserving opposite-sidedness.', helpUrl: '',
     },
   ]);

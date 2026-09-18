@@ -25,13 +25,13 @@ const tutorial: TutorialStep[] = [
   {
     target: '.blocklyToolbox',
     title: 'One tactic is enough',
-    content: 'The toolbox is deliberately tiny in this level. There are no Geometry constructions or Definitions yet—only the `use` tactic you need.',
+    content: 'The toolbox is deliberately tiny in this level. There are no geometric constructions or Definitions yet—only the `use` tactic you need.',
     placement: 'right',
   },
   {
     target: '.tutorial-tactics-category-label',
     title: 'Open the toolbox',
-    content: 'Click **Tactics** to open the toolbox. The tutorial will wait here until it is open.',
+    content: 'Click **Proof** to open the toolbox. The tutorial will wait here until it is open.',
     placement: 'right',
     conditions: [{
       kind: 'elementExists',

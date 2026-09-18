@@ -26,8 +26,8 @@ const tutorial: TutorialStep[] = [
   },
   {
     target: ".tutorial-tactics-category-label",
-    title: "Find your Tactics",
-    content: "Your Tactic Blocks live on the left. Click `Tactics` to open the Tactic Palette. This tutorial will continue once the tab is open.",
+    title: "Find your Proof blocks",
+    content: "Your proof blocks live on the left. Click `Proof` to open the palette. This tutorial will continue once the tab is open.",
     placement: "right",
     conditions: [{
       kind: "elementExists",
@@ -43,7 +43,7 @@ const tutorial: TutorialStep[] = [
     placement: "bottom",
     targetWaitTimeout: 5000,
     skipScroll: true,
-    actions: [{ kind: 'openToolboxCategory', category: 'Tactics' }],
+    actions: [{ kind: 'openToolboxCategory', category: 'Proof' }],
     conditions: [{
       kind: "workspaceHasBlock",
       block: { type: "tactic_apply" },

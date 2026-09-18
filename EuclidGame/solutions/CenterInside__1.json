@@ -16,12 +16,12 @@
           "LEMMA_PROOF": {
             "block": {
               "type": "tactic_apply",
-              "id": "Iay!`^OE+j`calTn(TLp",
+              "id": "G4gHF(5nm1:~r[P/Z0!_",
               "inputs": {
                 "ARG": {
                   "block": {
                     "type": "prop",
-                    "id": "Cc!nPMn/?uIeFvvmTdI8",
+                    "id": "S0wd46NiSOswlj$!$;|f",
                     "fields": {
                       "PROP_NAME": "h"
                     }

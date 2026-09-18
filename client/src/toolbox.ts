@@ -29,7 +29,7 @@ type CategoryItem = {
 
 const LeanTacticsCategory: CategoryItem = {
   kind: 'category',
-  name: 'Tactics',
+  name: 'Proof',
   cssconfig: {
     row: 'blocklyToolboxCategory tutorial-tactics-category-row',
     label: 'blocklyToolboxCategoryLabel tutorial-tactics-category-label',
@@ -168,36 +168,69 @@ const LeanTacticsCategory: CategoryItem = {
   ],
 };
 
-const EuclidGeometryCategory: CategoryItem = {
+const EuclidDistanceCategory: CategoryItem = {
   kind: 'category',
-  name: 'Geometry',
+  name: 'Distance',
   contents: [
-    { kind: 'block', type: 'euclid_construct_line' },
-    { kind: 'block', type: 'euclid_construct_circle' },
-    { kind: 'block', type: 'euclid_center_inside' },
-    { kind: 'block', type: 'euclid_circle_intersection' },
-    { kind: 'block', type: 'euclid_circles_intersect' },
-    { kind: 'block', type: 'euclid_choose_triangle_vertex' },
-    { kind: 'block', type: 'euclid_equal_radii' },
-    { kind: 'block', type: 'euclid_finish_equilateral' },
-    { kind: 'block', type: 'euclid_dist_self' },
     { kind: 'block', type: 'euclid_distance' },
     { kind: 'block', type: 'term_zero' },
+    { kind: 'block', type: 'euclid_dist_self' },
     { kind: 'block', type: 'euclid_dist_pos', inputs: {
       DISTANCE: { block: { type: 'euclid_distance' } },
     } },
+  ],
+};
+
+const EuclidCirclesCategory: CategoryItem = {
+  kind: 'category',
+  name: 'Circles',
+  contents: [
+    { kind: 'block', type: 'euclid_construct_circle' },
+    { kind: 'block', type: 'euclid_center_inside' },
+    { kind: 'block', type: 'euclid_equal_radii' },
     { kind: 'block', type: 'euclid_inside_dist' },
     { kind: 'block', type: 'euclid_radius_pos' },
-    { kind: 'block', type: 'euclid_intersection_rule' },
+  ],
+};
+
+const EuclidLinesCategory: CategoryItem = {
+  kind: 'category',
+  name: 'Lines',
+  contents: [
+    { kind: 'block', type: 'euclid_construct_line' },
     { kind: 'block', type: 'euclid_centers_line' },
+  ],
+};
+
+const EuclidIntersectionsCategory: CategoryItem = {
+  kind: 'category',
+  name: 'Intersections',
+  contents: [
+    { kind: 'block', type: 'euclid_circle_intersection' },
+    { kind: 'block', type: 'euclid_circles_intersect' },
+    { kind: 'block', type: 'euclid_intersection_rule' },
+    { kind: 'block', type: 'euclid_choose_triangle_vertex' },
+    { kind: 'block', type: 'euclid_intersection_same_side' },
+  ],
+};
+
+const EuclidSidednessCategory: CategoryItem = {
+  kind: 'category',
+  name: 'Sidedness',
+  contents: [
     { kind: 'block', type: 'euclid_same_side' },
     { kind: 'block', type: 'euclid_off_line_same_side' },
     { kind: 'block', type: 'euclid_point_off_line' },
-    { kind: 'block', type: 'euclid_intersection_same_side' },
     { kind: 'block', type: 'euclid_opposite_sides' },
     { kind: 'block', type: 'euclid_point_opposite_side' },
     { kind: 'block', type: 'euclid_opposite_same_side' },
   ],
+};
+
+const EuclidTrianglesCategory: CategoryItem = {
+  kind: 'category',
+  name: 'Triangles',
+  contents: [{ kind: 'block', type: 'euclid_finish_equilateral' }],
 };
 
 const LeanVariableCategory: CategoryItem = {
@@ -244,8 +277,13 @@ const LeanTheoremsCategory: CategoryItem = {
 };
 
 const allCategories: CategoryItem[] = [
-  EuclidGeometryCategory,
   LeanTacticsCategory,
+  EuclidDistanceCategory,
+  EuclidCirclesCategory,
+  EuclidLinesCategory,
+  EuclidIntersectionsCategory,
+  EuclidSidednessCategory,
+  EuclidTrianglesCategory,
   LeanTheoremsCategory,
   LeanDefinitionsCategory,
   LeanVariableCategory,

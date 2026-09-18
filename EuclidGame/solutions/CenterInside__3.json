@@ -16,33 +16,41 @@
           "LEMMA_PROOF": {
             "block": {
               "type": "euclid_dist_pos",
-              "id": "msBu{{kjSXMDK7,HamvQ",
+              "id": "[F?/NkSU-sC5#5x(V75f",
               "fields": {
                 "FACT": "hpos"
               },
               "inputs": {
-                "POINT1": {
+                "DISTANCE": {
                   "block": {
-                    "type": "prop",
-                    "id": "nwJpFM#2sS:C?eY:](#u",
-                    "fields": {
-                      "PROP_NAME": "P"
-                    }
-                  }
-                },
-                "POINT2": {
-                  "block": {
-                    "type": "prop",
-                    "id": "%Vv~hjHq`M=FiU)LOcTW",
-                    "fields": {
-                      "PROP_NAME": "Q"
+                    "type": "euclid_distance",
+                    "id": "YlI[,EI(Fa^=^kx@NmZR",
+                    "inputs": {
+                      "POINT1": {
+                        "block": {
+                          "type": "prop",
+                          "id": "`igFG0JZ6pCrJ}I@,t$c",
+                          "fields": {
+                            "PROP_NAME": "Q"
+                          }
+                        }
+                      },
+                      "POINT2": {
+                        "block": {
+                          "type": "prop",
+                          "id": "oPd+*IbRmr.5a7U~,X1n",
+                          "fields": {
+                            "PROP_NAME": "P"
+                          }
+                        }
+                      }
                     }
                   }
                 },
                 "NE": {
                   "block": {
                     "type": "prop",
-                    "id": "C;#kppUbpa(e.{#G20,m",
+                    "id": "9Egu}6S:-eNLj;,c%8Kx",
                     "fields": {
                       "PROP_NAME": "hPQ"
                     }
@@ -52,12 +60,12 @@
               "next": {
                 "block": {
                   "type": "tactic_apply",
-                  "id": "{UOI%xCXAfZeq5PUwM*0",
+                  "id": "v;.J}xAX8?Syb8[wm1~=",
                   "inputs": {
                     "ARG": {
                       "block": {
                         "type": "prop",
-                        "id": ",haeR),YMf)X`B~Ae]WA",
+                        "id": "(xLk=uGhN86Ji0NWF@/J",
                         "fields": {
                           "PROP_NAME": "hpos"
                         }
