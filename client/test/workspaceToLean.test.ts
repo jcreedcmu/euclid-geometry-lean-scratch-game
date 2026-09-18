@@ -389,6 +389,15 @@ describe('workspaceToLean', () => {
   });
 
   describe('Euclid geometry blocks', () => {
+    test('positive distance creates a named fact instead of closing the goal', () => {
+      const { leanCode } = workspaceToLean(workspace(lemma('positive',
+        '[IncidenceGeometry] (P Q : Point) (hPQ : P ≠ Q) : 0 < distance {P, Q}ᵤ',
+        { type: 'euclid_dist_pos', fields: { FACT: 'hPQpos' } },
+      )));
+      expect(leanCode).toContain('have hPQpos := dist_pos_of_ne (P := P) (Q := Q) hPQ');
+      expect(leanCode).not.toContain('apply dist_pos_of_ne');
+    });
+
     test('self-distance is named and reused without exposing rewrite', () => {
       const positive: Block = {
         type: 'euclid_dist_pos', id: 'positive',
@@ -396,8 +405,14 @@ describe('workspaceToLean', () => {
           POINT1: { block: { type: 'prop', fields: { PROP_NAME: 'A' } } },
           POINT2: { block: { type: 'prop', fields: { PROP_NAME: 'B' } } },
           NE: { block: { type: 'prop', fields: { PROP_NAME: 'hAB' } } },
-          SELF_FACT: { block: { type: 'prop', fields: { PROP_NAME: 'hAA' } } },
         },
+        next: { block: {
+          type: 'euclid_compare_dist', fields: { FACT: 'hcompare' },
+          inputs: {
+            ZERO_FACT: { block: { type: 'prop', fields: { PROP_NAME: 'hAA' } } },
+            POS_FACT: { block: { type: 'prop', fields: { PROP_NAME: 'hpos' } } },
+          },
+        } },
       };
       const selfDistance: Block = {
         type: 'euclid_dist_self', id: 'self-distance', fields: { FACT: 'hAA' },
@@ -415,8 +430,9 @@ describe('workspaceToLean', () => {
 
       expect(leanCode).toContain('have hAA : distance {A, A}ᵤ = 0 := dist_self A');
       expect(leanCode).toContain(
-        'exact (hAA).symm ▸ dist_pos_of_ne (P := A) (Q := B) hAB',
+        'have hpos := dist_pos_of_ne (P := A) (Q := B) hAB',
       );
+      expect(leanCode).toContain('have hcompare := lt_of_eq_of_lt hAA hpos');
       expect(leanCode).not.toContain('rw [');
       expect(leanCode).not.toContain('rewrite');
     });

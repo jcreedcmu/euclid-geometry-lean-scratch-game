@@ -353,11 +353,15 @@ function blockToChunks(
       const point1 = valueText('POINT1', 'P');
       const point2 = valueText('POINT2', 'Q');
       const ne = valueText('NE', 'hPQ');
-      const selfFact = valueText('SELF_FACT', '');
       const positive = `dist_pos_of_ne (P := ${point1}) (Q := ${point2}) ${ne}`;
-      chunks = [...indentChunk, chunk(selfFact
-        ? `exact (${selfFact}).symm ▸ ${positive}\n`
-        : `apply ${positive}\n`, blockId)];
+      chunks = [...indentChunk, chunk(`have ${fields['FACT'] ?? 'hpos'} := ${positive}\n`, blockId)];
+      break;
+    }
+
+    case 'euclid_compare_dist': {
+      chunks = [...indentChunk, chunk(
+        `have ${fields['FACT'] ?? 'hlt'} := lt_of_eq_of_lt ${valueText('ZERO_FACT', 'hPP')} ${valueText('POS_FACT', 'hpos')}\n`, blockId,
+      )];
       break;
     }
 

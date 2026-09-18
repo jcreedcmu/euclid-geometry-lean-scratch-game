@@ -215,6 +215,7 @@ const centerInsideUnlocks = [
   'tactic_apply',
   'euclid_dist_self',
   'euclid_dist_pos',
+  'euclid_compare_dist',
   'euclid_inside_dist',
   'euclid_radius_pos',
 ] as const;
@@ -256,9 +257,8 @@ const euclidBossPermissions: LevelPermission[] = [
 function curriculumPermissions(worldId: string, levelNumber: number): LevelPermission[] {
   if (worldId === 'EuclidI1') return euclidBossPermissions;
   if (worldId === 'CenterInside') {
-    // Level 6 combines the two preceding distance rules, so it unlocks no
-    // additional block. Level 9 is the boss and likewise adds nothing.
-    const unlockedCount = levelNumber <= 5 ? levelNumber : levelNumber <= 8 ? levelNumber - 1 : 7;
+    // Level 6 introduces the explicit comparison step. The boss adds nothing.
+    const unlockedCount = Math.min(levelNumber, centerInsideUnlocks.length);
     return permissionsForBlocks(centerInsideUnlocks.slice(0, unlockedCount));
   }
   if (worldId === 'IntersectingCircles') {

@@ -404,18 +404,28 @@ function defineEuclidGeometry() {
     },
     {
       type: 'euclid_dist_pos',
-      message0: 'Distance from %1 to %2 is positive using %3 %4',
+      message0: 'Have %1 : distance from %2 to %3 is positive using %4',
       args0: [
+        { type: 'field_monospace_input', name: 'FACT', text: 'hpos' },
         { type: 'input_value', name: 'POINT1', check: 'proposition' },
         { type: 'input_value', name: 'POINT2', check: 'proposition' },
         { type: 'input_value', name: 'NE', check: 'proposition' },
-        { type: 'input_end_row' },
       ],
-      message1: 'compare TEST after self-distance fact %1',
-      args1: [{ type: 'input_value', name: 'SELF_FACT', check: 'proposition' }],
       inputsInline: true,
       previousStatement: 'tactic', nextStatement: 'tactic', colour: 260,
-      tooltip: 'Apply positive distance for distinct points. Supply the optional self-distance fact when comparing the two distances.', helpUrl: '',
+      tooltip: 'Name the positive-distance fact, then apply it to the goal.', helpUrl: '',
+    },
+    {
+      type: 'euclid_compare_dist',
+      message0: 'Have %1 : compare distances using zero-distance fact %2 and positive-distance fact %3',
+      args0: [
+        { type: 'field_monospace_input', name: 'FACT', text: 'hlt' },
+        { type: 'input_value', name: 'ZERO_FACT', check: 'proposition' },
+        { type: 'input_value', name: 'POS_FACT', check: 'proposition' },
+      ],
+      inputsInline: true,
+      previousStatement: 'tactic', nextStatement: 'tactic', colour: 260,
+      tooltip: 'Combine a distance equal to zero with a positive distance to name a strict comparison, then apply it.', helpUrl: '',
     },
     {
       type: 'euclid_inside_dist',
