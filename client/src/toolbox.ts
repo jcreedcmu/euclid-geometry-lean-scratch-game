@@ -15,7 +15,7 @@ type BlockItem = {
   type: string;
   id?: string;
   fields?: Record<string, string>;
-  inputs?: Record<string, { shadow: ShadowBlock }>;
+  inputs?: Record<string, { shadow?: ShadowBlock; block?: ShadowBlock }>;
 };
 type CategoryItem = {
   kind: 'category';
