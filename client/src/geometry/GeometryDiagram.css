@@ -9,6 +9,8 @@
 .geometry-toolbar button, .geometry-block-handle { border: 1px solid #9aaac0; border-radius: 5px; padding: 6px 10px; background: #fff; }
 .geometry-toolbar button[aria-pressed="true"] { background: #dbe9ff; border-color: #3451a4; }
 .geometry-toolbar button:disabled { opacity: 0.45; }
+.geometry-toolbar .geometry-icon-tool { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 7px; color: #263e5a; }
+.geometry-icon-tool svg { width: 28px; height: 28px; }
 .geometry-message { font-size: 0.85rem; min-height: 2em; }
 .geometry-block-handle { background: #5e88a3; color: white; cursor: grab; width: 100%; }
 

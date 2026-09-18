@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type * as React from 'react';
 import JXG from 'jsxgraph';
+import { faHandPointer } from '@fortawesome/free-solid-svg-icons';
 import type { GeometryState } from '../LevelEvaluator';
 import type { SerializedBlock, SerializedWorkspace } from '../workspaceToLean';
 import { buildScene, distinctProof } from './scene';
@@ -192,11 +193,21 @@ export function GeometryDiagram(props: Props) {
   return <section className="geometry-panel" aria-label="Interactive geometry">
     <strong>Euclidean construction</strong>
     <div className="geometry-toolbar" role="toolbar" aria-label="Geometry tools">
-      <button type="button" aria-pressed={!tool} onClick={cancel}>Move</button>
-      {tools.map(t => <button type="button" key={t.id} aria-pressed={toolId === t.id}
+      <button type="button" className="geometry-icon-tool" aria-label="Move" title="Move — drag points and labels" aria-pressed={!tool} onClick={cancel}>
+        <svg viewBox={`0 0 ${faHandPointer.icon[0]} ${faHandPointer.icon[1]}`} aria-hidden="true" focusable="false">
+          <path fill="currentColor" d={typeof faHandPointer.icon[4] === 'string' ? faHandPointer.icon[4] : faHandPointer.icon[4].join(' ')} />
+        </svg>
+      </button>
+      {tools.map(t => <button type="button" key={t.id} aria-label={t.label} className={t.id === 'circle' ? 'geometry-icon-tool' : undefined} aria-pressed={toolId === t.id}
         disabled={!state || props.busy || props.complete || !t.available(state)}
-        title={t.id === 'circle' ? 'Requires a proved inequality between points' : 'Construct a line through two points'}
-        onClick={() => { setToolId(t.id); setSelected([]); setPrepared(undefined); setMessage(t.prompts[0]); }}>{t.label}</button>)}
+        title={t.id === 'circle' ? 'Circle — choose center and point; requires a proved inequality' : 'Construct a line through two points'}
+        onClick={() => { setToolId(t.id); setSelected([]); setPrepared(undefined); setMessage(t.prompts[0]); }}>
+        {t.id === 'circle' ? <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" strokeWidth="2" />
+          <path d="M16 16 L25.6 8.8" fill="none" stroke="currentColor" strokeWidth="2" />
+          <circle cx="16" cy="16" r="2" fill="currentColor" />
+        </svg> : t.label}
+      </button>)}
     </div>
     <div id={id} className="jxgbox geometry-board" />
     <p className="geometry-message" role="status">{message}{selected.length ? ` Selected: ${selected.join(', ')}.` : ''}</p>

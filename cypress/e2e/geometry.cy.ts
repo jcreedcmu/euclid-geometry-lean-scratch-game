@@ -4,7 +4,7 @@ describe('JSXGraph proof tools', () => {
   it('moves point labels independently, limits their distance, and follows the point', () => {
     cy.visit('/#CenterInside/1');
     cy.get('.modal-close').click();
-    cy.contains('.geometry-toolbar button', 'Circle', { timeout: 90000 }).should('be.enabled');
+    cy.get('.geometry-toolbar button[aria-label="Circle"]', { timeout: 90000 }).should('be.enabled');
     cy.window().then((win: any) => {
       const b = board(win), p = point(b, 'A'), label = p.label;
       const original = [p.X(), p.Y()];
@@ -24,7 +24,7 @@ describe('JSXGraph proof tools', () => {
   it('gates the circle tool, selects its inputs, and creates a populated Blockly block', () => {
     cy.visit('/#CenterInside/1');
     cy.get('.modal-close').click();
-    cy.contains('.geometry-toolbar button', 'Circle', { timeout: 90000 }).should('be.enabled').click();
+    cy.get('.geometry-toolbar button[aria-label="Circle"]', { timeout: 90000 }).should('be.enabled').click();
     cy.window().then(win => point(board(win), 'A').triggerEventHandlers(['down'], []));
     cy.contains('.geometry-message', 'Choose a point on the circle');
     cy.window().then(win => point(board(win), 'A').triggerEventHandlers(['down'], []));
@@ -39,7 +39,7 @@ describe('JSXGraph proof tools', () => {
       const lemma = blocks.find((b: any) => b.type === 'lemma');
       lemma.getInput('LEMMA_PROOF').connection.connect(circle.previousConnection);
     });
-    cy.contains('.geometry-toolbar button', 'Circle').should('be.enabled');
+    cy.get('.geometry-toolbar button[aria-label="Circle"]').should('be.enabled');
     cy.window().should((win: any) => expect(point(board(win), 'α')).to.exist);
     cy.window().then((win: any) => {
       const b = board(win), a = point(b, 'A'), p = point(b, 'B'), c = point(b, 'α');
@@ -89,7 +89,7 @@ describe('JSXGraph proof tools', () => {
     cy.contains('button', 'Show Solution').click();
     cy.contains('.proof-complete', 'Proof complete', { timeout: 90000 });
     cy.window().should(win => expect(point(board(win), 'C')).to.exist);
-    cy.contains('.geometry-toolbar button', 'Move').click();
+    cy.get('.geometry-toolbar button[aria-label="Move"]').click();
     cy.window().then((win: any) => {
       const b = board(win), a = point(b, 'A'), p = point(b, 'B'), c = point(b, 'C');
       const before = [c.X(), c.Y()];
