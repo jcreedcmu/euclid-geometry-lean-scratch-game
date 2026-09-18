@@ -206,394 +206,102 @@ $$ \operatorname{dist}(A,A)<\operatorname{dist}(A,B). $$
 
 Therefore \(A\) lies inside the circle.
 
-## World 2: Intersecting Circles
-
-The JSXGraph diagram becomes available here. Start with use and circle construction; previous World 1 tools remain available.
+## World 2: Euclid I.1
 
 ### Goal of the world
 
-Develop the vocabulary and constructions needed to prove:
+Develop only the circle infrastructure needed for Euclid's first proposition:
 
-Two intersecting circles with distinct centers have two common points on opposite sides of their centers line.
+```
+A ≠ B → ∃ C, Equilateral A B C
+```
 
-The world introduces the primitive types and predicates:
-
-Line : Type
-
-OnLine      : Point → Line → Prop
-CirclesInter : Circle → Circle → Prop
-SameSide    : Point → Point → Line → Prop
-
-SameSide P Q L means that \(P\) and \(Q\) lie strictly on the same side of \(L\). In particular, neither point lies on \(L\).
-
-The predicate will receive its own level before any axiom uses it.
+Lines, sidedness, and the existence of a second intersection do not belong in
+this proof and are postponed to World 3.
 
 ### Level 1: Use a given circle
 
-#### New item
-
-The tactic:
-
-use
-#### Level statement
-
-theorem level1
-    (A B : Point)
-    (α : Circle)
-    (hAα : CenterCircle A α)
-    (hBα : OnCircle B α) :
-    ∃ β, CenterCircle A β ∧ OnCircle B β := by
-  use α
-  apply ⟨hAα, hBα⟩
-#### Lesson
-
-When the goal asks for the existence of an object already present in the context, provide it with use.
+Introduce `use` with an existence goal whose circle is already in the context.
 
 ### Level 2: Construct a circle
 
-#### New axiom
-
-circle_of_ne :
-  A ≠ B →
-  ∃ α, CenterCircle A α ∧ OnCircle B α
-#### Level statement
-
-theorem level2
-    (A B : Point)
-    (hAB : A ≠ B) :
-    ∃ α, CenterCircle A α ∧ OnCircle B α :=
-  circle_of_ne hAB
-#### Lesson
-
-Two distinct points determine a circle centered at the first and passing through the second.
-
-The level comments should explicitly note that A ≠ B is needed because circles have positive radius.
+Introduce the circle-construction rule from two distinct points. The block
+constructs the circle and names its center and on-circle facts.
 
 ### Level 3: Recognize circle intersection
 
-#### New axiom
+Introduce the reciprocal inside/on-circle criterion. Its block creates a named
+`CirclesInter α β` fact with **Have**; the player then applies that fact.
+The center-inside theorem proved in World 1 is available as a round input.
 
-circlesInter_of_inside_on :
-  OnCircle B α →
-  OnCircle A β →
-  InCircle A α →
-  InCircle B β →
-  CirclesInter α β
-#### Level statement
+### Level 4: Choose a common point
 
-theorem level1
-    (hBα : OnCircle B α)
-    (hAβ : OnCircle A β)
-    (hAin : InCircle A α)
-    (hBin : InCircle B β) :
-    CirclesInter α β :=
-  circlesInter_of_inside_on hBα hAβ hAin hBin
-#### Lesson
+Introduce the rule that intersecting circles have a common point:
 
-If each circle’s center lies inside its own circle while lying on the other circle, then the two circles intersect transversally.
+```
+CirclesInter α β → ∃ C, OnCircle C α ∧ OnCircle C β
+```
 
-This is the configuration used in Euclid I.1.
+The construction block names the point and both on-circle facts. The player
+uses those names to finish the level.
 
-### Level 4: Construct a line through two points
+### Level 5: Radii of one circle are equal
 
-#### New axiom
+Introduce the equal-radii rule. The block records a named distance equality
+with **Have** and accepts the two on-circle facts in either order.
 
-line_of_pts :
-  ∀ A B, ∃ L, OnLine A L ∧ OnLine B L
+### Level 6: Recognize an equilateral triangle
 
-The points do not need to be distinct.
+Introduce the concluding rule for `Equilateral A B C`: the player supplies
 
-#### Level statement
+```
+distance (A, C) = distance (A, B)
+distance (B, C) = distance (B, A)
+```
 
-theorem level2 (A B : Point) :
-    ∃ L, OnLine A L ∧ OnLine B L :=
-  line_of_pts A B
-#### Lesson
+No circle, line, or sidedness fact is involved at this stage.
 
-A line can be constructed through any two specified points.
+### Level 7: Big Boss — Euclid's Proposition I.1
 
-### Level 5: Unpack a constructed object
+Given `A ≠ B`, the player:
 
-#### New item
+1. constructs the circle centered at A through B;
+2. constructs the circle centered at B through A;
+3. uses center-inside and the reciprocal on-circle facts to record that the
+   circles intersect;
+4. chooses a common point C;
+5. records AC = AB and BC = BA by equal radii;
+6. explicitly uses C and concludes that ABC is equilateral.
 
-The tactic:
+The boss introduces no new block or geometric rule.
 
-choose
-#### Level statement
-
-Use the already-known line_of_pts, unpack the resulting line, and then repackage it:
-
-theorem level3 (A B : Point) :
-    ∃ L, OnLine A L ∧ OnLine B L := by
-  choose L hAL hBL using line_of_pts A B
-  use L
-  apply ⟨hAL, hBL⟩
-#### Lesson
-
-Use choose to name an object and the properties supplied by an existential theorem.
-
-### Level 6: The centers line
-
-#### New definition
-
-def CentersLine
-    (L : Line) (α β : Circle) : Prop :=
-  ∃ A B,
-    A ≠ B ∧
-    CenterCircle A α ∧
-    CenterCircle B β ∧
-    OnLine A L ∧
-    OnLine B L
-
-The centers are existentially quantified. They do not appear as arguments of CentersLine.
-
-The condition A ≠ B prevents degeneracy. Concentric circles do not have a distinguished centers line.
-
-#### Level statement
-
-theorem level4
-    (hAB : A ≠ B)
-    (hAα : CenterCircle A α)
-    (hBβ : CenterCircle B β) :
-    ∃ L, CentersLine L α β := by
-  choose L hAL hBL using line_of_pts A B
-  use L
-  apply ⟨A, B, hAB, hAα, hBβ, hAL, hBL⟩
-#### Lesson
-
-Package a familiar geometric configuration into a named predicate.
-
-No new axiom or tactic is introduced.
-
-### Level 7: Same side of a line
-
-#### New predicate
-
-SameSide P Q L
-#### Meaning
-
-SameSide P Q L means:
-
-\(P\) and \(Q\) lie strictly on the same side of \(L\).
-
-The word “strictly” is important: points on \(L\) are not on either side of \(L\).
-
-#### Level statement
-
-The level can simply ask the player to pass along a given same-side fact:
-
-theorem level5
-    (hPQ : SameSide P Q L) :
-    SameSide P Q L :=
-  hPQ
-#### Lesson
-
-Become familiar with the new geometric predicate before using axioms involving it.
-
-### Level 8: Same-side points are off the line
-
-#### New axiom
-
-not_onLine_of_sameSide :
-  SameSide P Q L →
-  ¬ OnLine P L
-
-A symmetric version for \(Q\) can later be derived using symmetry of SameSide.
-
-#### Level statement
-
-theorem level6
-    (hPQ : SameSide P Q L) :
-    ¬ OnLine P L :=
-  not_onLine_of_sameSide hPQ
-#### Lesson
-
-A point lying strictly on one side of a line cannot lie on the line.
-
-### Level 9: Choose a point off a line
-
-#### New axiom
-
-point_off_line :
-  ∀ L, ∃ P, ¬ OnLine P L
-#### Level statement
-
-theorem level7 (L : Line) :
-    ∃ P, ¬ OnLine P L :=
-  point_off_line L
-#### Lesson
-
-Every line has points away from it.
-
-André derives this from more primitive axioms. For the game, it can initially be exposed as a construction rule.
-
-### Level 10: Choose an intersection on a specified side
-
-#### New axiom
-
-intersection_on_same_side :
-  CentersLine L α β →
-  ¬ OnLine P L →
-  CirclesInter α β →
-  ∃ C,
-    OnCircle C α ∧
-    OnCircle C β ∧
-    SameSide C P L
-#### Level statement
-
-The level simply restates the construction rule.
-
-theorem level8
-    (hCenters : CentersLine L α β)
-    (hP : ¬ OnLine P L)
-    (hαβ : CirclesInter α β) :
-    ∃ C,
-      OnCircle C α ∧
-      OnCircle C β ∧
-      SameSide C P L :=
-  intersection_on_same_side hCenters hP hαβ
-#### Lesson
-
-Given a reference point \(P\) off the centers line, choose the circle intersection on the same side as \(P\).
-
-This packages André’s pt_sameside_of_circlesinter.
-
-### Level 11: Opposite sides
-
-#### New definition
-
-def OppositeSides
-    (P Q : Point) (L : Line) : Prop :=
-  ¬ OnLine P L ∧
-  ¬ OnLine Q L ∧
-  ¬ SameSide P Q L
-#### Level statement
-
-The player can unpack a given opposite-side fact:
-
-theorem level9
-    (hPQ : OppositeSides P Q L) :
-    ¬ OnLine P L ∧ ¬ OnLine Q L := by
-  apply ⟨hPQ.1, hPQ.2.1⟩
-#### Lesson
-
-“Opposite sides” includes three pieces of information:
-
-\(P\notin L\);
-\(Q\notin L\);
-\(P,Q\) are not on the same side of \(L\).
-
-No new axiom or tactic is introduced.
-
-### Level 12: Choose a point on the opposite side
-
-#### New axiom
-
-point_on_opposite_side :
-  ¬ OnLine P L →
-  ∃ Q, OppositeSides P Q L
-#### Level statement
-
-theorem level10
-    (hP : ¬ OnLine P L) :
-    ∃ Q, OppositeSides P Q L :=
-  point_on_opposite_side hP
-#### Lesson
-
-Given a point off a line, construct another point strictly on the opposite side.
-
-This corresponds to André’s diffside_of_not_online.
-
-### Level 13: Move within one side
-
-#### New axiom or previously proved sidedness lemma
-
-oppositeSides_of_opposite_sameSide :
-  OppositeSides P Q L →
-  SameSide R Q L →
-  OppositeSides P R L
-#### Level statement
-
-theorem level11
-    (hPQ : OppositeSides P Q L)
-    (hRQ : SameSide R Q L) :
-    OppositeSides P R L :=
-  oppositeSides_of_opposite_sameSide hPQ hRQ
-#### Lesson
-
-If \(P\) is opposite \(Q\), then every point on \(Q\)’s side is also opposite \(P\).
-
-Eventually this can be proved from symmetry and transitivity axioms for SameSide. At this stage it can be exposed as a named sidedness rule.
-
-### Level 14: Big Boss — the two opposite intersections
-
-#### No new material
-
-#### Level statement
-
-theorem intersection_points_opposite
-    (hCenters : CentersLine L α β)
-    (hαβ : CirclesInter α β) :
-    ∃ C D,
-      OnCircle C α ∧
-      OnCircle C β ∧
-      OnCircle D α ∧
-      OnCircle D β ∧
-      OppositeSides C D L := by
-  choose P hP using point_off_line L
-
-  choose C hCα hCβ hCP using
-    intersection_on_same_side hCenters hP hαβ
-
-  have hC : ¬ OnLine C L :=
-    not_onLine_of_sameSide hCP
-
-  choose Q hCQ using
-    point_on_opposite_side hC
-
-  choose D hDα hDβ hDQ using
-    intersection_on_same_side hCenters hCQ.2.1 hαβ
-
-  have hCD : OppositeSides C D L :=
-    oppositeSides_of_opposite_sameSide hCQ hDQ
-
-  use C, D
-  apply ⟨hCα, hCβ, hDα, hDβ, hCD⟩
-#### Mathematical construction
-
-Choose \(P\notin L\).
-Choose the common point \(C\) on \(P\)’s side.
-Since \(C\) and \(P\) are on the same side, \(C\notin L\).
-Choose \(Q\) opposite \(C\).
-Choose the common point \(D\) on \(Q\)’s side.
-Since \(D\) is on \(Q\)’s side and \(Q\) is opposite \(C\), \(D\) is opposite \(C\).
-
-This is André’s diffside_of_circlesinter, expressed using CentersLine and OppositeSides.
-
-## World 3: Euclid I.1
+## World 3: Lines and Sidedness
 
 ### Goal of the world
 
-Given distinct points \(A,B\), construct an equilateral triangle \(ABC\).
+Develop the additional line and sidedness infrastructure needed to distinguish
+the two intersections of a pair of circles. These facts are strictly stronger
+than what Euclid I.1 needs, so they appear only after that proposition.
 
-World 3 initially consists of one Big Boss level:
+### Levels
 
-theorem euclid_I_1
-    (hAB : A ≠ B) :
-    ∃ C, Equilateral A B C
+1. **Construct a line.** Construct a line through two points.
+2. **Unpack a construction.** Introduce `choose` for an existential line.
+3. **The centers line.** Package a line through two distinct circle centers.
+4. **Same side of a line.** Introduce the strict same-side predicate.
+5. **Same-side points are off the line.** Record the resulting off-line fact
+   with **Have**.
+6. **Choose a point off a line.** Introduce the off-line point construction.
+7. **Choose an intersection on one side.** Choose a common point on the side of
+   a specified reference point.
+8. **Opposite sides.** Unpack an opposite-sides fact into two named off-line
+   facts.
+9. **Choose the opposite side.** Construct a point on the opposite side.
+10. **Move within one side.** Transport opposite-sidedness along a same-side
+    fact.
+11. **Big Boss — the two opposite intersections.** Construct the two common
+    points and prove that they lie on opposite sides of the centers line.
 
-For this first simple version:
-
-Equilateral A B C :=
-  dist A C = dist A B ∧
-  dist B C = dist B A
-
-The level proceeds as follows:
-
-Construct the circle centered at \(A\) through \(B\).
-Construct the circle centered at \(B\) through \(A\).
-Use center_inside to prove that the two circles intersect.
-Choose a common point \(C\) from the circle intersection.
-Use equal radii to prove \(AC=AB\).
-Use equal radii to prove \(BC=BA\).
-Conclude that \(ABC\) is equilateral.
+As elsewhere, ordinary geometry-rule blocks create named facts rather than
+closing goals. Object-construction blocks introduce their objects and facts,
+and the player explicitly applies or uses those facts afterward.

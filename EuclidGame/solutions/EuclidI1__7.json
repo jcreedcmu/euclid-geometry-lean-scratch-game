@@ -1,0 +1,352 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "id": "lemma-EuclidI1_7",
+        "x": 61,
+        "y": 61,
+        "fields": {
+          "THEOREM_BLOCK_LABEL": "Prop I.1: Construct an equilateral triangle",
+          "THEOREM_NAME": "EuclidI1_7",
+          "THEOREM_DECLARATION": "[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ C, Equilateral A B C"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "euclid_construct_circle",
+              "id": "B25;,UkI=KOPbUZN4CM/",
+              "fields": {
+                "CIRCLE": "α",
+                "CENTER_FACT": "hAα",
+                "POINT_FACT": "hBα"
+              },
+              "inputs": {
+                "CENTER": {
+                  "block": {
+                    "type": "prop",
+                    "id": "eZhy;;z)7C?jYF~=5KeF",
+                    "fields": {
+                      "PROP_NAME": "A"
+                    }
+                  }
+                },
+                "POINT": {
+                  "block": {
+                    "type": "prop",
+                    "id": "|=L|[XC7L?_G5dzOHJJ;",
+                    "fields": {
+                      "PROP_NAME": "B"
+                    }
+                  }
+                },
+                "NE": {
+                  "block": {
+                    "type": "prop",
+                    "id": "~huv=.Z9Cq;lO3nu9bqc",
+                    "fields": {
+                      "PROP_NAME": "hAB"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "euclid_construct_circle",
+                  "id": "370A1bhT6q+!0c![4Ch2",
+                  "fields": {
+                    "CIRCLE": "β",
+                    "CENTER_FACT": "hBβ",
+                    "POINT_FACT": "hAβ"
+                  },
+                  "inputs": {
+                    "CENTER": {
+                      "block": {
+                        "type": "prop",
+                        "id": "B3)tt{A:Sqf;2_3XhG,W",
+                        "fields": {
+                          "PROP_NAME": "B"
+                        }
+                      }
+                    },
+                    "POINT": {
+                      "block": {
+                        "type": "prop",
+                        "id": "q5]YU]dHOXP08#WDVDo_",
+                        "fields": {
+                          "PROP_NAME": "A"
+                        }
+                      }
+                    },
+                    "NE": {
+                      "block": {
+                        "type": "prop",
+                        "id": "869A%RM@d$?JEG/`i}x7",
+                        "fields": {
+                          "PROP_NAME": "hAB"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "euclid_circle_intersection",
+                      "id": "8M`e,3`%=!GB`l~})X9.",
+                      "fields": {
+                        "FACT": "hαβ"
+                      },
+                      "inputs": {
+                        "CIRCLE1": {
+                          "block": {
+                            "type": "prop",
+                            "id": "y;J/1LCd|Ui6|MS9uxi|",
+                            "fields": {
+                              "PROP_NAME": "α"
+                            }
+                          }
+                        },
+                        "CIRCLE2": {
+                          "block": {
+                            "type": "prop",
+                            "id": "O8t8sP]j-830C.[=RqJf",
+                            "fields": {
+                              "PROP_NAME": "β"
+                            }
+                          }
+                        },
+                        "POINT1": {
+                          "block": {
+                            "type": "prop",
+                            "id": "JK:eCfnTb|?l3j^d9Uf9",
+                            "fields": {
+                              "PROP_NAME": "A"
+                            }
+                          }
+                        },
+                        "POINT1_INSIDE_1": {
+                          "block": {
+                            "type": "euclid_center_inside",
+                            "id": "^BM0@(8~|:e@{*4C?;vk",
+                            "inputs": {
+                              "CENTER_FACT": {
+                                "block": {
+                                  "type": "prop",
+                                  "id": "rW?!qh}De:}bpj{|rx,u",
+                                  "fields": {
+                                    "PROP_NAME": "hAα"
+                                  }
+                                }
+                              },
+                              "ON_CIRCLE_FACT": {
+                                "block": {
+                                  "type": "prop",
+                                  "id": "center-inside-on-alpha",
+                                  "fields": {
+                                    "PROP_NAME": "hBα"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "POINT1_ON_2": {
+                          "block": {
+                            "type": "prop",
+                            "id": "IcIkU2IYi}T+G#Mzo0lL",
+                            "fields": {
+                              "PROP_NAME": "hAβ"
+                            }
+                          }
+                        },
+                        "POINT2": {
+                          "block": {
+                            "type": "prop",
+                            "id": "C3hlYu9e0l9`ZwQFotnD",
+                            "fields": {
+                              "PROP_NAME": "B"
+                            }
+                          }
+                        },
+                        "POINT2_INSIDE_2": {
+                          "block": {
+                            "type": "euclid_center_inside",
+                            "id": "[D%,jknMck#Yq^PYA$(,",
+                            "inputs": {
+                              "CENTER_FACT": {
+                                "block": {
+                                  "type": "prop",
+                                  "id": "Wjeg+JvQ!trFIZd8E!7R",
+                                  "fields": {
+                                    "PROP_NAME": "hBβ"
+                                  }
+                                }
+                              },
+                              "ON_CIRCLE_FACT": {
+                                "block": {
+                                  "type": "prop",
+                                  "id": "center-inside-on-beta",
+                                  "fields": {
+                                    "PROP_NAME": "hAβ"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "POINT2_ON_1": {
+                          "block": {
+                            "type": "prop",
+                            "id": "9e8A{QU:H.HgTBj3Bx6v",
+                            "fields": {
+                              "PROP_NAME": "hBα"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "euclid_choose_triangle_vertex",
+                          "id": "r@!EKgz(V?U4V-EZTIHf",
+                          "fields": {
+                            "POINT": "C",
+                            "ON1": "hCα",
+                            "ON2": "hCβ"
+                          },
+                          "inputs": {
+                            "INTER": {
+                              "block": {
+                                "type": "prop",
+                                "id": "`eXC(3DGKuhSUPUE/rb[",
+                                "fields": {
+                                  "PROP_NAME": "hαβ"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_use",
+                              "id": "tutorial-toolbox-use",
+                              "extraState": {
+                                "argCount": 0
+                              },
+                              "inputs": {
+                                "ARG": {
+                                  "block": {
+                                    "type": "prop",
+                                    "id": "Rm4fBJEcnz.[lPNm{=D3",
+                                    "fields": {
+                                      "PROP_NAME": "C"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "euclid_equal_radii",
+                                  "id": "~;uU2cOmUoPJ~CLv(x@R",
+                                  "fields": {
+                                    "FACT": "hACAB",
+                                    "LEFT": "distance {A, C}ᵤ",
+                                    "RIGHT": "distance {A, B}ᵤ"
+                                  },
+                                  "inputs": {
+                                    "CENTER_FACT": {
+                                      "block": {
+                                        "type": "prop",
+                                        "id": ",v}z?m4Z7diD$2w2rNd-",
+                                        "fields": {
+                                          "PROP_NAME": "hAα"
+                                        }
+                                      }
+                                    },
+                                    "POINT1_FACT": {
+                                      "block": {
+                                        "type": "prop",
+                                        "id": "#L7_KPD8+rp6qnjD1RfP",
+                                        "fields": {
+                                          "PROP_NAME": "hCα"
+                                        }
+                                      }
+                                    },
+                                    "POINT2_FACT": {
+                                      "block": {
+                                        "type": "prop",
+                                        "id": "O|l$*9R}ua;QeBEZI(t(",
+                                        "fields": {
+                                          "PROP_NAME": "hBα"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "euclid_equal_radii",
+                                      "id": "2*;^ElyKd$^4a(g(mb]S",
+                                      "fields": {
+                                        "FACT": "hBCBA",
+                                        "LEFT": "distance {B, C}ᵤ",
+                                        "RIGHT": "distance {B, A}ᵤ"
+                                      },
+                                      "inputs": {
+                                        "CENTER_FACT": {
+                                          "block": {
+                                            "type": "prop",
+                                            "id": "AfgY/d$^-b(tSE#f@P7Z",
+                                            "fields": {
+                                              "PROP_NAME": "hBβ"
+                                            }
+                                          }
+                                        },
+                                        "POINT1_FACT": {
+                                          "block": {
+                                            "type": "prop",
+                                            "id": "go6J4EbVNlj[30aeBTtA",
+                                            "fields": {
+                                              "PROP_NAME": "hCβ"
+                                            }
+                                          }
+                                        },
+                                        "POINT2_FACT": {
+                                          "block": {
+                                            "type": "prop",
+                                            "id": "Rxah[pNgn{om]Z_-Xgzx",
+                                            "fields": {
+                                              "PROP_NAME": "hAβ"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "euclid_finish_equilateral",
+                                          "id": "k`dq{ShZ[+]Fb.yR-=Si",
+                                          "fields": {
+                                            "POINT_A": "A",
+                                            "POINT_B": "B",
+                                            "POINT_C": "C",
+                                            "RADIUS1": "hACAB",
+                                            "RADIUS2": "hBCBA"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

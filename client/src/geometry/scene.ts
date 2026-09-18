@@ -19,22 +19,29 @@ export function levelSeed(world: string, level: number): SceneNode[] {
   const ab = [point('A', -2, 0), point('B', 2, 0)];
   const baseline = [point('$left', -2, 0, true), point('$right', 2, 0, true), line('L', '$left', '$right')];
   const pair = [...baseline, circle('α', '$left', '$right'), circle('β', '$right', '$left')];
-  if (world === 'EuclidI1') return ab;
   if (world === 'CenterInside') return [];
-  if (world === 'IntersectingCircles') {
+  if (world === 'EuclidI1') {
     switch (level) {
       case 1: return [...ab, circle('α', 'A', 'B')];
       case 2: return ab;
       case 3: return [...ab, circle('α', 'A', 'B'), circle('β', 'B', 'A')];
-      case 4: case 5: return ab;
-      case 6: return [...ab, point('$aRadius', -2, 3, true), point('$bRadius', 2, 3, true), circle('α', 'A', '$aRadius'), circle('β', 'B', '$bRadius')];
-      case 7: case 8: return [...baseline, point('P', -1, 2), { name: 'Q', kind: 'side', parents: ['L', 'P'], opposite: false }];
-      case 9: return baseline;
-      case 10: return [...pair, point('P', 0, 2)];
-      case 11: return [...baseline, point('P', -1, 2), { name: 'Q', kind: 'side', parents: ['L', 'P'], opposite: true }];
-      case 12: return [...baseline, point('P', -1, 2)];
-      case 13: return [...baseline, point('P', -1, 2), { name: 'Q', kind: 'side', parents: ['L', 'P'], opposite: true }, { name: 'R', kind: 'side', parents: ['L', 'Q'], opposite: false }];
-      case 14: return pair;
+      case 4: return pair;
+      case 5: return [...ab, point('C', 0, 2), circle('α', 'A', 'B')];
+      case 6: return [...ab, point('C', 0, 2)];
+      case 7: return ab;
+    }
+  }
+  if (world === 'Sidedness') {
+    switch (level) {
+      case 1: case 2: return ab;
+      case 3: return [...ab, point('$aRadius', -2, 3, true), point('$bRadius', 2, 3, true), circle('α', 'A', '$aRadius'), circle('β', 'B', '$bRadius')];
+      case 4: case 5: return [...baseline, point('P', -1, 2), { name: 'Q', kind: 'side', parents: ['L', 'P'], opposite: false }];
+      case 6: return baseline;
+      case 7: return [...pair, point('P', 0, 2)];
+      case 8: return [...baseline, point('P', -1, 2), { name: 'Q', kind: 'side', parents: ['L', 'P'], opposite: true }];
+      case 9: return [...baseline, point('P', -1, 2)];
+      case 10: return [...baseline, point('P', -1, 2), { name: 'Q', kind: 'side', parents: ['L', 'P'], opposite: true }, { name: 'R', kind: 'side', parents: ['L', 'Q'], opposite: false }];
+      case 11: return pair;
     }
   }
   return [];

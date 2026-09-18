@@ -217,10 +217,15 @@ const centerInsideUnlocks = [
   'euclid_inside_dist',
   'euclid_radius_pos',
 ] as const;
-const intersectingCirclesUnlocks = [
+const euclidI1Unlocks = [
   'tactic_use',
   'euclid_construct_circle',
-  'euclid_intersection_rule',
+  'euclid_circle_intersection',
+  'euclid_choose_triangle_vertex',
+  'euclid_equal_radii',
+  'euclid_finish_equilateral',
+] as const;
+const sidednessUnlocks = [
   'euclid_construct_line',
   'tactic_choose',
   'euclid_centers_line',
@@ -244,30 +249,25 @@ function permissionsForBlocks(blocks: readonly string[], choose = false): LevelP
     ...(choose ? [{ t: 'allowAffordance' as const, affordance: 'choose' as const }] : []),
   ];
 }
-const euclidBossPermissions: LevelPermission[] = [
-  { t: 'allowTactic', tacticName: 'euclid_construct_circle' },
-  { t: 'allowTactic', tacticName: 'euclid_center_inside' },
-  { t: 'allowTactic', tacticName: 'euclid_circle_intersection' },
-  { t: 'allowTactic', tacticName: 'euclid_choose_triangle_vertex' },
-  { t: 'allowTactic', tacticName: 'euclid_equal_radii' },
-  { t: 'allowTactic', tacticName: 'euclid_finish_equilateral' },
-  { t: 'allowTactic', tacticName: 'tactic_use' },
-  { t: 'allowAffordance', affordance: 'use' },
-  { t: 'allowAffordance', affordance: 'apply' },
-];
-
 function curriculumPermissions(worldId: string, levelNumber: number): LevelPermission[] {
-  if (worldId === 'EuclidI1') return euclidBossPermissions;
   if (worldId === 'CenterInside') {
     // Level 4 introduces calc to chain the distance facts. The boss adds nothing.
     const unlockedCount = Math.min(levelNumber, centerInsideUnlocks.length);
     return permissionsForBlocks(centerInsideUnlocks.slice(0, unlockedCount));
   }
-  if (worldId === 'IntersectingCircles') {
-    const worldUnlockCount = Math.min(levelNumber, intersectingCirclesUnlocks.length);
+  if (worldId === 'EuclidI1') {
+    const worldUnlockCount = Math.min(levelNumber, euclidI1Unlocks.length);
     return permissionsForBlocks(
-      [...centerInsideUnlocks, ...intersectingCirclesUnlocks.slice(0, worldUnlockCount)],
-      levelNumber >= 5,
+      [...centerInsideUnlocks, 'euclid_center_inside', ...euclidI1Unlocks.slice(0, worldUnlockCount)],
+      levelNumber >= 4,
+    );
+  }
+  if (worldId === 'Sidedness') {
+    const worldUnlockCount = Math.min(levelNumber, sidednessUnlocks.length);
+    return permissionsForBlocks(
+      [...centerInsideUnlocks, 'euclid_center_inside', ...euclidI1Unlocks,
+        ...sidednessUnlocks.slice(0, worldUnlockCount)],
+      levelNumber >= 2,
     );
   }
   return useOnlyPermissions;
@@ -277,7 +277,7 @@ for (const [path, data] of Object.entries(jsonLevelModules)) {
   if (!match || !data) continue;
   const worldId = match[1];
   const levelIdx = parseInt(match[2], 10);
-  const displayOverride = worldId === 'EuclidI1' && levelIdx === 1
+  const displayOverride = worldId === 'EuclidI1' && levelIdx === 7
     ? {
         theoremBlockLabel: 'Prop I.1: Construct an equilateral triangle',
         theoremDisplay: '',
@@ -343,21 +343,28 @@ const centerInsideFallback: LevelDefinition[] = [
   authoredLevel('CenterInside', 7, 'Big Boss: The center is inside', '[IncidenceGeometry] (A B : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) : InCircle A α', '(A B : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α)', 'InCircle A α', 'Combine the rules from this world; no new material is introduced.'),
 ];
 
-const intersectingCirclesFallback: LevelDefinition[] = [
-  authoredLevel('IntersectingCircles', 1, 'Use a given circle', '[IncidenceGeometry] (A B : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) : ∃ β, CenterCircle A β ∧ OnCircle B β', '(A B : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α)', '∃ β, CenterCircle A β ∧ OnCircle B β', 'When the requested circle is already in the context, choose it with `use`.'),
-  authoredLevel('IntersectingCircles', 2, 'Construct a circle', '[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ α, CenterCircle A α ∧ OnCircle B α', '(A B : Point)', '(hAB : A ≠ B)', '∃ α, CenterCircle A α ∧ OnCircle B α', 'Two distinct points determine a genuine circle.'),
-  authoredLevel('IntersectingCircles', 3, 'Recognize circle intersection', '[IncidenceGeometry] (A B : Point) (α β : Circle) (hBα : OnCircle B α) (hAβ : OnCircle A β) (hAin : InCircle A α) (hBin : InCircle B β) : CirclesInter α β', '(A B : Point) (α β : Circle)', '(hBα : OnCircle B α) (hAβ : OnCircle A β) (hAin : InCircle A α) (hBin : InCircle B β)', 'CirclesInter α β', 'Reciprocal inside/on-circle witnesses show that circles intersect.'),
-  authoredLevel('IntersectingCircles', 4, 'Construct a line', '[IncidenceGeometry] (A B : Point) : ∃ L, OnLine A L ∧ OnLine B L', '(A B : Point)', '', '∃ L, OnLine A L ∧ OnLine B L', 'Construct a line through two points.'),
-  authoredLevel('IntersectingCircles', 5, 'Unpack a construction', '[IncidenceGeometry] (A B : Point) : ∃ L, OnLine A L ∧ OnLine B L', '(A B : Point)', '', '∃ L, OnLine A L ∧ OnLine B L', 'Use `choose` to unpack an existential construction.'),
-  authoredLevel('IntersectingCircles', 6, 'The centers line', '[IncidenceGeometry] (A B : Point) (α β : Circle) (hAB : A ≠ B) (hAα : CenterCircle A α) (hBβ : CenterCircle B β) : ∃ L, CentersLine L α β', '(A B : Point) (α β : Circle)', '(hAB : A ≠ B) (hAα : CenterCircle A α) (hBβ : CenterCircle B β)', '∃ L, CentersLine L α β', 'Package the line through the distinct centers.'),
-  authoredLevel('IntersectingCircles', 7, 'Same side of a line', '[IncidenceGeometry] (P Q : Point) (L : Line) (hPQ : SameSide P Q L) : SameSide P Q L', '(P Q : Point) (L : Line)', '(hPQ : SameSide P Q L)', 'SameSide P Q L', 'SameSide is strict: neither point lies on the line.'),
-  authoredLevel('IntersectingCircles', 8, 'Same-side points are off the line', '[IncidenceGeometry] (P Q : Point) (L : Line) (hPQ : SameSide P Q L) : ¬OnLine P L', '(P Q : Point) (L : Line)', '(hPQ : SameSide P Q L)', '¬OnLine P L', 'A strictly same-side point cannot lie on the line.'),
-  authoredLevel('IntersectingCircles', 9, 'Choose a point off a line', '[IncidenceGeometry] (L : Line) : ∃ P, ¬OnLine P L', '(L : Line)', '', '∃ P, ¬OnLine P L', 'Every line has a point away from it.'),
-  authoredLevel('IntersectingCircles', 10, 'Choose an intersection on one side', '[IncidenceGeometry] (P : Point) (L : Line) (α β : Circle) (hCenters : CentersLine L α β) (hP : ¬OnLine P L) (hαβ : CirclesInter α β) : ∃ C, OnCircle C α ∧ OnCircle C β ∧ SameSide C P L', '(P : Point) (L : Line) (α β : Circle)', '(hCenters : CentersLine L α β) (hP : ¬OnLine P L) (hαβ : CirclesInter α β)', '∃ C, OnCircle C α ∧ OnCircle C β ∧ SameSide C P L', 'Choose the common point on a specified side.'),
-  authoredLevel('IntersectingCircles', 11, 'Opposite sides', '[IncidenceGeometry] (P Q : Point) (L : Line) (hPQ : OppositeSides P Q L) : ¬OnLine P L ∧ ¬OnLine Q L', '(P Q : Point) (L : Line)', '(hPQ : OppositeSides P Q L)', '¬OnLine P L ∧ ¬OnLine Q L', 'Unpack the strict opposite-side relation.'),
-  authoredLevel('IntersectingCircles', 12, 'Choose the opposite side', '[IncidenceGeometry] (P : Point) (L : Line) (hP : ¬OnLine P L) : ∃ Q, OppositeSides P Q L', '(P : Point) (L : Line)', '(hP : ¬OnLine P L)', '∃ Q, OppositeSides P Q L', 'Construct a point strictly on the opposite side.'),
-  authoredLevel('IntersectingCircles', 13, 'Move within one side', '[IncidenceGeometry] (P Q R : Point) (L : Line) (hPQ : OppositeSides P Q L) (hRQ : SameSide R Q L) : OppositeSides P R L', '(P Q R : Point) (L : Line)', '(hPQ : OppositeSides P Q L) (hRQ : SameSide R Q L)', 'OppositeSides P R L', 'Move the second point within its side.'),
-  authoredLevel('IntersectingCircles', 14, 'Big Boss: The two opposite intersections', '[IncidenceGeometry] (L : Line) (α β : Circle) (hCenters : CentersLine L α β) (hαβ : CirclesInter α β) : ∃ C D, OnCircle C α ∧ OnCircle C β ∧ OnCircle D α ∧ OnCircle D β ∧ OppositeSides C D L', '(L : Line) (α β : Circle)', '(hCenters : CentersLine L α β) (hαβ : CirclesInter α β)', '∃ C D, OnCircle C α ∧ OnCircle C β ∧ OnCircle D α ∧ OnCircle D β ∧ OppositeSides C D L', 'Combine the world’s constructions to choose opposite common points.'),
+const euclidI1Fallback: LevelDefinition[] = [
+  authoredLevel('EuclidI1', 1, 'Use a given circle', '[IncidenceGeometry] (A B : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) : ∃ β, CenterCircle A β ∧ OnCircle B β', '(A B : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α)', '∃ β, CenterCircle A β ∧ OnCircle B β', 'Choose a circle already in the context.'),
+  authoredLevel('EuclidI1', 2, 'Construct a circle', '[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ α, CenterCircle A α ∧ OnCircle B α', '(A B : Point)', '(hAB : A ≠ B)', '∃ α, CenterCircle A α ∧ OnCircle B α', 'Construct a genuine circle from distinct points.'),
+  authoredLevel('EuclidI1', 3, 'Recognize circle intersection', '[IncidenceGeometry] (A B : Point) (α β : Circle) (hBα : OnCircle B α) (hAβ : OnCircle A β) (hAin : InCircle A α) (hBin : InCircle B β) : CirclesInter α β', '(A B : Point) (α β : Circle)', '(hBα : OnCircle B α) (hAβ : OnCircle A β) (hAin : InCircle A α) (hBin : InCircle B β)', 'CirclesInter α β', 'Recognize intersection from reciprocal inside/on-circle witnesses.'),
+  authoredLevel('EuclidI1', 4, 'Choose a common point', '[IncidenceGeometry] (α β : Circle) (hαβ : CirclesInter α β) : ∃ C, OnCircle C α ∧ OnCircle C β', '(α β : Circle)', '(hαβ : CirclesInter α β)', '∃ C, OnCircle C α ∧ OnCircle C β', 'Choose a common point of intersecting circles.'),
+  authoredLevel('EuclidI1', 5, 'Radii of one circle are equal', '[IncidenceGeometry] (A B C : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) (hCα : OnCircle C α) : distance {A, C}ᵤ = distance {A, B}ᵤ', '(A B C : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α) (hCα : OnCircle C α)', 'distance {A, C}ᵤ = distance {A, B}ᵤ', 'Two radii of one circle are equal.'),
+  authoredLevel('EuclidI1', 6, 'Recognize an equilateral triangle', '[IncidenceGeometry] (A B C : Point) (hACAB : distance {A, C}ᵤ = distance {A, B}ᵤ) (hBCBA : distance {B, C}ᵤ = distance {B, A}ᵤ) : Equilateral A B C', '(A B C : Point)', '(hACAB : distance {A, C}ᵤ = distance {A, B}ᵤ) (hBCBA : distance {B, C}ᵤ = distance {B, A}ᵤ)', 'Equilateral A B C', 'Recognize the two equal-side facts defining an equilateral triangle.'),
+  authoredLevel('EuclidI1', 7, "Big Boss: Euclid's Proposition I.1", '[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ C, Equilateral A B C', '(A B : Point)', '(hAB : A ≠ B)', '∃ C, Equilateral A B C', 'Combine the circle rules to construct an equilateral triangle.'),
+];
+
+const sidednessFallback: LevelDefinition[] = [
+  authoredLevel('Sidedness', 1, 'Construct a line', '[IncidenceGeometry] (A B : Point) : ∃ L, OnLine A L ∧ OnLine B L', '(A B : Point)', '', '∃ L, OnLine A L ∧ OnLine B L', 'Construct a line through two points.'),
+  authoredLevel('Sidedness', 2, 'Unpack a construction', '[IncidenceGeometry] (A B : Point) : ∃ L, OnLine A L ∧ OnLine B L', '(A B : Point)', '', '∃ L, OnLine A L ∧ OnLine B L', 'Use `choose` to unpack an existential construction.'),
+  authoredLevel('Sidedness', 3, 'The centers line', '[IncidenceGeometry] (A B : Point) (α β : Circle) (hAB : A ≠ B) (hAα : CenterCircle A α) (hBβ : CenterCircle B β) : ∃ L, CentersLine L α β', '(A B : Point) (α β : Circle)', '(hAB : A ≠ B) (hAα : CenterCircle A α) (hBβ : CenterCircle B β)', '∃ L, CentersLine L α β', 'Package the line through the distinct centers.'),
+  authoredLevel('Sidedness', 4, 'Same side of a line', '[IncidenceGeometry] (P Q : Point) (L : Line) (hPQ : SameSide P Q L) : SameSide P Q L', '(P Q : Point) (L : Line)', '(hPQ : SameSide P Q L)', 'SameSide P Q L', 'Introduce strict same-sidedness.'),
+  authoredLevel('Sidedness', 5, 'Same-side points are off the line', '[IncidenceGeometry] (P Q : Point) (L : Line) (hPQ : SameSide P Q L) : ¬OnLine P L', '(P Q : Point) (L : Line)', '(hPQ : SameSide P Q L)', '¬OnLine P L', 'A strictly same-side point is off the line.'),
+  authoredLevel('Sidedness', 6, 'Choose a point off a line', '[IncidenceGeometry] (L : Line) : ∃ P, ¬OnLine P L', '(L : Line)', '', '∃ P, ¬OnLine P L', 'Choose a point away from a line.'),
+  authoredLevel('Sidedness', 7, 'Choose an intersection on one side', '[IncidenceGeometry] (P : Point) (L : Line) (α β : Circle) (hCenters : CentersLine L α β) (hP : ¬OnLine P L) (hαβ : CirclesInter α β) : ∃ C, OnCircle C α ∧ OnCircle C β ∧ SameSide C P L', '(P : Point) (L : Line) (α β : Circle)', '(hCenters : CentersLine L α β) (hP : ¬OnLine P L) (hαβ : CirclesInter α β)', '∃ C, OnCircle C α ∧ OnCircle C β ∧ SameSide C P L', 'Choose the common point on a specified side.'),
+  authoredLevel('Sidedness', 8, 'Opposite sides', '[IncidenceGeometry] (P Q : Point) (L : Line) (hPQ : OppositeSides P Q L) : ¬OnLine P L ∧ ¬OnLine Q L', '(P Q : Point) (L : Line)', '(hPQ : OppositeSides P Q L)', '¬OnLine P L ∧ ¬OnLine Q L', 'Unpack the strict opposite-side relation.'),
+  authoredLevel('Sidedness', 9, 'Choose the opposite side', '[IncidenceGeometry] (P : Point) (L : Line) (hP : ¬OnLine P L) : ∃ Q, OppositeSides P Q L', '(P : Point) (L : Line)', '(hP : ¬OnLine P L)', '∃ Q, OppositeSides P Q L', 'Construct a point on the opposite side.'),
+  authoredLevel('Sidedness', 10, 'Move within one side', '[IncidenceGeometry] (P Q R : Point) (L : Line) (hPQ : OppositeSides P Q L) (hRQ : SameSide R Q L) : OppositeSides P R L', '(P Q R : Point) (L : Line)', '(hPQ : OppositeSides P Q L) (hRQ : SameSide R Q L)', 'OppositeSides P R L', 'Preserve opposite-sidedness within a side.'),
+  authoredLevel('Sidedness', 11, 'Big Boss: The two opposite intersections', '[IncidenceGeometry] (L : Line) (α β : Circle) (hCenters : CentersLine L α β) (hαβ : CirclesInter α β) : ∃ C D, OnCircle C α ∧ OnCircle C β ∧ OnCircle D α ∧ OnCircle D β ∧ OppositeSides C D L', '(L : Line) (α β : Circle)', '(hCenters : CentersLine L α β) (hαβ : CirclesInter α β)', '∃ C D, OnCircle C α ∧ OnCircle C β ∧ OnCircle D α ∧ OnCircle D β ∧ OppositeSides C D L', 'Construct the two common points on opposite sides.'),
 ];
 
 // ── World list ─────────────────────────────────────────────────────
@@ -373,18 +380,16 @@ const redesignedWorlds: World[] = [
     dependsOn: [],
   },
   {
-    id: 'IntersectingCircles',
-    name: 'Intersecting Circles',
-    levels: levelsFor('IntersectingCircles').length
-      ? levelsFor('IntersectingCircles')
-      : intersectingCirclesFallback,
+    id: 'EuclidI1',
+    name: 'Euclid I.1',
+    levels: levelsFor('EuclidI1').length ? levelsFor('EuclidI1') : euclidI1Fallback,
     dependsOn: ['CenterInside'],
   },
   {
-    id: 'EuclidI1',
-    name: 'Euclid I.1',
-    levels: levelsFor('EuclidI1'),
-    dependsOn: ['IntersectingCircles'],
+    id: 'Sidedness',
+    name: 'Lines and Sidedness',
+    levels: levelsFor('Sidedness').length ? levelsFor('Sidedness') : sidednessFallback,
+    dependsOn: ['EuclidI1'],
   },
 ];
 

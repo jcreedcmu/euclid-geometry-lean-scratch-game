@@ -2,7 +2,7 @@ describe('JSXGraph proof tools', () => {
   const board = (win: any) => Object.values(win.JXG.boards)[0] as any;
   const point = (b: any, name: string) => b.objectsList.find((o: any) => o.name === name);
   it('moves point labels independently, limits their distance, and follows the point', () => {
-    cy.visit('/#IntersectingCircles/1');
+    cy.visit('/#EuclidI1/1');
     cy.get('.modal-close').click();
     cy.get('.geometry-toolbar button[aria-label="Circle"]', { timeout: 90000 }).should('be.enabled');
     cy.window().then((win: any) => {
@@ -22,7 +22,7 @@ describe('JSXGraph proof tools', () => {
     });
   });
   it('gates the circle tool, selects its inputs, and creates a populated Blockly block', () => {
-    cy.visit('/#IntersectingCircles/1');
+    cy.visit('/#EuclidI1/1');
     cy.get('.modal-close').click();
     cy.get('.geometry-toolbar button[aria-label="Circle"]', { timeout: 90000 }).should('be.enabled').click();
     cy.window().then(win => point(board(win), 'A').triggerEventHandlers(['down'], []));
@@ -60,7 +60,7 @@ describe('JSXGraph proof tools', () => {
     });
   });
   it('offers the line tool only after the line construction unlocks', () => {
-    cy.visit('/#IntersectingCircles/3');
+    cy.visit('/#Sidedness/0');
     cy.get('.modal-close').click();
     cy.contains('.geometry-toolbar button', 'Line', { timeout: 90000 }).should('be.enabled').click();
     cy.window().then(win => point(board(win), 'A').triggerEventHandlers(['down'], []));
@@ -83,7 +83,7 @@ describe('JSXGraph proof tools', () => {
     });
   });
   it('retains the completed triangle and recomputes its intersection when a parent moves', () => {
-    cy.visit('/#EuclidI1/0');
+    cy.visit('/#EuclidI1/6');
     cy.get('.modal-close').click();
     cy.contains('.proof-incomplete', 'Proof incomplete', { timeout: 90000 });
     cy.contains('button', 'Show Solution').click();

@@ -35,7 +35,7 @@ describe('authored Euclid solutions', () => {
   });
 
   test('the Euclid I.1 boss solution deserializes in Blockly', () => {
-    const solutionPath = path.resolve(process.cwd(), 'EuclidGame/solutions/EuclidI1__1.json');
+    const solutionPath = path.resolve(process.cwd(), 'EuclidGame/solutions/EuclidI1__7.json');
     const savedState = JSON.parse(fs.readFileSync(solutionPath, 'utf8'));
     // A headless Workspace cannot instantiate the SVG-only outer lemma block,
     // so exercise the exact proof chain that App.graftSolutionBody inserts.

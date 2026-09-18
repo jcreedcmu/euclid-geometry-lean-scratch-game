@@ -4,12 +4,12 @@
     "blocks": [
       {
         "type": "lemma",
-        "id": "lemma-IntersectingCircles_2",
+        "id": "lemma-EuclidI1_2",
         "x": 61,
         "y": 61,
         "fields": {
-          "THEOREM_BLOCK_LABEL": "theorem IntersectingCircles_2",
-          "THEOREM_NAME": "IntersectingCircles_2",
+          "THEOREM_BLOCK_LABEL": "theorem EuclidI1_2",
+          "THEOREM_NAME": "EuclidI1_2",
           "THEOREM_DECLARATION": "[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) :\n    ∃ α, CenterCircle A α ∧ OnCircle B α"
         },
         "inputs": {

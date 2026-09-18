@@ -7,13 +7,13 @@ describe('Distance before constructions', () => {
     cy.contains('Euclidean construction').should('not.exist');
     cy.contains('button', 'Show Solution').click();
     cy.contains('.proof-complete', 'Proof complete', { timeout: 90000 });
-    cy.visit('/#IntersectingCircles/0');
+    cy.visit('/#EuclidI1/0');
     cy.get('.modal-close').click();
     cy.contains('Use a given circle');
     cy.contains('Euclidean construction', { timeout: 90000 });
     cy.contains('button', 'Show Solution').click();
     cy.contains('.proof-complete', 'Proof complete', { timeout: 90000 });
-    cy.visit('/#IntersectingCircles/1');
+    cy.visit('/#EuclidI1/1');
     cy.get('.modal-close').click();
     cy.contains('Construct a circle');
     cy.contains('Euclidean construction', { timeout: 90000 });
