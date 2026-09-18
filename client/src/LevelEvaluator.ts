@@ -131,7 +131,7 @@ export interface GeometryObject {
 export interface GeometryRelation {
   hypId: string;
   hypName: string;
-  kind: 'Between' | 'OppSide' | 'SameSide' | 'OnLine' | 'OnCircle' | 'InCircle' | 'CenterCircle' | 'CirclesInter';
+  kind: 'Between' | 'OppSide' | 'SameSide' | 'OnLine' | 'OnCircle' | 'InCircle' | 'CenterCircle' | 'CirclesInter' | 'Distinct' | 'CentersLine' | 'OffLine';
   args: string[];
 }
 

@@ -13,7 +13,7 @@ import { leanSession } from './LeanSession';
 import { LevelEvaluator, type EvaluationResult } from './LevelEvaluator';
 import { resolveProofStatuses, isGoalStateDiagnostic, locateDiagnostic, pillForPosition } from './proofStatusResolve';
 import type { Pill } from './proofStatusResolve';
-import type { ContributionDiagnostic, GoalInfo } from './LevelEvaluator';
+import type { ContributionDiagnostic, GoalInfo, GeometryState } from './LevelEvaluator';
 import { resolveMarkerLocation, type MarkerLocation } from './markerResolve';
 
 // A unified goal selection: either one of the unsolved-goal leaves (a
@@ -96,6 +96,8 @@ function App() {
   // fetched alongside it so pill/conv goals split hyps into OBJECTS/ASSUMPTIONS
   // just like leaf goals. Leaf goals read from `evaluation.goalInfoMap` instead.
   const [pillGoalInfo, setPillGoalInfo] = useState<GoalInfo | undefined>(undefined);
+  const [pillGeometry, setPillGeometry] = useState<GeometryState | undefined>(undefined);
+  const [completedGeometry, setCompletedGeometry] = useState<GeometryState | undefined>(undefined);
   const [leafPills, setLeafPills] = useState<(Pill | null)[]>([]);
   const markerSeqRef = useRef(0);
   // Mirror the current selection/mapping so runEvaluation (empty deps) can read
@@ -149,8 +151,22 @@ function App() {
     blocklyRef.current?.clearProofStatuses();
 
     let result: EvaluationResult | null = null;
+    let finishedScene: GeometryState | undefined;
     try {
       result = await evaluator.evaluate(contribution);
+      if (result?.complete) {
+        // The final successful tactic has a context even though there are no
+        // remaining goals. Query it to keep the completed construction visible.
+        const positions = [...sourceInfo].reverse().filter(s => !s.id.includes('::'));
+        for (const s of positions) {
+          const goals = await evaluator.goalsAtContributionPosition({ line: s.startLineCol[0], character: s.startLineCol[1] });
+          const goal = goals?.goals[0];
+          if (goal) {
+            finishedScene = await evaluator.geometryStateForGoal(goal) ?? undefined;
+            if (finishedScene) break;
+          }
+        }
+      }
     } catch (err) {
       console.error('[App] evaluate threw:', err);
     }
@@ -163,6 +179,7 @@ function App() {
 
     setEvaluating(false);
     setEvaluation(result);
+    setCompletedGeometry(finishedScene);
 
     // The pill the user had selected, by stable (blockId, target) identity, so
     // we can keep it selected across edits rather than snapping to the main goal.
@@ -511,6 +528,7 @@ function App() {
   // fetches the conv `enter` targets for the draggable subexpression view.
   function queryPillGoalAt(location: MarkerLocation, isConv: boolean, seedView?: ContentView) {
     const seq = ++markerSeqRef.current;
+    setPillPending(true);
     if (seedView) {
       setPillGoals(seedView.goals);
       setPillGoalInfo(seedView.info);
@@ -528,21 +546,25 @@ function App() {
         // only when the pill is on a conv block, the conv drag targets — in
         // parallel. Ordinary pills skip the (heavy) getConvTargets RPC entirely,
         // which keeps switching between pills fast.
-        const [info, convTargets] = g
+        const [info, convTargets, geometry] = g
           ? await Promise.all([
             ev.goalInfoForGoal(g),
             isConv ? ev.convTargetsForGoal(g) : Promise.resolve(undefined),
+            ev.geometryStateForGoal(g),
           ])
-          : [null, undefined];
+          : [null, undefined, undefined];
         if (markerSeqRef.current !== seq) return;
         // Commit all user-visible state together. React batches these into one
         // render (React 19 + createRoot batches inside async callbacks), so the
         // new goal appears fully formed — hyps split and conv view included —
         // in a single swap with no intermediate frame.
         setPillGoals(goals);
+        setPillPending(false);
         setPillGoalInfo(info ?? undefined);
+        setPillGeometry(geometry ?? undefined);
         setPillConvTargets(isConv ? (convTargets ?? new Map<string, string[]>()) : undefined);
       } catch (err) {
+        if (markerSeqRef.current === seq) setPillPending(false);
         console.error('[marker] goal query failed', err);
       }
     })();
@@ -704,7 +726,7 @@ function App() {
   const goalInfoMap = evaluation?.goalInfoMap ?? new Map();
   const selectedGeometry = selection?.kind === 'leaf'
     ? evaluation?.geometryStateMap.get(evaluation.leafGoals[selection.index]?.goal.mvarId)
-    : undefined;
+    : selection?.kind === 'pill' ? pillGeometry : evaluation?.complete ? completedGeometry : undefined;
   const diagnostics = evaluation?.diagnostics ?? [];
 
   return <div className="app-root">
@@ -811,7 +833,11 @@ function App() {
           </div>
         ) : (
           <>
-            <GeometryDiagram state={selectedGeometry} />
+            <GeometryDiagram key={`${nav.worldId}/${nav.levelIndex}`}
+              state={selectedGeometry} world={nav.worldId} level={currentLevel.levelNumber ?? nav.levelIndex + 1}
+              workspace={blocklyRef.current?.saveWorkspace() as SerializedWorkspace | undefined}
+              allowedBlocks={allowedBlocks} busy={evaluating || pillPending} complete={proofComplete === true}
+              onBlockDrag={(block, e) => blocklyRef.current?.startGeometryDrag(block, e)} />
             <Goals
               goals={goalsForView}
               selectedGoal={selectedTab}

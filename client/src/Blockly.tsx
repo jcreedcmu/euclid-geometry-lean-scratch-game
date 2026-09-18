@@ -5,7 +5,7 @@ import type { ContextMenuRegistry, BlockSvg } from 'blockly'
 import * as blocks from './blocks'
 import { FieldTheoremStatement } from './blocks'
 import { toolbox as defaultToolbox, filterToolbox } from './toolbox'
-import { workspaceToLean, WorkspaceToLeanResult, SourceInfo } from './workspaceToLean'
+import { workspaceToLean, WorkspaceToLeanResult, SourceInfo, type SerializedBlock } from './workspaceToLean'
 import { resolveMarkerLocation, MarkerLocation } from './markerResolve'
 import { FieldProofStatus } from './FieldProofStatus'
 import type { Pill, PillStatus, DiagnosticSource } from './proofStatusResolve'
@@ -36,6 +36,7 @@ export type MarkerSelectHandler = (
 ) => void;
 
 export type BlocklyHandle = {
+  startGeometryDrag: (block: SerializedBlock, e: React.MouseEvent) => void;
   loadWorkspace: (data: BlocklyState) => void;
   saveWorkspace: () => BlocklyState | null;
   /** The block type for a given id (e.g. `tactic_conv`), or undefined. */
@@ -232,6 +233,9 @@ export const Blockly = forwardRef<BlocklyHandle, BlocklyProps>((props, ref) => {
   const wsRef = useRef<blockly.WorkspaceSvg | null>(null);
 
   useImperativeHandle(ref, () => ({
+    startGeometryDrag: (description: SerializedBlock, e: React.MouseEvent) => {
+      startBlockDrag(e, ws => blockly.serialization.blocks.append(description, ws) as BlockSvg);
+    },
     loadWorkspace: (data: BlocklyState) => {
       if (wsRef.current) {
         blockly.serialization.workspaces.load(data, wsRef.current);

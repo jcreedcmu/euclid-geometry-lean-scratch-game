@@ -1,96 +1,186 @@
-import { useMemo, useState } from 'react';
-import type { GeometryRelation, GeometryState } from '../LevelEvaluator';
-import { PenroseCanvas } from '../PenroseCanvas';
-import dsl from './penrose/euclidean.dsl?raw';
-import baseStyle from './penrose/euclidean.sty?raw';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import type * as React from 'react';
+import JXG from 'jsxgraph';
+import type { GeometryState } from '../LevelEvaluator';
+import type { SerializedBlock, SerializedWorkspace } from '../workspaceToLean';
+import { buildScene, distinctProof } from './scene';
+import { geometryTools } from './tools';
 import './GeometryDiagram.css';
 
 type Props = {
-  state?: GeometryState;
+  state?: GeometryState; world: string; level: number;
+  workspace?: SerializedWorkspace; allowedBlocks?: string[];
+  busy: boolean; complete: boolean;
+  onBlockDrag: (block: SerializedBlock, e: React.MouseEvent) => void;
 };
+type Element = JXG.Point | JXG.Line | JXG.Circle;
+const EPS = 0.015;
 
-const theme = `
-theme {
-  color foreground = rgba(0.12,0.14,0.2,1.0)
-  color background = rgba(1.0,1.0,1.0,1.0)
-  color tooltipBackground = rgba(0.97,0.98,1.0,1.0)
-  color tooltipForeground = rgba(0.12,0.14,0.2,1.0)
-  color tooltipBorder = rgba(0.33,0.39,0.67,1.0)
-}
-`;
+export function GeometryDiagram(props: Props) {
+  const id = `geometry-${useId().replace(/:/g, '')}`;
+  const positions = useRef(new Map<string, [number, number]>());
+  const pointElements = useRef(new Map<string, JXG.Point>());
+  const lastState = useRef<GeometryState | undefined>(undefined);
+  const [toolId, setToolId] = useState<string>();
+  const [selected, setSelected] = useState<string[]>([]);
+  const [message, setMessage] = useState('Drag a free point to move the construction.');
+  const [prepared, setPrepared] = useState<{ block: SerializedBlock; label: string }>();
+  const state = props.state ?? (props.complete ? lastState.current : undefined);
+  useEffect(() => { if (props.state) lastState.current = props.state; }, [props.state]);
+  const tool = geometryTools.find(t => t.id === toolId);
+  const tools = geometryTools.filter(t => !props.allowedBlocks || props.allowedBlocks.includes(t.blockType));
+  const scene = useMemo(() => state ? buildScene(props.world, props.level, state, props.workspace) : [], [props.world, props.level, state, props.workspace]);
+  const signature = JSON.stringify({ scene, objects: state?.objects, relations: state?.relations });
+  const live = useRef({ state, tool, selected, busy: props.busy });
+  live.current = { state, tool, selected, busy: props.busy };
+  const cancel = () => { setToolId(undefined); setSelected([]); setPrepared(undefined); setMessage('Drag a free point to move the construction.'); };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') cancel(); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
+  useEffect(() => { setPrepared(undefined); setSelected([]); }, [props.state]);
 
-function describe(relation: GeometryRelation): string {
-  const [a, b, c] = relation.args;
-  switch (relation.kind) {
-    case 'Between': return `${b} lies between ${a} and ${c}`;
-    case 'OppSide': return `${b} and ${c} lie on opposite sides of line ${a}`;
-    case 'SameSide': return `${b} and ${c} lie on the same side of line ${a}`;
-    case 'OnLine': return `${a} lies on line ${b}`;
-    case 'OnCircle': return `${a} lies on circle ${b}`;
-    case 'InCircle': return `${a} lies inside circle ${b}`;
-    case 'CenterCircle': return `${a} is the center of ${b}`;
-    case 'CirclesInter': return `${a} and ${b} intersect`;
-  }
-}
-
-export function GeometryDiagram({ state }: Props) {
-  const [hoveredHyp, setHoveredHyp] = useState<string | null>(null);
-
-  const model = useMemo(() => {
-    if (!state || state.objects.length === 0) return null;
-    const names = new Map<string, string>();
-    const lines: string[] = [];
-    const embeds = new Map<string, React.ReactNode>();
-    const counters = { Point: 0, Line: 0, Circle: 0 };
-
-    for (const object of state.objects) {
-      const id = `${object.kind[0]}${counters[object.kind]++}`;
-      names.set(object.name, id);
-      lines.push(`${object.kind} ${id}`);
-      embeds.set(id, <span className="geometry-object-label">{object.name}</span>);
-    }
-
-    for (const relation of state.relations) {
-      const args = relation.args.map(name => names.get(name));
-      if (args.every((arg): arg is string => arg !== undefined)) {
-        lines.push(`${relation.kind}(${args.join(', ')})`);
-        if (relation.hypId === hoveredHyp) {
-          for (const arg of args) lines.push(`Emphasize(${arg})`);
-        }
+  useEffect(() => {
+    if (!state?.objects.length) return;
+    const board = JXG.JSXGraph.initBoard(id, {
+      boundingbox: [-7, 5, 7, -5], axis: false, grid: false,
+      showCopyright: false, showNavigation: false, keepaspectratio: true,
+      pan: { enabled: false }, zoom: { wheel: false, needShift: true }, resize: { enabled: true, throttle: 100 },
+    });
+    const elements = new Map<string, Element>();
+    const getPoint = (n: string) => elements.get(n) as JXG.Point;
+    const signed = (l: JXG.Line, p: JXG.Point) =>
+      (l.point2.X() - l.point1.X()) * (p.Y() - l.point1.Y()) - (l.point2.Y() - l.point1.Y()) * (p.X() - l.point1.X());
+    const click = (name: string) => {
+      const { state: current, tool: active, selected: chosen, busy } = live.current;
+      if (!active || !current || busy) return;
+      const next = [...chosen, name];
+      if (next.length < active.prompts.length) {
+        live.current.selected = next;
+        setSelected(next); setMessage(active.prompts[next.length]); setPrepared(undefined);
+      } else {
+        const result = active.prepare(next, current);
+        if (typeof result === 'string') { setMessage(result); return; }
+        live.current.selected = [];
+        setPrepared(result); setSelected([]); setMessage('Drag the construction block below into your proof.');
       }
+    };
+    board.suspendUpdate();
+    let pending = [...scene];
+    while (pending.length) {
+      const before = pending.length;
+      pending = pending.filter(n => {
+        if ('parents' in n && n.parents.some(p => !elements.has(p))) return true;
+        if (n.kind === 'intersection' && n.side?.some(p => !elements.has(p))) return true;
+        const attrs = { name: n.hidden ? '' : n.name, visible: !n.hidden, withLabel: !n.hidden, strokeWidth: 4, highlightStrokeWidth: 5 };
+        let element: Element;
+        if (n.kind === 'free') {
+          element = board.create('point', positions.current.get(n.name) ?? n.xy, { ...attrs, size: 4, fixed: n.hidden, strokeColor: '#3451a4', fillColor: '#3451a4' });
+        } else if (n.kind === 'circle') {
+          element = board.create('circle', n.parents.map(p => elements.get(p)), { ...attrs, strokeColor: '#40658b', fillOpacity: 0, fixed: true });
+        } else if (n.kind === 'line') {
+          const a = getPoint(n.parents[0]), b = getPoint(n.parents[1]);
+          const other = n.parents[0] === n.parents[1]
+            ? board.create('point', [() => a.X() + 1, () => a.Y()], { visible: false }) : b;
+          if (other !== b) a.addChild(other);
+          element = board.create('line', [a, other], { ...attrs, strokeColor: '#40658b', fixed: true });
+        } else if (n.kind === 'intersection') {
+          const parents = n.parents.map(p => elements.get(p));
+          if (!n.side) element = board.create('intersection', [...parents, n.branch], { ...attrs, size: 4, fixed: true });
+          else {
+            const first = board.create('intersection', [...parents, 0], { visible: false });
+            const second = board.create('intersection', [...parents, 1], { visible: false });
+            const l = elements.get(n.side[0]) as JXG.Line, ref = getPoint(n.side[1]);
+            const pick = () => signed(l, first) * signed(l, ref) > 0 ? first : second;
+            element = board.create('point', [() => pick().X(), () => pick().Y()], { ...attrs, size: 4, fixed: true });
+          }
+        } else if (n.kind === 'inside') {
+          const a = getPoint(n.parents[0]), b = getPoint(n.parents[1]);
+          element = board.create('point', [() => a.X() + (b.X() - a.X()) * 0.4, () => a.Y() + (b.Y() - a.Y()) * 0.4], { ...attrs, size: 4, fixed: true });
+        } else {
+          const l = elements.get(n.parents[0]) as JXG.Line, ref = getPoint(n.parents[1]);
+          const coords = () => {
+            const a = l.point1, b = l.point2;
+            const dx = b.X() - a.X(), dy = b.Y() - a.Y(), norm = Math.hypot(dx, dy) || 1;
+            const side = signed(l, ref) >= 0 ? 1 : -1;
+            const offset = side * (n.opposite ? -1 : 1) * 2;
+            return [(a.X() + b.X()) / 2 - dy / norm * offset, (a.Y() + b.Y()) / 2 + dx / norm * offset];
+          };
+          element = board.create('point', [() => coords()[0], () => coords()[1]], { ...attrs, size: 4, fixed: true });
+        }
+        elements.set(n.name, element);
+        if ('parents' in n) for (const parent of n.parents) elements.get(parent)?.addChild(element);
+        if (n.kind === 'intersection' && n.side) for (const parent of n.side) elements.get(parent)?.addChild(element);
+        if (!n.hidden && state.objects.some(o => o.name === n.name && o.kind === 'Point')) {
+          pointElements.current.set(n.name, element as JXG.Point);
+          element.on('down', () => click(n.name));
+        }
+        return false;
+      });
+      if (before === pending.length) break;
     }
+    board.unsuspendUpdate();
+    const missing = state.objects.filter(o => !elements.has(o.name)).map(o => o.name);
+    if (missing.length) setMessage(`No construction dependency available for: ${missing.join(', ')}.`);
+    const valid = () => [...elements.values()].every(e => !(e instanceof JXG.Circle) || e.Radius() > EPS) && state.relations.every(r => {
+      const es = r.args.map(a => elements.get(a));
+      if (es.some(e => !e)) return true;
+      if (r.kind === 'Distinct') return (es[0] as JXG.Point).Dist(es[1] as JXG.Point) > EPS;
+      if (r.kind === 'InCircle') {
+        const c = es[1] as JXG.Circle;
+        return (es[0] as JXG.Point).Dist(c.center) < c.Radius() - EPS;
+      }
+      if (r.kind === 'CirclesInter') {
+        const a = es[0] as JXG.Circle, b = es[1] as JXG.Circle;
+        const d = a.center.Dist(b.center);
+        return d > Math.abs(a.Radius() - b.Radius()) + EPS && d < a.Radius() + b.Radius() - EPS;
+      }
+      if (r.kind === 'OffLine') return Math.abs(signed(es[1] as JXG.Line, es[0] as JXG.Point)) > EPS;
+      if (r.kind === 'SameSide' || r.kind === 'OppSide') {
+        const product = signed(es[0] as JXG.Line, es[1] as JXG.Point) * signed(es[0] as JXG.Line, es[2] as JXG.Point);
+        return r.kind === 'SameSide' ? product > EPS : product < -EPS;
+      }
+      return true;
+    });
+    for (const n of scene) if (n.kind === 'free' && !n.hidden && elements.has(n.name)) {
+      const p = getPoint(n.name);
+      let accepted: [number, number] = [p.X(), p.Y()];
+      p.on('drag', () => {
+        board.update();
+        if (live.current.tool || !valid()) { p.setPosition(JXG.COORDS_BY_USER, accepted); board.update(); }
+        else { accepted = [p.X(), p.Y()]; positions.current.set(n.name, accepted); }
+      });
+    }
+    return () => { pointElements.current.clear(); JXG.JSXGraph.freeBoard(board); };
+    // The serialized graph is the effect key, not unrelated workspace changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [signature, id]);
 
-    return { sub: lines.join('\n'), embeds };
-  }, [state, hoveredHyp]);
+  useEffect(() => {
+    for (const [name, p] of pointElements.current) {
+      const eligible = toolId === 'circle' && selected.length && state ? !!distinctProof(state, selected[0], name) : true;
+      const color = selected.includes(name) ? '#e89313' : !eligible ? '#9ca3af' : toolId ? '#17804d' : '#3451a4';
+      p.setAttribute({ fillColor: color, strokeColor: color });
+    }
+  }, [toolId, selected, signature]);
 
-  if (!model) return null;
-
-  return (
-    <details className="geometry-panel" open>
-      <summary>Sample Euclidean realization</summary>
-      <p className="geometry-disclaimer">The picture illustrates the context; only Lean proves it.</p>
-      <div className="geometry-canvas">
-        <PenroseCanvas
-          trio={{ dsl, sty: baseStyle + theme, sub: model.sub }}
-          embedNodes={model.embeds}
-          maxOptSteps={10000}
-        />
-      </div>
-      {state && state.relations.length > 0 && (
-        <div className="geometry-facts" aria-label="Diagram facts">
-          {state.relations.map(relation => (
-            <button
-              key={relation.hypId}
-              type="button"
-              onMouseEnter={() => setHoveredHyp(relation.hypId)}
-              onMouseLeave={() => setHoveredHyp(null)}
-              title="Hover to highlight the related diagram objects"
-            >
-              <code>{relation.hypName}</code>: {describe(relation)}
-            </button>
-          ))}
-        </div>
-      )}
-    </details>
-  );
+  if (!state?.objects.length) return null;
+  return <section className="geometry-panel" aria-label="Interactive geometry">
+    <strong>Euclidean construction</strong>
+    <div className="geometry-toolbar" role="toolbar" aria-label="Geometry tools">
+      <button type="button" aria-pressed={!tool} onClick={cancel}>Move</button>
+      {tools.map(t => <button type="button" key={t.id} aria-pressed={toolId === t.id}
+        disabled={!state || props.busy || props.complete || !t.available(state)}
+        title={t.id === 'circle' ? 'Requires a proved inequality between points' : 'Construct a line through two points'}
+        onClick={() => { setToolId(t.id); setSelected([]); setPrepared(undefined); setMessage(t.prompts[0]); }}>{t.label}</button>)}
+    </div>
+    <div id={id} className="jxgbox geometry-board" />
+    <p className="geometry-message" role="status">{message}{selected.length ? ` Selected: ${selected.join(', ')}.` : ''}</p>
+    {prepared && !props.busy && !props.complete && <button type="button" className="geometry-block-handle"
+      onMouseDown={e => { e.preventDefault(); props.onBlockDrag(prepared.block, e); setPrepared(undefined); setToolId(undefined); }}>
+      Drag block: {prepared.label}
+    </button>}
+    <p className="geometry-disclaimer">Move the picture to explore; Lean checks every construction.</p>
+  </section>;
 }

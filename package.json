@@ -49,6 +49,7 @@
     "express": "^4.21.2",
     "file-saver": "^2.0.5",
     "ip-anonymize": "^0.1.0",
+    "jsxgraph": "^1.13.3",
     "katex": "^0.16.45",
     "lean4monaco": "^1.1.3",
     "lz-string": "^1.5.0",

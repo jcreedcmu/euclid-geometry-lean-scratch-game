@@ -309,7 +309,18 @@ open Lean Server Widget Elab Meta in
 private def geometryRelation? (e : Expr) : MetaM (Option (String × Array String)) := do
   let named (kind : String) (args : Array Expr) := do
     return some (kind, ← args.mapM geometryExprName)
-  if let some (_, l, ends) := e.app3? ``EuclidGeometry.OppSide then
+  if let some (_, A, B) := e.app3? ``Ne then
+    if (← geometryObjectKind? (← inferType A)) == some "Point" then
+      named "Distinct" #[A, B]
+    else return none
+  else if let some (_, L, α, β) := e.app4? ``EuclidGeometry.CentersLine then
+    named "CentersLine" #[L, α, β]
+  else if let some inner := e.app1? ``Not then
+    let inner ← withReducible (whnf inner)
+    if let some (_, P, L) := inner.app3? ``IncidenceGeometry.OnLine then
+      named "OffLine" #[P, L]
+    else return none
+  else if let some (_, l, ends) := e.app3? ``EuclidGeometry.OppSide then
     match pointPairArgs? ends with
     | some (A, B) => named "OppSide" #[l, A, B]
     | none => return none

@@ -1,0 +1,45 @@
+import { buildScene, circleRequest, distinctProof, levelSeed } from '../src/geometry/scene';
+import { geometryTools } from '../src/geometry/tools';
+import type { GeometryState } from '../src/LevelEvaluator';
+
+const state: GeometryState = {
+  objects: ['A', 'B'].map(name => ({ id: name, name, kind: 'Point' })),
+  relations: [{ hypId: 'h', hypName: 'hBA', kind: 'Distinct', args: ['B', 'A'] }],
+};
+describe('geometry construction bridge', () => {
+  test('circle requires a formal inequality and accepts either orientation', () => {
+    expect(distinctProof(state, 'A', 'B')).toBe('hBA');
+    expect(circleRequest(state, 'A', 'B')?.proof).toBe('hBA');
+    expect(circleRequest({ ...state, relations: [] }, 'A', 'B')).toBeUndefined();
+    expect(circleRequest(state, 'A', 'A')).toBeUndefined();
+    expect(geometryTools[0].prepare(['A', 'A'], state)).toBe('First prove A ≠ A.');
+  });
+  test('line construction does not invent a distinctness requirement', () => {
+    const result = geometryTools[1].prepare(['A', 'B'], { ...state, relations: [] });
+    expect(typeof result).toBe('object');
+    if (typeof result !== 'string') expect(result.block.type).toBe('euclid_construct_line');
+  });
+  test('circle names avoid names already in the context', () => {
+    const s: GeometryState = { ...state, objects: [...state.objects, { id: 'c', name: 'α', kind: 'Circle' }] };
+    expect(circleRequest(s, 'A', 'B')?.circle).toBe('β');
+  });
+  test('every redesigned level has an authored dependency seed', () => {
+    for (let n = 1; n <= 9; n++) expect(levelSeed('CenterInside', n).length).toBeGreaterThan(0);
+    for (let n = 1; n <= 12; n++) expect(levelSeed('IntersectingCircles', n).length).toBeGreaterThan(0);
+    expect(levelSeed('EuclidI1', 1).length).toBe(2);
+  });
+  test('detached and future blocks cannot create scene objects', () => {
+    const circle = { type: 'euclid_construct_circle', fields: { CIRCLE: 'γ' } };
+    expect(buildScene('EuclidI1', 1, state, { blocks: { blocks: [circle] } }).some(n => n.name === 'γ')).toBe(false);
+    expect(buildScene('EuclidI1', 1, state, { blocks: { blocks: [{ type: 'lemma', inputs: { LEMMA_PROOF: { block: circle } } }] } }).some(n => n.name === 'γ')).toBe(false);
+  });
+  test('checked circles and intersections form a dependency graph and undo removes them', () => {
+    const s: GeometryState = { objects: [...state.objects, { id: 'c', name: 'C', kind: 'Point' }, ...['α', 'β'].map(name => ({ id: name, name, kind: 'Circle' as const }))], relations: [
+      ...state.relations,
+      ...[['A', 'α'], ['B', 'β']].map(args => ({ hypId: args.join(''), hypName: args.join(''), kind: 'CenterCircle' as const, args })),
+      ...[['B', 'α'], ['A', 'β'], ['C', 'α'], ['C', 'β']].map(args => ({ hypId: args.join(''), hypName: args.join(''), kind: 'OnCircle' as const, args })),
+    ] };
+    expect(buildScene('EuclidI1', 1, s)).toContainEqual({ name: 'C', kind: 'intersection', parents: ['α', 'β'], branch: 0, side: undefined });
+    expect(buildScene('EuclidI1', 1, state).map(n => n.name)).toEqual(['A', 'B']);
+  });
+});
