@@ -45,7 +45,7 @@ export function GeometryDiagram(props: Props) {
     if (!state?.objects.length) return;
     const board = JXG.JSXGraph.initBoard(id, {
       boundingbox: [-7, 5, 7, -5], axis: false, grid: false,
-      showCopyright: false, showNavigation: false, keepaspectratio: true,
+      showCopyright: false, showNavigation: false, showInfobox: false, keepaspectratio: true,
       pan: { enabled: false }, zoom: { wheel: false, needShift: true }, resize: { enabled: true, throttle: 100 },
     });
     const elements = new Map<string, Element>();
