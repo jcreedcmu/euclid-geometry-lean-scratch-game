@@ -218,7 +218,7 @@ function blockToChunks(
         blockId,
       )];
       break;
-    }
+    } 
 
     case 'euclid_construct_circle': {
       const circle = fields['CIRCLE'] ?? 'α';
