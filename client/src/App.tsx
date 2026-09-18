@@ -833,11 +833,11 @@ function App() {
           </div>
         ) : (
           <>
-            <GeometryDiagram key={`${nav.worldId}/${nav.levelIndex}`}
+            {nav.worldId !== 'CenterInside' && <GeometryDiagram key={`${nav.worldId}/${nav.levelIndex}`}
               state={selectedGeometry} world={nav.worldId} level={currentLevel.levelNumber ?? nav.levelIndex + 1}
               workspace={blocklyRef.current?.saveWorkspace() as SerializedWorkspace | undefined}
               allowedBlocks={allowedBlocks} busy={evaluating || pillPending} complete={proofComplete === true}
-              onBlockDrag={(block, e) => blocklyRef.current?.startGeometryDrag(block, e)} />
+              onBlockDrag={(block, e) => blocklyRef.current?.startGeometryDrag(block, e)} />}
             <Goals
               goals={goalsForView}
               selectedGoal={selectedTab}

@@ -21,9 +21,11 @@ Terminology throughout the game uses `choose` for unpacking existential construc
 
 ## World 1: The Center Is Inside
 
+The JSXGraph diagram and construction toolbar are hidden throughout this world.
+
 ### Goal of the world
 
-Construct circles, introduce distance, and prove:
+Introduce distance and prove:
 
 CenterCircle A α →
 OnCircle B α →
@@ -43,6 +45,171 @@ InCircle     : Point → Circle → Prop
 dist : Point → Point → ℝ
 
 These are vocabulary, not axioms.
+
+### Level 1: Apply a given fact
+
+#### New item
+
+The tactic:
+
+apply
+
+#### Level statement
+
+theorem level3
+    (P : Point)
+    (h : dist P P = 0) :
+    dist P P = 0 := by
+  apply h
+
+#### Lesson
+
+When a fact in the context is exactly the current goal, apply it.
+
+### Level 2: Distance to oneself
+
+#### New axiom
+
+dist_self :
+  dist P P = 0
+#### Level statement
+
+theorem level4 (P : Point) :
+    dist P P = 0 := by
+  have hPP : dist P P = 0 := dist_self P
+  apply hPP
+#### Lesson
+
+The distance from a point to itself is zero.
+
+### Level 3: Distinct points have positive distance
+
+#### New axiom
+
+dist_pos_of_ne :
+  P ≠ Q →
+  0 < dist P Q
+#### Level statement
+
+theorem level5
+    (P Q : Point)
+    (hPQ : P ≠ Q) :
+    0 < dist P Q :=
+  dist_pos_of_ne hPQ
+#### Lesson
+
+Distinct points are separated by a positive distance.
+
+### Level 4: Compare two distances
+
+#### No new item
+
+Use the two distance rules from Levels 4 and 5 together.
+#### Level statement
+
+theorem level6
+    (A B : Point)
+    (hAB : A ≠ B) :
+    dist A A < dist A B := by
+  have hAA : dist A A = 0 := dist_self A
+  exact hAA.symm ▸ dist_pos_of_ne hAB
+#### Lesson
+
+Combine the two familiar distance rules into one geometric comparison.
+
+The proof becomes:
+
+$$ \operatorname{dist}(A,A)=0<\operatorname{dist}(A,B). $$
+### Level 5: Points closer than the radius are inside
+
+#### New axiom
+
+inside_of_dist_lt :
+  CenterCircle A α →
+  OnCircle B α →
+  dist A C < dist A B →
+  InCircle C α
+#### Level statement
+
+theorem level7
+    (hAα : CenterCircle A α)
+    (hBα : OnCircle B α)
+    (hC : dist A C < dist A B) :
+    InCircle C α :=
+  inside_of_dist_lt hAα hBα hC
+#### Lesson
+
+If \(A\) is the center, \(B\) is on the circle, and \(C\) is closer to \(A\) than \(B\) is, then \(C\) is inside the circle.
+
+### Level 6: Radii are positive
+
+#### New axiom
+
+radius_pos :
+  CenterCircle A α →
+  OnCircle B α →
+  0 < dist A B
+#### Level statement
+
+theorem level8
+    (hAα : CenterCircle A α)
+    (hBα : OnCircle B α) :
+    0 < dist A B :=
+  radius_pos hAα hBα
+#### Lesson
+
+Every circle has positive radius. Thus Circle means a genuine, nondegenerate circle.
+
+### Level 7: Big Boss — the center is inside
+
+#### No new material
+
+#### Level statement
+
+theorem center_inside
+    (hAα : CenterCircle A α)
+    (hBα : OnCircle B α) :
+    InCircle A α := by
+  apply inside_of_dist_lt hAα hBα
+  have hAA : dist A A = 0 := dist_self A
+  exact hAA.symm ▸ radius_pos hAα hBα
+#### Mathematical proof
+
+Since
+
+$$ \operatorname{dist}(A,A)=0 $$
+
+and the radius satisfies
+
+$$ 0<\operatorname{dist}(A,B), $$
+
+we have
+
+$$ \operatorname{dist}(A,A)<\operatorname{dist}(A,B). $$
+
+Therefore \(A\) lies inside the circle.
+
+## World 2: Intersecting Circles
+
+The JSXGraph diagram becomes available here. Start with use and circle construction; previous World 1 tools remain available.
+
+### Goal of the world
+
+Develop the vocabulary and constructions needed to prove:
+
+Two intersecting circles with distinct centers have two common points on opposite sides of their centers line.
+
+The world introduces the primitive types and predicates:
+
+Line : Type
+
+OnLine      : Point → Line → Prop
+CirclesInter : Circle → Circle → Prop
+SameSide    : Point → Point → Line → Prop
+
+SameSide P Q L means that \(P\) and \(Q\) lie strictly on the same side of \(L\). In particular, neither point lies on \(L\).
+
+The predicate will receive its own level before any axiom uses it.
 
 ### Level 1: Use a given circle
 
@@ -85,170 +252,7 @@ Two distinct points determine a circle centered at the first and passing through
 
 The level comments should explicitly note that A ≠ B is needed because circles have positive radius.
 
-### Level 3: Apply a given fact
-
-#### New item
-
-The tactic:
-
-apply
-
-#### Level statement
-
-theorem level3
-    (P : Point)
-    (h : dist P P = 0) :
-    dist P P = 0 := by
-  apply h
-
-#### Lesson
-
-When a fact in the context is exactly the current goal, apply it.
-
-### Level 4: Distance to oneself
-
-#### New axiom
-
-dist_self :
-  dist P P = 0
-#### Level statement
-
-theorem level4 (P : Point) :
-    dist P P = 0 := by
-  have hPP : dist P P = 0 := dist_self P
-  apply hPP
-#### Lesson
-
-The distance from a point to itself is zero.
-
-### Level 5: Distinct points have positive distance
-
-#### New axiom
-
-dist_pos_of_ne :
-  P ≠ Q →
-  0 < dist P Q
-#### Level statement
-
-theorem level5
-    (P Q : Point)
-    (hPQ : P ≠ Q) :
-    0 < dist P Q :=
-  dist_pos_of_ne hPQ
-#### Lesson
-
-Distinct points are separated by a positive distance.
-
-### Level 6: Compare two distances
-
-#### No new item
-
-Use the two distance rules from Levels 4 and 5 together.
-#### Level statement
-
-theorem level6
-    (A B : Point)
-    (hAB : A ≠ B) :
-    dist A A < dist A B := by
-  have hAA : dist A A = 0 := dist_self A
-  exact hAA.symm ▸ dist_pos_of_ne hAB
-#### Lesson
-
-Combine the two familiar distance rules into one geometric comparison.
-
-The proof becomes:
-
-$$ \operatorname{dist}(A,A)=0<\operatorname{dist}(A,B). $$
-### Level 7: Points closer than the radius are inside
-
-#### New axiom
-
-inside_of_dist_lt :
-  CenterCircle A α →
-  OnCircle B α →
-  dist A C < dist A B →
-  InCircle C α
-#### Level statement
-
-theorem level7
-    (hAα : CenterCircle A α)
-    (hBα : OnCircle B α)
-    (hC : dist A C < dist A B) :
-    InCircle C α :=
-  inside_of_dist_lt hAα hBα hC
-#### Lesson
-
-If \(A\) is the center, \(B\) is on the circle, and \(C\) is closer to \(A\) than \(B\) is, then \(C\) is inside the circle.
-
-### Level 8: Radii are positive
-
-#### New axiom
-
-radius_pos :
-  CenterCircle A α →
-  OnCircle B α →
-  0 < dist A B
-#### Level statement
-
-theorem level8
-    (hAα : CenterCircle A α)
-    (hBα : OnCircle B α) :
-    0 < dist A B :=
-  radius_pos hAα hBα
-#### Lesson
-
-Every circle has positive radius. Thus Circle means a genuine, nondegenerate circle.
-
-### Level 9: Big Boss — the center is inside
-
-#### No new material
-
-#### Level statement
-
-theorem center_inside
-    (hAα : CenterCircle A α)
-    (hBα : OnCircle B α) :
-    InCircle A α := by
-  apply inside_of_dist_lt hAα hBα
-  have hAA : dist A A = 0 := dist_self A
-  exact hAA.symm ▸ radius_pos hAα hBα
-#### Mathematical proof
-
-Since
-
-$$ \operatorname{dist}(A,A)=0 $$
-
-and the radius satisfies
-
-$$ 0<\operatorname{dist}(A,B), $$
-
-we have
-
-$$ \operatorname{dist}(A,A)<\operatorname{dist}(A,B). $$
-
-Therefore \(A\) lies inside the circle.
-
-## World 2: Intersecting Circles
-
-### Goal of the world
-
-Develop the vocabulary and constructions needed to prove:
-
-Two intersecting circles with distinct centers have two common points on opposite sides of their centers line.
-
-The world introduces the primitive types and predicates:
-
-Line : Type
-
-OnLine      : Point → Line → Prop
-CirclesInter : Circle → Circle → Prop
-SameSide    : Point → Point → Line → Prop
-
-SameSide P Q L means that \(P\) and \(Q\) lie strictly on the same side of \(L\). In particular, neither point lies on \(L\).
-
-The predicate will receive its own level before any axiom uses it.
-
-### Level 1: Recognize circle intersection
+### Level 3: Recognize circle intersection
 
 #### New axiom
 
@@ -273,7 +277,7 @@ If each circle’s center lies inside its own circle while lying on the other ci
 
 This is the configuration used in Euclid I.1.
 
-### Level 2: Construct a line through two points
+### Level 4: Construct a line through two points
 
 #### New axiom
 
@@ -291,7 +295,7 @@ theorem level2 (A B : Point) :
 
 A line can be constructed through any two specified points.
 
-### Level 3: Unpack a constructed object
+### Level 5: Unpack a constructed object
 
 #### New item
 
@@ -311,7 +315,7 @@ theorem level3 (A B : Point) :
 
 Use choose to name an object and the properties supplied by an existential theorem.
 
-### Level 4: The centers line
+### Level 6: The centers line
 
 #### New definition
 
@@ -344,7 +348,7 @@ Package a familiar geometric configuration into a named predicate.
 
 No new axiom or tactic is introduced.
 
-### Level 5: Same side of a line
+### Level 7: Same side of a line
 
 #### New predicate
 
@@ -369,7 +373,7 @@ theorem level5
 
 Become familiar with the new geometric predicate before using axioms involving it.
 
-### Level 6: Same-side points are off the line
+### Level 8: Same-side points are off the line
 
 #### New axiom
 
@@ -389,7 +393,7 @@ theorem level6
 
 A point lying strictly on one side of a line cannot lie on the line.
 
-### Level 7: Choose a point off a line
+### Level 9: Choose a point off a line
 
 #### New axiom
 
@@ -406,7 +410,7 @@ Every line has points away from it.
 
 André derives this from more primitive axioms. For the game, it can initially be exposed as a construction rule.
 
-### Level 8: Choose an intersection on a specified side
+### Level 10: Choose an intersection on a specified side
 
 #### New axiom
 
@@ -437,7 +441,7 @@ Given a reference point \(P\) off the centers line, choose the circle intersecti
 
 This packages André’s pt_sameside_of_circlesinter.
 
-### Level 9: Opposite sides
+### Level 11: Opposite sides
 
 #### New definition
 
@@ -464,7 +468,7 @@ theorem level9
 
 No new axiom or tactic is introduced.
 
-### Level 10: Choose a point on the opposite side
+### Level 12: Choose a point on the opposite side
 
 #### New axiom
 
@@ -483,7 +487,7 @@ Given a point off a line, construct another point strictly on the opposite side.
 
 This corresponds to André’s diffside_of_not_online.
 
-### Level 11: Move within one side
+### Level 13: Move within one side
 
 #### New axiom or previously proved sidedness lemma
 
@@ -504,7 +508,7 @@ If \(P\) is opposite \(Q\), then every point on \(Q\)’s side is also opposite 
 
 Eventually this can be proved from symmetry and transitivity axioms for SameSide. At this stage it can be exposed as a named sidedness rule.
 
-### Level 12: Big Boss — the two opposite intersections
+### Level 14: Big Boss — the two opposite intersections
 
 #### No new material
 

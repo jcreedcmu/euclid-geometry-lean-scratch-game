@@ -210,8 +210,6 @@ const useOnlyPermissions: LevelPermission[] = [
   { t: 'allowAffordance', affordance: 'use' },
 ];
 const centerInsideUnlocks = [
-  'tactic_use',
-  'euclid_construct_circle',
   'tactic_apply',
   'euclid_dist_self',
   'euclid_dist_pos',
@@ -220,6 +218,8 @@ const centerInsideUnlocks = [
   'euclid_radius_pos',
 ] as const;
 const intersectingCirclesUnlocks = [
+  'tactic_use',
+  'euclid_construct_circle',
   'euclid_intersection_rule',
   'euclid_construct_line',
   'tactic_choose',
@@ -238,7 +238,7 @@ function permissionsForBlocks(blocks: readonly string[], choose = false): LevelP
   return [
     ...blocks.map(tacticName => ({ t: 'allowTactic' as const, tacticName })),
     ...(blocks.includes('tactic_calc') ? ['euclid_distance', 'term_zero'].map(tacticName => ({ t: 'allowTactic' as const, tacticName })) : []),
-    { t: 'allowAffordance', affordance: 'use' },
+    ...(blocks.includes('tactic_use') ? [{ t: 'allowAffordance' as const, affordance: 'use' as const }] : []),
     ...(apply ? [{ t: 'allowAffordance' as const, affordance: 'apply' as const }] : []),
     ...(choose ? [{ t: 'allowAffordance' as const, affordance: 'choose' as const }] : []),
   ];
@@ -258,7 +258,7 @@ const euclidBossPermissions: LevelPermission[] = [
 function curriculumPermissions(worldId: string, levelNumber: number): LevelPermission[] {
   if (worldId === 'EuclidI1') return euclidBossPermissions;
   if (worldId === 'CenterInside') {
-    // Level 6 introduces calc to chain the distance facts. The boss adds nothing.
+    // Level 4 introduces calc to chain the distance facts. The boss adds nothing.
     const unlockedCount = Math.min(levelNumber, centerInsideUnlocks.length);
     return permissionsForBlocks(centerInsideUnlocks.slice(0, unlockedCount));
   }
@@ -266,7 +266,7 @@ function curriculumPermissions(worldId: string, levelNumber: number): LevelPermi
     const worldUnlockCount = Math.min(levelNumber, intersectingCirclesUnlocks.length);
     return permissionsForBlocks(
       [...centerInsideUnlocks, ...intersectingCirclesUnlocks.slice(0, worldUnlockCount)],
-      levelNumber >= 3,
+      levelNumber >= 5,
     );
   }
   return useOnlyPermissions;
@@ -333,30 +333,30 @@ function authoredLevel(
 }
 
 const centerInsideFallback: LevelDefinition[] = [
-  authoredLevel('CenterInside', 1, 'Use a given circle', '[IncidenceGeometry] (A B : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) : ∃ β, CenterCircle A β ∧ OnCircle B β', '(A B : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α)', '∃ β, CenterCircle A β ∧ OnCircle B β', 'When the requested circle is already in the context, choose it with `use`.'),
-  authoredLevel('CenterInside', 2, 'Construct a circle', '[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ α, CenterCircle A α ∧ OnCircle B α', '(A B : Point)', '(hAB : A ≠ B)', '∃ α, CenterCircle A α ∧ OnCircle B α', 'Two distinct points determine a genuine circle.'),
-  authoredLevel('CenterInside', 3, 'Apply a given fact', '[IncidenceGeometry] (P : Point) (h : distance {P, P}ᵤ = 0) : distance {P, P}ᵤ = 0', '(P : Point)', '(h : distance {P, P}ᵤ = 0)', 'distance {P, P}ᵤ = 0', 'When a fact is exactly the goal, finish by applying it.'),
-  authoredLevel('CenterInside', 4, 'Distance to oneself', '[IncidenceGeometry] (P : Point) : distance {P, P}ᵤ = 0', '(P : Point)', '', 'distance {P, P}ᵤ = 0', 'Make self-distance into a named fact, then apply it.'),
-  authoredLevel('CenterInside', 5, 'Distinct points have positive distance', '[IncidenceGeometry] (P Q : Point) (hPQ : P ≠ Q) : 0 < distance {P, Q}ᵤ', '(P Q : Point)', '(hPQ : P ≠ Q)', '0 < distance {P, Q}ᵤ', 'Distinct points are separated by a positive distance.'),
-  authoredLevel('CenterInside', 6, 'Compare two distances', '[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : distance {A, A}ᵤ < distance {A, B}ᵤ', '(A B : Point)', '(hAB : A ≠ B)', 'distance {A, A}ᵤ < distance {A, B}ᵤ', 'Combine distance to oneself with positivity for distinct points.'),
-  authoredLevel('CenterInside', 7, 'Closer than the radius', '[IncidenceGeometry] (A B C : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) (hC : distance {A, C}ᵤ < distance {A, B}ᵤ) : InCircle C α', '(A B C : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α) (hC : distance {A, C}ᵤ < distance {A, B}ᵤ)', 'InCircle C α', 'A point closer to the center than the radius is inside.'),
-  authoredLevel('CenterInside', 8, 'Radii are positive', '[IncidenceGeometry] (A B : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) : 0 < distance {A, B}ᵤ', '(A B : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α)', '0 < distance {A, B}ᵤ', 'Every circle has positive radius.'),
-  authoredLevel('CenterInside', 9, 'Big Boss: The center is inside', '[IncidenceGeometry] (A B : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) : InCircle A α', '(A B : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α)', 'InCircle A α', 'Combine the rules from this world; no new material is introduced.'),
+  authoredLevel('CenterInside', 1, 'Apply a given fact', '[IncidenceGeometry] (P : Point) (h : distance {P, P}ᵤ = 0) : distance {P, P}ᵤ = 0', '(P : Point)', '(h : distance {P, P}ᵤ = 0)', 'distance {P, P}ᵤ = 0', 'When a fact is exactly the goal, finish by applying it.'),
+  authoredLevel('CenterInside', 2, 'Distance to oneself', '[IncidenceGeometry] (P : Point) : distance {P, P}ᵤ = 0', '(P : Point)', '', 'distance {P, P}ᵤ = 0', 'Make self-distance into a named fact, then apply it.'),
+  authoredLevel('CenterInside', 3, 'Distinct points have positive distance', '[IncidenceGeometry] (P Q : Point) (hPQ : P ≠ Q) : 0 < distance {P, Q}ᵤ', '(P Q : Point)', '(hPQ : P ≠ Q)', '0 < distance {P, Q}ᵤ', 'Distinct points are separated by a positive distance.'),
+  authoredLevel('CenterInside', 4, 'Compare two distances', '[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : distance {A, A}ᵤ < distance {A, B}ᵤ', '(A B : Point)', '(hAB : A ≠ B)', 'distance {A, A}ᵤ < distance {A, B}ᵤ', 'Combine distance to oneself with positivity for distinct points.'),
+  authoredLevel('CenterInside', 5, 'Closer than the radius', '[IncidenceGeometry] (A B C : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) (hC : distance {A, C}ᵤ < distance {A, B}ᵤ) : InCircle C α', '(A B C : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α) (hC : distance {A, C}ᵤ < distance {A, B}ᵤ)', 'InCircle C α', 'A point closer to the center than the radius is inside.'),
+  authoredLevel('CenterInside', 6, 'Radii are positive', '[IncidenceGeometry] (A B : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) : 0 < distance {A, B}ᵤ', '(A B : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α)', '0 < distance {A, B}ᵤ', 'Every circle has positive radius.'),
+  authoredLevel('CenterInside', 7, 'Big Boss: The center is inside', '[IncidenceGeometry] (A B : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) : InCircle A α', '(A B : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α)', 'InCircle A α', 'Combine the rules from this world; no new material is introduced.'),
 ];
 
 const intersectingCirclesFallback: LevelDefinition[] = [
-  authoredLevel('IntersectingCircles', 1, 'Recognize circle intersection', '[IncidenceGeometry] (A B : Point) (α β : Circle) (hBα : OnCircle B α) (hAβ : OnCircle A β) (hAin : InCircle A α) (hBin : InCircle B β) : CirclesInter α β', '(A B : Point) (α β : Circle)', '(hBα : OnCircle B α) (hAβ : OnCircle A β) (hAin : InCircle A α) (hBin : InCircle B β)', 'CirclesInter α β', 'Reciprocal inside/on-circle witnesses show that circles intersect.'),
-  authoredLevel('IntersectingCircles', 2, 'Construct a line', '[IncidenceGeometry] (A B : Point) : ∃ L, OnLine A L ∧ OnLine B L', '(A B : Point)', '', '∃ L, OnLine A L ∧ OnLine B L', 'Construct a line through two points.'),
-  authoredLevel('IntersectingCircles', 3, 'Unpack a construction', '[IncidenceGeometry] (A B : Point) : ∃ L, OnLine A L ∧ OnLine B L', '(A B : Point)', '', '∃ L, OnLine A L ∧ OnLine B L', 'Use `choose` to unpack an existential construction.'),
-  authoredLevel('IntersectingCircles', 4, 'The centers line', '[IncidenceGeometry] (A B : Point) (α β : Circle) (hAB : A ≠ B) (hAα : CenterCircle A α) (hBβ : CenterCircle B β) : ∃ L, CentersLine L α β', '(A B : Point) (α β : Circle)', '(hAB : A ≠ B) (hAα : CenterCircle A α) (hBβ : CenterCircle B β)', '∃ L, CentersLine L α β', 'Package the line through the distinct centers.'),
-  authoredLevel('IntersectingCircles', 5, 'Same side of a line', '[IncidenceGeometry] (P Q : Point) (L : Line) (hPQ : SameSide P Q L) : SameSide P Q L', '(P Q : Point) (L : Line)', '(hPQ : SameSide P Q L)', 'SameSide P Q L', 'SameSide is strict: neither point lies on the line.'),
-  authoredLevel('IntersectingCircles', 6, 'Same-side points are off the line', '[IncidenceGeometry] (P Q : Point) (L : Line) (hPQ : SameSide P Q L) : ¬OnLine P L', '(P Q : Point) (L : Line)', '(hPQ : SameSide P Q L)', '¬OnLine P L', 'A strictly same-side point cannot lie on the line.'),
-  authoredLevel('IntersectingCircles', 7, 'Choose a point off a line', '[IncidenceGeometry] (L : Line) : ∃ P, ¬OnLine P L', '(L : Line)', '', '∃ P, ¬OnLine P L', 'Every line has a point away from it.'),
-  authoredLevel('IntersectingCircles', 8, 'Choose an intersection on one side', '[IncidenceGeometry] (P : Point) (L : Line) (α β : Circle) (hCenters : CentersLine L α β) (hP : ¬OnLine P L) (hαβ : CirclesInter α β) : ∃ C, OnCircle C α ∧ OnCircle C β ∧ SameSide C P L', '(P : Point) (L : Line) (α β : Circle)', '(hCenters : CentersLine L α β) (hP : ¬OnLine P L) (hαβ : CirclesInter α β)', '∃ C, OnCircle C α ∧ OnCircle C β ∧ SameSide C P L', 'Choose the common point on a specified side.'),
-  authoredLevel('IntersectingCircles', 9, 'Opposite sides', '[IncidenceGeometry] (P Q : Point) (L : Line) (hPQ : OppositeSides P Q L) : ¬OnLine P L ∧ ¬OnLine Q L', '(P Q : Point) (L : Line)', '(hPQ : OppositeSides P Q L)', '¬OnLine P L ∧ ¬OnLine Q L', 'Unpack the strict opposite-side relation.'),
-  authoredLevel('IntersectingCircles', 10, 'Choose the opposite side', '[IncidenceGeometry] (P : Point) (L : Line) (hP : ¬OnLine P L) : ∃ Q, OppositeSides P Q L', '(P : Point) (L : Line)', '(hP : ¬OnLine P L)', '∃ Q, OppositeSides P Q L', 'Construct a point strictly on the opposite side.'),
-  authoredLevel('IntersectingCircles', 11, 'Move within one side', '[IncidenceGeometry] (P Q R : Point) (L : Line) (hPQ : OppositeSides P Q L) (hRQ : SameSide R Q L) : OppositeSides P R L', '(P Q R : Point) (L : Line)', '(hPQ : OppositeSides P Q L) (hRQ : SameSide R Q L)', 'OppositeSides P R L', 'Move the second point within its side.'),
-  authoredLevel('IntersectingCircles', 12, 'Big Boss: The two opposite intersections', '[IncidenceGeometry] (L : Line) (α β : Circle) (hCenters : CentersLine L α β) (hαβ : CirclesInter α β) : ∃ C D, OnCircle C α ∧ OnCircle C β ∧ OnCircle D α ∧ OnCircle D β ∧ OppositeSides C D L', '(L : Line) (α β : Circle)', '(hCenters : CentersLine L α β) (hαβ : CirclesInter α β)', '∃ C D, OnCircle C α ∧ OnCircle C β ∧ OnCircle D α ∧ OnCircle D β ∧ OppositeSides C D L', 'Combine the world’s constructions to choose opposite common points.'),
+  authoredLevel('IntersectingCircles', 1, 'Use a given circle', '[IncidenceGeometry] (A B : Point) (α : Circle) (hAα : CenterCircle A α) (hBα : OnCircle B α) : ∃ β, CenterCircle A β ∧ OnCircle B β', '(A B : Point) (α : Circle)', '(hAα : CenterCircle A α) (hBα : OnCircle B α)', '∃ β, CenterCircle A β ∧ OnCircle B β', 'When the requested circle is already in the context, choose it with `use`.'),
+  authoredLevel('IntersectingCircles', 2, 'Construct a circle', '[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) : ∃ α, CenterCircle A α ∧ OnCircle B α', '(A B : Point)', '(hAB : A ≠ B)', '∃ α, CenterCircle A α ∧ OnCircle B α', 'Two distinct points determine a genuine circle.'),
+  authoredLevel('IntersectingCircles', 3, 'Recognize circle intersection', '[IncidenceGeometry] (A B : Point) (α β : Circle) (hBα : OnCircle B α) (hAβ : OnCircle A β) (hAin : InCircle A α) (hBin : InCircle B β) : CirclesInter α β', '(A B : Point) (α β : Circle)', '(hBα : OnCircle B α) (hAβ : OnCircle A β) (hAin : InCircle A α) (hBin : InCircle B β)', 'CirclesInter α β', 'Reciprocal inside/on-circle witnesses show that circles intersect.'),
+  authoredLevel('IntersectingCircles', 4, 'Construct a line', '[IncidenceGeometry] (A B : Point) : ∃ L, OnLine A L ∧ OnLine B L', '(A B : Point)', '', '∃ L, OnLine A L ∧ OnLine B L', 'Construct a line through two points.'),
+  authoredLevel('IntersectingCircles', 5, 'Unpack a construction', '[IncidenceGeometry] (A B : Point) : ∃ L, OnLine A L ∧ OnLine B L', '(A B : Point)', '', '∃ L, OnLine A L ∧ OnLine B L', 'Use `choose` to unpack an existential construction.'),
+  authoredLevel('IntersectingCircles', 6, 'The centers line', '[IncidenceGeometry] (A B : Point) (α β : Circle) (hAB : A ≠ B) (hAα : CenterCircle A α) (hBβ : CenterCircle B β) : ∃ L, CentersLine L α β', '(A B : Point) (α β : Circle)', '(hAB : A ≠ B) (hAα : CenterCircle A α) (hBβ : CenterCircle B β)', '∃ L, CentersLine L α β', 'Package the line through the distinct centers.'),
+  authoredLevel('IntersectingCircles', 7, 'Same side of a line', '[IncidenceGeometry] (P Q : Point) (L : Line) (hPQ : SameSide P Q L) : SameSide P Q L', '(P Q : Point) (L : Line)', '(hPQ : SameSide P Q L)', 'SameSide P Q L', 'SameSide is strict: neither point lies on the line.'),
+  authoredLevel('IntersectingCircles', 8, 'Same-side points are off the line', '[IncidenceGeometry] (P Q : Point) (L : Line) (hPQ : SameSide P Q L) : ¬OnLine P L', '(P Q : Point) (L : Line)', '(hPQ : SameSide P Q L)', '¬OnLine P L', 'A strictly same-side point cannot lie on the line.'),
+  authoredLevel('IntersectingCircles', 9, 'Choose a point off a line', '[IncidenceGeometry] (L : Line) : ∃ P, ¬OnLine P L', '(L : Line)', '', '∃ P, ¬OnLine P L', 'Every line has a point away from it.'),
+  authoredLevel('IntersectingCircles', 10, 'Choose an intersection on one side', '[IncidenceGeometry] (P : Point) (L : Line) (α β : Circle) (hCenters : CentersLine L α β) (hP : ¬OnLine P L) (hαβ : CirclesInter α β) : ∃ C, OnCircle C α ∧ OnCircle C β ∧ SameSide C P L', '(P : Point) (L : Line) (α β : Circle)', '(hCenters : CentersLine L α β) (hP : ¬OnLine P L) (hαβ : CirclesInter α β)', '∃ C, OnCircle C α ∧ OnCircle C β ∧ SameSide C P L', 'Choose the common point on a specified side.'),
+  authoredLevel('IntersectingCircles', 11, 'Opposite sides', '[IncidenceGeometry] (P Q : Point) (L : Line) (hPQ : OppositeSides P Q L) : ¬OnLine P L ∧ ¬OnLine Q L', '(P Q : Point) (L : Line)', '(hPQ : OppositeSides P Q L)', '¬OnLine P L ∧ ¬OnLine Q L', 'Unpack the strict opposite-side relation.'),
+  authoredLevel('IntersectingCircles', 12, 'Choose the opposite side', '[IncidenceGeometry] (P : Point) (L : Line) (hP : ¬OnLine P L) : ∃ Q, OppositeSides P Q L', '(P : Point) (L : Line)', '(hP : ¬OnLine P L)', '∃ Q, OppositeSides P Q L', 'Construct a point strictly on the opposite side.'),
+  authoredLevel('IntersectingCircles', 13, 'Move within one side', '[IncidenceGeometry] (P Q R : Point) (L : Line) (hPQ : OppositeSides P Q L) (hRQ : SameSide R Q L) : OppositeSides P R L', '(P Q R : Point) (L : Line)', '(hPQ : OppositeSides P Q L) (hRQ : SameSide R Q L)', 'OppositeSides P R L', 'Move the second point within its side.'),
+  authoredLevel('IntersectingCircles', 14, 'Big Boss: The two opposite intersections', '[IncidenceGeometry] (L : Line) (α β : Circle) (hCenters : CentersLine L α β) (hαβ : CirclesInter α β) : ∃ C D, OnCircle C α ∧ OnCircle C β ∧ OnCircle D α ∧ OnCircle D β ∧ OppositeSides C D L', '(L : Line) (α β : Circle)', '(hCenters : CentersLine L α β) (hαβ : CirclesInter α β)', '∃ C D, OnCircle C α ∧ OnCircle C β ∧ OnCircle D α ∧ OnCircle D β ∧ OppositeSides C D L', 'Combine the world’s constructions to choose opposite common points.'),
 ];
 
 // ── World list ─────────────────────────────────────────────────────

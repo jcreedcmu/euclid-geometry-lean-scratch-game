@@ -1,0 +1,112 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "id": "lemma-IntersectingCircles_2",
+        "x": 61,
+        "y": 61,
+        "fields": {
+          "THEOREM_BLOCK_LABEL": "theorem IntersectingCircles_2",
+          "THEOREM_NAME": "IntersectingCircles_2",
+          "THEOREM_DECLARATION": "[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) :\n    ∃ α, CenterCircle A α ∧ OnCircle B α"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "euclid_construct_circle",
+              "id": "TlyojALC-K$}1`;~;^hb",
+              "fields": {
+                "CIRCLE": "α",
+                "CENTER_FACT": "hAα",
+                "POINT_FACT": "hBα"
+              },
+              "inputs": {
+                "CENTER": {
+                  "block": {
+                    "type": "prop",
+                    "id": "eW7RJ2+KbfbxB:jvm(MT",
+                    "fields": {
+                      "PROP_NAME": "A"
+                    }
+                  }
+                },
+                "POINT": {
+                  "block": {
+                    "type": "prop",
+                    "id": "nkBFPXKF4d?*d}j1{_n1",
+                    "fields": {
+                      "PROP_NAME": "B"
+                    }
+                  }
+                },
+                "NE": {
+                  "block": {
+                    "type": "prop",
+                    "id": "w+fpHs0!GDn#%m8p$+vs",
+                    "fields": {
+                      "PROP_NAME": "hAB"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_use",
+                  "id": "5Xy$m3,fi}17ox$IPGxK",
+                  "extraState": {
+                    "argCount": 2
+                  },
+                  "inputs": {
+                    "ARG": {
+                      "block": {
+                        "type": "prop",
+                        "id": "eG?G+Iav(?MPyu?ZcvW#",
+                        "fields": {
+                          "PROP_NAME": "α"
+                        }
+                      }
+                    },
+                    "ARG1": {
+                      "shadow": {
+                        "type": "prop",
+                        "id": "J#GI+tdGL5hpwo/DrP5j",
+                        "fields": {
+                          "PROP_NAME": "h"
+                        }
+                      },
+                      "block": {
+                        "type": "prop",
+                        "id": "Dt?3~rY:A^3[nI,Ej:!4",
+                        "fields": {
+                          "PROP_NAME": "hAα"
+                        }
+                      }
+                    },
+                    "ARG2": {
+                      "shadow": {
+                        "type": "prop",
+                        "id": "|+0h%675a;m{qSL-lawQ",
+                        "fields": {
+                          "PROP_NAME": "h"
+                        }
+                      },
+                      "block": {
+                        "type": "prop",
+                        "id": "YhvGOdth4mGtM![bA{mZ",
+                        "fields": {
+                          "PROP_NAME": "hBα"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

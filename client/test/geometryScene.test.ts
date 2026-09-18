@@ -24,8 +24,8 @@ describe('geometry construction bridge', () => {
     expect(circleRequest(s, 'A', 'B')?.circle).toBe('β');
   });
   test('every redesigned level has an authored dependency seed', () => {
-    for (let n = 1; n <= 9; n++) expect(levelSeed('CenterInside', n).length).toBeGreaterThan(0);
-    for (let n = 1; n <= 12; n++) expect(levelSeed('IntersectingCircles', n).length).toBeGreaterThan(0);
+    for (let n = 1; n <= 7; n++) expect(levelSeed('CenterInside', n)).toEqual([]);
+    for (let n = 1; n <= 14; n++) expect(levelSeed('IntersectingCircles', n).length).toBeGreaterThan(0);
     expect(levelSeed('EuclidI1', 1).length).toBe(2);
   });
   test('detached and future blocks cannot create scene objects', () => {

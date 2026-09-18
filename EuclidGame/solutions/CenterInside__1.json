@@ -10,55 +10,20 @@
         "fields": {
           "THEOREM_BLOCK_LABEL": "theorem CenterInside_1",
           "THEOREM_NAME": "CenterInside_1",
-          "THEOREM_DECLARATION": "[IncidenceGeometry] (A B : Point) (α : Circle)\n    (hAα : CenterCircle A α) (hBα : OnCircle B α) :\n    ∃ β, CenterCircle A β ∧ OnCircle B β"
+          "THEOREM_DECLARATION": "[IncidenceGeometry] (P : Point) (h : distance {P, P}ᵤ = 0) :\n    distance {P, P}ᵤ = 0"
         },
         "inputs": {
           "LEMMA_PROOF": {
             "block": {
-              "type": "tactic_use",
-              "id": "_cVQW:EedVJk0qOz57@A",
-              "extraState": {
-                "argCount": 2
-              },
+              "type": "tactic_apply",
+              "id": "Iay!`^OE+j`calTn(TLp",
               "inputs": {
                 "ARG": {
                   "block": {
                     "type": "prop",
-                    "id": "[grQ/SL`iBM8NI+hbGj8",
-                    "fields": {
-                      "PROP_NAME": "α"
-                    }
-                  }
-                },
-                "ARG1": {
-                  "shadow": {
-                    "type": "prop",
-                    "id": "|OgXc!zHsz)4wa/Z[5S#",
+                    "id": "Cc!nPMn/?uIeFvvmTdI8",
                     "fields": {
                       "PROP_NAME": "h"
-                    }
-                  },
-                  "block": {
-                    "type": "prop",
-                    "id": "kHmUt}Q6fn?lT#SSmPgi",
-                    "fields": {
-                      "PROP_NAME": "hAα"
-                    }
-                  }
-                },
-                "ARG2": {
-                  "shadow": {
-                    "type": "prop",
-                    "id": "$Ru:4,cAEcz6.ux5}T0J",
-                    "fields": {
-                      "PROP_NAME": "h"
-                    }
-                  },
-                  "block": {
-                    "type": "prop",
-                    "id": "9K$QzgOhGD/(d?1U(;6K",
-                    "fields": {
-                      "PROP_NAME": "hBα"
                     }
                   }
                 }

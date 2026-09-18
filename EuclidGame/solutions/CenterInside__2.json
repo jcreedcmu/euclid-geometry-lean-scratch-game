@@ -10,93 +10,38 @@
         "fields": {
           "THEOREM_BLOCK_LABEL": "theorem CenterInside_2",
           "THEOREM_NAME": "CenterInside_2",
-          "THEOREM_DECLARATION": "[IncidenceGeometry] (A B : Point) (hAB : A ≠ B) :\n    ∃ α, CenterCircle A α ∧ OnCircle B α"
+          "THEOREM_DECLARATION": "[IncidenceGeometry] (P : Point) : distance {P, P}ᵤ = 0"
         },
         "inputs": {
           "LEMMA_PROOF": {
             "block": {
-              "type": "euclid_construct_circle",
-              "id": "TlyojALC-K$}1`;~;^hb",
+              "type": "euclid_dist_self",
+              "id": "-:Z5^%*yw@THqq9`l-Pc",
               "fields": {
-                "CIRCLE": "α",
-                "CENTER_FACT": "hAα",
-                "POINT_FACT": "hBα"
+                "FACT": "hPP"
               },
               "inputs": {
-                "CENTER": {
-                  "block": {
-                    "type": "prop",
-                    "id": "eW7RJ2+KbfbxB:jvm(MT",
-                    "fields": {
-                      "PROP_NAME": "A"
-                    }
-                  }
-                },
                 "POINT": {
                   "block": {
                     "type": "prop",
-                    "id": "nkBFPXKF4d?*d}j1{_n1",
+                    "id": "?iJ*/saWm6g1MB(TD)@a",
                     "fields": {
-                      "PROP_NAME": "B"
-                    }
-                  }
-                },
-                "NE": {
-                  "block": {
-                    "type": "prop",
-                    "id": "w+fpHs0!GDn#%m8p$+vs",
-                    "fields": {
-                      "PROP_NAME": "hAB"
+                      "PROP_NAME": "P"
                     }
                   }
                 }
               },
               "next": {
                 "block": {
-                  "type": "tactic_use",
-                  "id": "5Xy$m3,fi}17ox$IPGxK",
-                  "extraState": {
-                    "argCount": 2
-                  },
+                  "type": "tactic_apply",
+                  "id": "?%J23]b$NHZS0HAdX$;(",
                   "inputs": {
                     "ARG": {
                       "block": {
                         "type": "prop",
-                        "id": "eG?G+Iav(?MPyu?ZcvW#",
+                        "id": ";!nOUq*#D`_5Jb`uu.c/",
                         "fields": {
-                          "PROP_NAME": "α"
-                        }
-                      }
-                    },
-                    "ARG1": {
-                      "shadow": {
-                        "type": "prop",
-                        "id": "J#GI+tdGL5hpwo/DrP5j",
-                        "fields": {
-                          "PROP_NAME": "h"
-                        }
-                      },
-                      "block": {
-                        "type": "prop",
-                        "id": "Dt?3~rY:A^3[nI,Ej:!4",
-                        "fields": {
-                          "PROP_NAME": "hAα"
-                        }
-                      }
-                    },
-                    "ARG2": {
-                      "shadow": {
-                        "type": "prop",
-                        "id": "|+0h%675a;m{qSL-lawQ",
-                        "fields": {
-                          "PROP_NAME": "h"
-                        }
-                      },
-                      "block": {
-                        "type": "prop",
-                        "id": "YhvGOdth4mGtM![bA{mZ",
-                        "fields": {
-                          "PROP_NAME": "hBα"
+                          "PROP_NAME": "hPP"
                         }
                       }
                     }

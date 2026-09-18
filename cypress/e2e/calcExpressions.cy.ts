@@ -1,6 +1,6 @@
 describe('Round calc expressions', () => {
   for (const reversedCalc of [false, true]) it(`handles reversed distance in ${reversedCalc ? 'the final apply' : 'a calc justification'}`, () => {
-    cy.visit('/#CenterInside/5');
+    cy.visit('/#CenterInside/3');
     cy.get('.modal-close').click();
     cy.contains('.proof-incomplete', 'Proof incomplete', { timeout: 90000 });
     cy.window().then((win: any) => {
