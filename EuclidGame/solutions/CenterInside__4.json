@@ -16,15 +16,15 @@
           "LEMMA_PROOF": {
             "block": {
               "type": "euclid_dist_self",
-              "id": "sTS$mTj)jr?N.+9jgs8T",
+              "id": "SV,MGPz!T:Do_qg6*UJ+",
               "fields": {
-                "FACT": "hAA"
+                "FACT": "hPP"
               },
               "inputs": {
                 "POINT": {
                   "block": {
                     "type": "prop",
-                    "id": "?/vbfiH1+)$Z24Nrd90u",
+                    "id": "BB%}khov1*(CbGzJ!=?|",
                     "fields": {
                       "PROP_NAME": "A"
                     }
@@ -34,7 +34,7 @@
               "next": {
                 "block": {
                   "type": "euclid_dist_pos",
-                  "id": "ZpKzngG[bGq=!sG:@Na_",
+                  "id": "#4C2#nWD/?BsnQ-6Ypi@",
                   "fields": {
                     "FACT": "hpos"
                   },
@@ -42,23 +42,23 @@
                     "DISTANCE": {
                       "block": {
                         "type": "euclid_distance",
-                        "id": "x%BMApy]m15mhNYDUlJ%",
+                        "id": ";?}[f:UOySzHn27}B;Ci",
                         "inputs": {
                           "POINT1": {
                             "block": {
                               "type": "prop",
-                              "id": "s)U@aW%JR@l%{00$2Gp+",
+                              "id": "}*r%[c6O#j-GWt+s8(By",
                               "fields": {
-                                "PROP_NAME": "B"
+                                "PROP_NAME": "A"
                               }
                             }
                           },
                           "POINT2": {
                             "block": {
                               "type": "prop",
-                              "id": "-SBqHdZCK^!FI?MBle*2",
+                              "id": "+4xMO~n1Ls0q-9ZpK-;(",
                               "fields": {
-                                "PROP_NAME": "A"
+                                "PROP_NAME": "B"
                               }
                             }
                           }
@@ -68,7 +68,7 @@
                     "NE": {
                       "block": {
                         "type": "prop",
-                        "id": "0F%L6;MoB*_p,+ksaBKl",
+                        "id": "Ag)G2ucvciv?H(71g_eD",
                         "fields": {
                           "PROP_NAME": "hAB"
                         }
@@ -78,7 +78,7 @@
                   "next": {
                     "block": {
                       "type": "tactic_calc",
-                      "id": "fs0CtqqA{_yP6@Zzn,r$",
+                      "id": "a$K7HiIrXt@4A;RRt;D,",
                       "extraState": {
                         "bubbleCounts": [
                           0,
@@ -94,19 +94,19 @@
                         "LHS": {
                           "shadow": {
                             "type": "prop",
-                            "id": "%vL5h5Trt2me9v7N_tpS",
+                            "id": "6I]jt#MI6!FM5KrNimYb",
                             "fields": {
                               "PROP_NAME": "a"
                             }
                           },
                           "block": {
                             "type": "euclid_distance",
-                            "id": "#|z,DkW.znMkofb+[[~7",
+                            "id": ".O!yY~QZ={eR6VNza$Bw",
                             "inputs": {
                               "POINT1": {
                                 "block": {
                                   "type": "prop",
-                                  "id": "w}+`DcB?sGI+%Ex4qg].",
+                                  "id": "v-w0/IfPmcE=7,8oI(}U",
                                   "fields": {
                                     "PROP_NAME": "A"
                                   }
@@ -115,7 +115,7 @@
                               "POINT2": {
                                 "block": {
                                   "type": "prop",
-                                  "id": "kr/r`of.b^N3:+TF3M](",
+                                  "id": "G?B0g/9/W2bW^s=RRj6/",
                                   "fields": {
                                     "PROP_NAME": "A"
                                   }
@@ -127,7 +127,7 @@
                         "RHS_0": {
                           "shadow": {
                             "type": "prop",
-                            "id": "M*ABqf73,0hdKF8?%%%b",
+                            "id": "$9~=DW}spn(W#6k=|iLa",
                             "fields": {
                               "PROP_NAME": "0"
                             }
@@ -136,28 +136,28 @@
                         "CONCLUDE_0_0": {
                           "block": {
                             "type": "prop",
-                            "id": "0rrIROAH`V={I,1{YB$9",
+                            "id": "I^IgBch7v.B=wcv4v1xY",
                             "fields": {
-                              "PROP_NAME": "hAA"
+                              "PROP_NAME": "hPP"
                             }
                           }
                         },
                         "RHS_1": {
                           "shadow": {
                             "type": "prop",
-                            "id": "#{|E?,J0X%`[y8va*rw=",
+                            "id": "+/NKViP={~Eb^O1GNMz_",
                             "fields": {
                               "PROP_NAME": "b"
                             }
                           },
                           "block": {
                             "type": "euclid_distance",
-                            "id": "#hn)hFOr_KqA@l~WJyMw",
+                            "id": "Irytcg26w]TR=*tG2?8n",
                             "inputs": {
                               "POINT1": {
                                 "block": {
                                   "type": "prop",
-                                  "id": "_+i4zMw_G+/K^X`%o*Jr",
+                                  "id": "*fzW:TVTx4aTov!dX=i+",
                                   "fields": {
                                     "PROP_NAME": "A"
                                   }
@@ -166,7 +166,7 @@
                               "POINT2": {
                                 "block": {
                                   "type": "prop",
-                                  "id": "~lMKzF%!;sn1?oV4H@Ri",
+                                  "id": "e]f;CX{L:,B6@l=+Lgl^",
                                   "fields": {
                                     "PROP_NAME": "B"
                                   }
@@ -178,7 +178,7 @@
                         "CONCLUDE_1_0": {
                           "block": {
                             "type": "prop",
-                            "id": "Z4F033!h8hoP-aE0}P;p",
+                            "id": "|P8!EugY2nYNKanNESd@",
                             "fields": {
                               "PROP_NAME": "hpos"
                             }
@@ -188,12 +188,12 @@
                       "next": {
                         "block": {
                           "type": "tactic_apply",
-                          "id": "S(^@iI+CNrPi891t-fp#",
+                          "id": "d~ktYoB~i?Ba/FM(|^([",
                           "inputs": {
                             "ARG": {
                               "block": {
                                 "type": "prop",
-                                "id": "TR|f2s`[a|P|UQc,0_Dd",
+                                "id": "4-z/8`R7)4EoL1wL=DB^",
                                 "fields": {
                                   "PROP_NAME": "h"
                                 }
@@ -208,6 +208,24 @@
               }
             }
           }
+        }
+      },
+      {
+        "type": "prop",
+        "id": "Xp;]La/i93swQL#nHt2l",
+        "x": 789,
+        "y": 88,
+        "fields": {
+          "PROP_NAME": "A"
+        }
+      },
+      {
+        "type": "prop",
+        "id": "A(Tf0Z3fNUzW4$^7A,Xv",
+        "x": 786,
+        "y": 98,
+        "fields": {
+          "PROP_NAME": "A"
         }
       }
     ]

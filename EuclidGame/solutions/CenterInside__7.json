@@ -1,0 +1,280 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "id": "lemma-CenterInside_7",
+        "x": 61,
+        "y": 61,
+        "fields": {
+          "THEOREM_BLOCK_LABEL": "theorem CenterInside_7",
+          "THEOREM_NAME": "CenterInside_7",
+          "THEOREM_DECLARATION": "[IncidenceGeometry] (A B : Point) (α : Circle)\n    (hAα : CenterCircle A α) (hBα : OnCircle B α) : InCircle A α"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "euclid_dist_self",
+              "id": "NeS;*s$J_0oIFPwnpH,q",
+              "fields": {
+                "FACT": "hAA"
+              },
+              "inputs": {
+                "POINT": {
+                  "block": {
+                    "type": "prop",
+                    "id": "}e/EhWJ0MImb~!U|lMRp",
+                    "fields": {
+                      "PROP_NAME": "A"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "euclid_radius_pos",
+                  "id": "s~8#,*T/*q,*yBa!9J05",
+                  "fields": {
+                    "FACT": "hpos"
+                  },
+                  "inputs": {
+                    "DISTANCE": {
+                      "block": {
+                        "type": "euclid_distance",
+                        "id": ";90JxlP^x1b)2m1EHX_Y",
+                        "inputs": {
+                          "POINT1": {
+                            "block": {
+                              "type": "prop",
+                              "id": "be?3evUA#SG]FdTS_[RR",
+                              "fields": {
+                                "PROP_NAME": "A"
+                              }
+                            }
+                          },
+                          "POINT2": {
+                            "block": {
+                              "type": "prop",
+                              "id": "17_KFTUt~YE+OnPBu~/V",
+                              "fields": {
+                                "PROP_NAME": "B"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "CENTER_FACT": {
+                      "block": {
+                        "type": "prop",
+                        "id": "f9Yd(6efUq{t!)lYPcUA",
+                        "fields": {
+                          "PROP_NAME": "hAα"
+                        }
+                      }
+                    },
+                    "ON_FACT": {
+                      "block": {
+                        "type": "prop",
+                        "id": "L*OW.`-%Tif}fE14MDog",
+                        "fields": {
+                          "PROP_NAME": "hBα"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_calc",
+                      "id": "ev7]ug]0yWRm7;u|}B4y",
+                      "extraState": {
+                        "bubbleCounts": [
+                          0,
+                          0
+                        ]
+                      },
+                      "fields": {
+                        "NAME": "h",
+                        "REL_0": "EQ",
+                        "REL_1": "LT"
+                      },
+                      "inputs": {
+                        "LHS": {
+                          "shadow": {
+                            "type": "prop",
+                            "id": "XKM[4I%PrOyo_Z~~4e6V",
+                            "fields": {
+                              "PROP_NAME": "a"
+                            }
+                          },
+                          "block": {
+                            "type": "euclid_distance",
+                            "id": "_~#K_n`S,@GC0tr6,6Qs",
+                            "inputs": {
+                              "POINT1": {
+                                "block": {
+                                  "type": "prop",
+                                  "id": "vbT!H!API6@hFim:krR`",
+                                  "fields": {
+                                    "PROP_NAME": "A"
+                                  }
+                                }
+                              },
+                              "POINT2": {
+                                "block": {
+                                  "type": "prop",
+                                  "id": "(3v:2/VO7)zy1lCFw9V]",
+                                  "fields": {
+                                    "PROP_NAME": "A"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "RHS_0": {
+                          "shadow": {
+                            "type": "prop",
+                            "id": "xrm/CtnR5:Q`vVZr@Qmd",
+                            "fields": {
+                              "PROP_NAME": "0"
+                            }
+                          }
+                        },
+                        "CONCLUDE_0_0": {
+                          "block": {
+                            "type": "prop",
+                            "id": "pqq(K%5RFp!I-7l1${ag",
+                            "fields": {
+                              "PROP_NAME": "hAA"
+                            }
+                          }
+                        },
+                        "RHS_1": {
+                          "shadow": {
+                            "type": "prop",
+                            "id": "/IW;BaR@w?jN5n{[Dl-B",
+                            "fields": {
+                              "PROP_NAME": "b"
+                            }
+                          },
+                          "block": {
+                            "type": "euclid_distance",
+                            "id": "pf5RS:F#umWZ3aE{I^3f",
+                            "inputs": {
+                              "POINT1": {
+                                "block": {
+                                  "type": "prop",
+                                  "id": "SMMsPiM;RbkBpKLM^o{{",
+                                  "fields": {
+                                    "PROP_NAME": "A"
+                                  }
+                                }
+                              },
+                              "POINT2": {
+                                "block": {
+                                  "type": "prop",
+                                  "id": "|Ba:X4:,ZsvJgQjnSV}v",
+                                  "fields": {
+                                    "PROP_NAME": "B"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "CONCLUDE_1_0": {
+                          "block": {
+                            "type": "prop",
+                            "id": "z3lwmVxT%kjp:3)Hc]wc",
+                            "fields": {
+                              "PROP_NAME": "hpos"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "euclid_inside_dist",
+                          "id": "z[Fk5);ZO#;=_|UZ_}7#",
+                          "fields": {
+                            "FACT": "hCα"
+                          },
+                          "inputs": {
+                            "POINT": {
+                              "block": {
+                                "type": "prop",
+                                "id": "B]vGvMD]!9$+4$kjFjd-",
+                                "fields": {
+                                  "PROP_NAME": "A"
+                                }
+                              }
+                            },
+                            "CIRCLE": {
+                              "block": {
+                                "type": "prop",
+                                "id": "eo)n`j9Dnq@%GOqe,3+$",
+                                "fields": {
+                                  "PROP_NAME": "α"
+                                }
+                              }
+                            },
+                            "CENTER_FACT": {
+                              "block": {
+                                "type": "prop",
+                                "id": "zvW6Q@{+m#z@2-dBwaiA",
+                                "fields": {
+                                  "PROP_NAME": "hAα"
+                                }
+                              }
+                            },
+                            "ON_FACT": {
+                              "block": {
+                                "type": "prop",
+                                "id": "hz]}|Ik@r+.w16,+h3#.",
+                                "fields": {
+                                  "PROP_NAME": "hBα"
+                                }
+                              }
+                            },
+                            "LT_FACT": {
+                              "block": {
+                                "type": "prop",
+                                "id": "LGT@{HF5z4w4J*lu6ayq",
+                                "fields": {
+                                  "PROP_NAME": "h"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_apply",
+                              "id": "G.m?B0lacE1{IfqjBPH/",
+                              "inputs": {
+                                "ARG": {
+                                  "block": {
+                                    "type": "prop",
+                                    "id": "X2dO}2cR6}ZCAHQ:5E_)",
+                                    "fields": {
+                                      "PROP_NAME": "hCα"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}
