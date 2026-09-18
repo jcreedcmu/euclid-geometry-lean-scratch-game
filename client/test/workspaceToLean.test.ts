@@ -441,7 +441,7 @@ describe('workspaceToLean', () => {
       expect(leanCode).toContain('have hcompare := (calc\n');
       expect(leanCode).toContain('distance {A, A}ᵤ = 0 := by conclude [hAA]');
       expect(leanCode).toContain('_ < distance {A, B}ᵤ := by conclude [hpos])\n');
-      expect(leanCode).toContain('apply hcompare');
+      expect(leanCode).toContain('geometry_apply hcompare');
       expect(leanCode).not.toContain('rw [');
       expect(leanCode).not.toContain('rewrite');
     });

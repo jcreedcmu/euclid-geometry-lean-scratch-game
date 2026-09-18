@@ -42,18 +42,18 @@
                     "POINT1": {
                       "block": {
                         "type": "prop",
-                        "id": "BE{eL_v*TJj)@cc-aK+f",
+                        "id": "Wwz2lWDr$tyM2lq{Na~(",
                         "fields": {
-                          "PROP_NAME": "A"
+                          "PROP_NAME": "B"
                         }
                       }
                     },
                     "POINT2": {
                       "block": {
                         "type": "prop",
-                        "id": "Wwz2lWDr$tyM2lq{Na~(",
+                        "id": "BE{eL_v*TJj)@cc-aK+f",
                         "fields": {
-                          "PROP_NAME": "B"
+                          "PROP_NAME": "A"
                         }
                       }
                     },
@@ -151,7 +151,7 @@
                                   "type": "prop",
                                   "id": "bj,jz=_p-1VukHYIQ)w8",
                                   "fields": {
-                                    "PROP_NAME": "A"
+                                    "PROP_NAME": "B"
                                   }
                                 }
                               },
@@ -160,7 +160,7 @@
                                   "type": "prop",
                                   "id": "WP2*f]M5*SMz^R%G-vyD",
                                   "fields": {
-                                    "PROP_NAME": "B"
+                                    "PROP_NAME": "A"
                                   }
                                 }
                               }

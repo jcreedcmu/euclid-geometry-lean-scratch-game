@@ -65,13 +65,15 @@ attribute [grind =] Int.cast_natCast
 attribute [grind =] Rat.cast_natCast
 
 macro "conclude" "[" t:term,* "]" : tactic => do
-  \`(tactic| iterate 5 (try (first
+  \`(tactic| first
+    | (first | $[geometry_apply $t:term]* | fail)
+    | iterate 5 (try (first
     | rel [$t,*]
     | (fail_if_no_progress simp [$[$t:term],*])
     | (fail_if_no_progress field_simp [$[$t:term],*])
     | ring_nf | norm_num | norm_cast
     | linarith only [$t,*] | nlinarith only [$t,*]
-    | positivity | abel | omega)))
+    | positivity | abel | omega))))
 
 def FunLimAt (f : ℝ → ℝ) (L : ℝ) (c : ℝ) : Prop :=
   ∀ ε > 0, ∃ δ > 0, ∀ y ≠ c, |y - c| < δ → |f y - L| < ε

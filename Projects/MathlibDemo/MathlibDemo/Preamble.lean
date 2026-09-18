@@ -12,6 +12,7 @@ Anything that varies per level (e.g. domain-specific definitions like
 `client/src/LevelEvaluator.ts`, not here.
 -/
 import EuclidGeometry
+import MathlibDemo.GeometryApply
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr.Core

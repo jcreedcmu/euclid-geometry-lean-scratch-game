@@ -520,7 +520,7 @@ function blockToChunks(
     case 'tactic_cases':
     case 'tactic_induction':
     case 'tactic_obtain': {
-      const tacticName = tp.replace('tactic_', '');
+      const tacticName = tp === 'tactic_apply' ? 'geometry_apply' : tp.replace('tactic_', '');
       const argChunks = blockToChunks(inputBlock(inputs['ARG']), '');
       chunks = [
         ...indentChunk,

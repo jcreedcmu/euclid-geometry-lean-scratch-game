@@ -1,0 +1,46 @@
+import EuclidGeometry
+
+/-!
+Hidden matching for the geometry game's `apply` and `calc` blocks.
+
+Inspired by Vladimir Sedlacek's `perm` / `length_nf` in
+SyntheticEuclid4/tactics.lean (Apache-2.0), which sorts free-variable names.
+Here Lean's ordered simplifier provides a consistent expression order, also
+for compound point terms and binders. Only the explicitly listed geometric
+symmetries are allowed; no arithmetic or arbitrary commutativity is added.
+The supplied proof is transported by a kernel-checked equality. Existing local
+facts and the student's block expressions are not rewritten.
+-/
+
+namespace EuclidGameTactic
+open Lean Meta Elab Tactic
+
+private def applyModuloGeometry (goal : MVarId) (proof : Expr) : MetaM (List MVarId) := do
+  let saved ← saveState
+  try
+    return ← goal.apply proof
+  catch originalError =>
+    saved.restore
+    try
+      let rules : List Name := [``EuclidGeometry.pointPair_comm,
+        ``EuclidGeometry.distance_comm, ``IncidenceGeometry.length_symm]
+      let ctx ← Simp.mkContext
+        (config := { zeta := false, zetaDelta := false })
+        (simpTheorems := #[← rules.foldlM (·.addConst ·) {}])
+        (congrTheorems := ← getSimpCongrTheorems)
+      let type ← inferType proof
+      let (normalized, _) ← simp type ctx
+      let some (proof', _) ← applySimpResult goal proof type normalized (mayCloseGoal := false)
+        | throw originalError
+      let (some goal', _) ← simpTarget goal ctx (mayCloseGoal := false)
+        | throw originalError
+      goal'.apply proof'
+    catch _ =>
+      saved.restore
+      throw originalError
+
+/-- Ordinary apply first; retry modulo proved unordered-endpoint symmetries. -/
+elab "geometry_apply " t:term : tactic =>
+  evalApplyLikeTactic applyModuloGeometry t
+
+end EuclidGameTactic
