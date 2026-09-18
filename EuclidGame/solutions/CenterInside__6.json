@@ -16,7 +16,7 @@
           "LEMMA_PROOF": {
             "block": {
               "type": "euclid_dist_self",
-              "id": "T+,8SkGERv/.g4uG.=aV",
+              "id": "N6]q(Dc!$*Xj{n=b}SC4",
               "fields": {
                 "FACT": "hPP"
               },
@@ -24,7 +24,7 @@
                 "POINT": {
                   "block": {
                     "type": "prop",
-                    "id": "S+hyZ7sGR|[N4|fhnH*)",
+                    "id": "L}%m@W4c`BW;h0]t=+,p",
                     "fields": {
                       "PROP_NAME": "A"
                     }
@@ -34,7 +34,7 @@
               "next": {
                 "block": {
                   "type": "euclid_dist_pos",
-                  "id": "py-nW*1eAN]}(/SPvIm3",
+                  "id": "[rKy8Hl8CMS6H50Hcx8D",
                   "fields": {
                     "FACT": "hpos"
                   },
@@ -42,7 +42,7 @@
                     "POINT1": {
                       "block": {
                         "type": "prop",
-                        "id": "oo)8l`WVKOYlRugmO+@u",
+                        "id": "BE{eL_v*TJj)@cc-aK+f",
                         "fields": {
                           "PROP_NAME": "A"
                         }
@@ -51,7 +51,7 @@
                     "POINT2": {
                       "block": {
                         "type": "prop",
-                        "id": "#Tk$RC?uS%N06_[IIy!E",
+                        "id": "Wwz2lWDr$tyM2lq{Na~(",
                         "fields": {
                           "PROP_NAME": "B"
                         }
@@ -60,7 +60,7 @@
                     "NE": {
                       "block": {
                         "type": "prop",
-                        "id": "L=)%N5D_A6mJz)jMVgsv",
+                        "id": "xw%/3~tkVGSw,~*Q1HwX",
                         "fields": {
                           "PROP_NAME": "hAB"
                         }
@@ -70,7 +70,7 @@
                   "next": {
                     "block": {
                       "type": "tactic_calc",
-                      "id": "grOe@}b8d]?@`ThkIr^~",
+                      "id": "FIi9(dju3e7*PL0HKi|3",
                       "extraState": {
                         "bubbleCounts": [
                           0,
@@ -79,26 +79,98 @@
                       },
                       "fields": {
                         "NAME": "h",
-                        "LHS": "distance {A, A}ᵤ",
                         "REL_0": "EQ",
-                        "RHS_0": "0",
-                        "REL_1": "LT",
-                        "RHS_1": "distance {A, B}ᵤ"
+                        "REL_1": "LT"
                       },
                       "inputs": {
+                        "LHS": {
+                          "shadow": {
+                            "type": "prop",
+                            "id": "Pstk]ElTI$6.85NBcEcc",
+                            "fields": {
+                              "PROP_NAME": "a"
+                            }
+                          },
+                          "block": {
+                            "type": "euclid_distance",
+                            "id": "l]u/^3UlJN(/Mz{Goq2.",
+                            "inputs": {
+                              "POINT1": {
+                                "block": {
+                                  "type": "prop",
+                                  "id": "Ub*Ae[2;IKboSh/N}YNU",
+                                  "fields": {
+                                    "PROP_NAME": "A"
+                                  }
+                                }
+                              },
+                              "POINT2": {
+                                "block": {
+                                  "type": "prop",
+                                  "id": "oa7x8oz?ZS:$Y)IUN]cS",
+                                  "fields": {
+                                    "PROP_NAME": "A"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "RHS_0": {
+                          "shadow": {
+                            "type": "prop",
+                            "id": "tcem4YsKE]Jal}m9#eCt",
+                            "fields": {
+                              "PROP_NAME": "0"
+                            }
+                          }
+                        },
                         "CONCLUDE_0_0": {
                           "block": {
                             "type": "prop",
-                            "id": "ut4m%@qP~+35a=jxsb}?",
+                            "id": ".a6*_m`U_q)FSFEPqi9r",
                             "fields": {
                               "PROP_NAME": "hPP"
+                            }
+                          }
+                        },
+                        "RHS_1": {
+                          "shadow": {
+                            "type": "prop",
+                            "id": "a[~m2z|62[a+a}i!sR{8",
+                            "fields": {
+                              "PROP_NAME": "b"
+                            }
+                          },
+                          "block": {
+                            "type": "euclid_distance",
+                            "id": "|~;uDbenN%Mowbpn[irf",
+                            "inputs": {
+                              "POINT1": {
+                                "block": {
+                                  "type": "prop",
+                                  "id": "bj,jz=_p-1VukHYIQ)w8",
+                                  "fields": {
+                                    "PROP_NAME": "A"
+                                  }
+                                }
+                              },
+                              "POINT2": {
+                                "block": {
+                                  "type": "prop",
+                                  "id": "WP2*f]M5*SMz^R%G-vyD",
+                                  "fields": {
+                                    "PROP_NAME": "B"
+                                  }
+                                }
+                              }
                             }
                           }
                         },
                         "CONCLUDE_1_0": {
                           "block": {
                             "type": "prop",
-                            "id": "~HiI@|i5;YZVEX.pIOhj",
+                            "id": "@r;O#p!F-2$2!XJf7nWZ",
                             "fields": {
                               "PROP_NAME": "hpos"
                             }
@@ -108,12 +180,12 @@
                       "next": {
                         "block": {
                           "type": "tactic_apply",
-                          "id": ";hmKMH6qG7R*6eKyNaY.",
+                          "id": "[DoE/`s$.4Id`CGk4uYq",
                           "inputs": {
                             "ARG": {
                               "block": {
                                 "type": "prop",
-                                "id": "WMty_MP3Q)WTcm}z`C#x",
+                                "id": "l6+4iG@LoEZse6xGbBIT",
                                 "fields": {
                                   "PROP_NAME": "h"
                                 }

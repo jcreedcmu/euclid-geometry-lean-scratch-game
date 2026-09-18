@@ -361,7 +361,7 @@ function blockToChunks(
       const point1 = valueText('POINT1', 'P');
       const point2 = valueText('POINT2', 'Q');
       const ne = valueText('NE', 'hPQ');
-      const positive = `dist_pos_of_ne (P := ${point1}) (Q := ${point2}) ${ne}`;
+      const positive = `dist_pos_of_ne (P := ${point1}) (Q := ${point2}) (by first | apply (${ne}) | apply Ne.symm (${ne}))`;
       chunks = [...indentChunk, chunk(`have ${fields['FACT'] ?? 'hpos'} := ${positive}\n`, blockId)];
       break;
     }
@@ -820,12 +820,14 @@ function blockToChunks(
       };
       chunks = [
         ...indentChunk,
-        chunk(`have ${name} := calc\n`, blockId),
+        chunk(`have ${name} := (calc\n`, blockId),
         chunk(`${indent}  ${lhs} ${relSym(fields['REL_0'])} ${valueText('RHS_0', fields['RHS_0'] ?? '_')} := by conclude [${concludeArgs(0)}]\n`, blockId),
       ];
       for (let i = 1; `RHS_${i}` in fields || `RHS_${i}` in inputs || `REL_${i}` in fields; i++) {
         chunks.push(chunk(`${indent}  _ ${relSym(fields[`REL_${i}`])} ${valueText(`RHS_${i}`, fields[`RHS_${i}`] ?? '_')} := by conclude [${concludeArgs(i)}]\n`, blockId));
       }
+      const lastRow = chunks[chunks.length - 1];
+      lastRow.text = lastRow.text.replace(/\n$/, ')\n');
       break;
     }
 

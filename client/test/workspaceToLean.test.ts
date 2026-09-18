@@ -394,7 +394,7 @@ describe('workspaceToLean', () => {
         '[IncidenceGeometry] (P Q : Point) (hPQ : P ≠ Q) : 0 < distance {P, Q}ᵤ',
         { type: 'euclid_dist_pos', fields: { FACT: 'hPQpos' } },
       )));
-      expect(leanCode).toContain('have hPQpos := dist_pos_of_ne (P := P) (Q := Q) hPQ');
+      expect(leanCode).toContain('have hPQpos := dist_pos_of_ne (P := P) (Q := Q) (by first | apply (hPQ) | apply Ne.symm (hPQ))');
       expect(leanCode).not.toContain('apply dist_pos_of_ne');
     });
 
@@ -436,11 +436,11 @@ describe('workspaceToLean', () => {
 
       expect(leanCode).toContain('have hAA : distance {A, A}ᵤ = 0 := dist_self A');
       expect(leanCode).toContain(
-        'have hpos := dist_pos_of_ne (P := A) (Q := B) hAB',
+        'have hpos := dist_pos_of_ne (P := A) (Q := B) (by first | apply (hAB) | apply Ne.symm (hAB))',
       );
-      expect(leanCode).toContain('have hcompare := calc\n');
+      expect(leanCode).toContain('have hcompare := (calc\n');
       expect(leanCode).toContain('distance {A, A}ᵤ = 0 := by conclude [hAA]');
-      expect(leanCode).toContain('_ < distance {A, B}ᵤ := by conclude [hpos]');
+      expect(leanCode).toContain('_ < distance {A, B}ᵤ := by conclude [hpos])\n');
       expect(leanCode).toContain('apply hcompare');
       expect(leanCode).not.toContain('rw [');
       expect(leanCode).not.toContain('rewrite');

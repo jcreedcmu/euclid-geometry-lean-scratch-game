@@ -12,6 +12,13 @@ const code = (state: SerializedWorkspace) => workspaceToLean({ blocks: { blocks:
 
 describe('calc expression sockets', () => {
   beforeAll(() => defineBlocks());
+  test('a single calc row is parenthesized too', () => {
+    const result = code({ blocks: { blocks: [{ type: 'tactic_calc',
+      fields: { NAME: 'h', REL_0: 'EQ' },
+      inputs: { LHS: dist('A', 'A'), RHS_0: { block: { type: 'term_zero' } }, CONCLUDE_0_0: prop('hPP') },
+    }] } });
+    expect(result).toContain('have h := (calc\n    distance {A, A}ᵤ = 0 := by conclude [hPP])\n');
+  });
   test('distance and zero blocks survive a Blockly round trip and generate Lean', () => {
     const ws = new Blockly.Workspace();
     const calc = Blockly.serialization.blocks.append({
