@@ -250,6 +250,13 @@ uses those names to finish the level.
 Introduce the equal-radii rule. The block records a named distance equality
 with **Have** and accepts the two on-circle facts in either order.
 
+The diagram also unlocks an equal-radii measuring tool, drawn as a circle with
+two radii. The player selects a center and then two points. Each selection is
+accepted only when the checked Lean context contains one circle with the first
+point as its center and both remaining points on that circle. The tool then
+prepares the same named **Have** block; dragging it into the proof lets Lean
+verify the three incidence facts and the resulting radius equality.
+
 ### Level 6: Recognize an equilateral triangle
 
 Introduce the concluding rule for `Equilateral A B C`: the player supplies

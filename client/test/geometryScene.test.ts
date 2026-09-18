@@ -1,5 +1,5 @@
 import { buildScene, circleRequest, distinctProof, levelSeed } from '../src/geometry/scene';
-import { geometryTools } from '../src/geometry/tools';
+import { equalRadiiFacts, geometryTools } from '../src/geometry/tools';
 import type { GeometryState } from '../src/LevelEvaluator';
 
 const state: GeometryState = {
@@ -15,9 +15,35 @@ describe('geometry construction bridge', () => {
     expect(geometryTools[0].prepare(['A', 'A'], state)).toBe('First prove A ≠ A.');
   });
   test('line construction does not invent a distinctness requirement', () => {
-    const result = geometryTools[1].prepare(['A', 'B'], { ...state, relations: [] });
+    const result = geometryTools.find(t => t.id === 'line')!.prepare(['A', 'B'], { ...state, relations: [] });
     expect(typeof result).toBe('object');
     if (typeof result !== 'string') expect(result.block.type).toBe('euclid_construct_line');
+  });
+  test('equal-radii tool requires one checked circle and prepares its proof block', () => {
+    const s: GeometryState = {
+      objects: [...state.objects, { id: 'C', name: 'C', kind: 'Point' }, { id: 'alpha', name: 'α', kind: 'Circle' }],
+      relations: [
+        ...state.relations,
+        { hypId: 'ca', hypName: 'hAα', kind: 'CenterCircle', args: ['A', 'α'] },
+        { hypId: 'ba', hypName: 'hBα', kind: 'OnCircle', args: ['B', 'α'] },
+        { hypId: 'cc', hypName: 'hCα', kind: 'OnCircle', args: ['C', 'α'] },
+      ],
+    };
+    expect(equalRadiiFacts(s, 'A', 'B', 'C')?.circle).toBe('α');
+    expect(equalRadiiFacts(s, 'B', 'A', 'C')).toBeUndefined();
+    const tool = geometryTools.find(t => t.id === 'radii')!;
+    expect(tool.eligible?.([], 'A', s)).toBe(true);
+    expect(tool.eligible?.(['A'], 'C', s)).toBe(true);
+    expect(tool.eligible?.(['A', 'C'], 'B', s)).toBe(true);
+    const result = tool.prepare(['A', 'C', 'B'], s);
+    expect(typeof result).toBe('object');
+    if (typeof result !== 'string') {
+      expect(result.block.type).toBe('euclid_equal_radii');
+      expect(result.block.fields).toMatchObject({ LEFT: 'distance {A, C}ᵤ', RIGHT: 'distance {A, B}ᵤ' });
+      expect(result.block.inputs?.CENTER_FACT.block?.fields?.PROP_NAME).toBe('hAα');
+      expect(result.block.inputs?.POINT1_FACT.block?.fields?.PROP_NAME).toBe('hCα');
+      expect(result.block.inputs?.POINT2_FACT.block?.fields?.PROP_NAME).toBe('hBα');
+    }
   });
   test('circle names avoid names already in the context', () => {
     const s: GeometryState = { ...state, objects: [...state.objects, { id: 'c', name: 'α', kind: 'Circle' }] };

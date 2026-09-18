@@ -58,6 +58,15 @@ export function GeometryDiagram(props: Props) {
     const click = (name: string) => {
       const { state: current, tool: active, selected: chosen, busy } = live.current;
       if (!active || !current || busy) return;
+      if (active.eligible && !active.eligible(chosen, name, current)) {
+        const error = chosen.length === 0
+          ? `There is no checked circle centered at ${name}.`
+          : chosen.length === 1
+            ? `There is no checked circle centered at ${chosen[0]} and passing through ${name}.`
+            : `${name} is not proved to lie on the same circle as ${chosen[1]}.`;
+        setMessage(error);
+        return;
+      }
       const next = [...chosen, name];
       if (next.length < active.prompts.length) {
         live.current.selected = next;
@@ -183,7 +192,12 @@ export function GeometryDiagram(props: Props) {
 
   useEffect(() => {
     for (const [name, p] of pointElements.current) {
-      const eligible = toolId === 'circle' && selected.length && state ? !!distinctProof(state, selected[0], name) : true;
+      const active = geometryTools.find(t => t.id === toolId);
+      const eligible = state && active?.eligible
+        ? active.eligible(selected, name, state)
+        : toolId === 'circle' && selected.length && state
+          ? !!distinctProof(state, selected[0], name)
+          : true;
       const color = selected.includes(name) ? '#e89313' : !eligible ? '#9ca3af' : toolId ? '#17804d' : '#3451a4';
       p.setAttribute({ fillColor: color, strokeColor: color });
     }
@@ -198,13 +212,19 @@ export function GeometryDiagram(props: Props) {
           <path fill="currentColor" d={typeof faHandPointer.icon[4] === 'string' ? faHandPointer.icon[4] : faHandPointer.icon[4].join(' ')} />
         </svg>
       </button>
-      {tools.map(t => <button type="button" key={t.id} aria-label={t.label} className={t.id === 'circle' ? 'geometry-icon-tool' : undefined} aria-pressed={toolId === t.id}
+      {tools.map(t => <button type="button" key={t.id} aria-label={t.label} className={t.id === 'circle' || t.id === 'radii' ? 'geometry-icon-tool' : undefined} aria-pressed={toolId === t.id}
         disabled={!state || props.busy || props.complete || !t.available(state)}
-        title={t.id === 'circle' ? 'Circle — choose center and point; requires a proved inequality' : 'Construct a line through two points'}
+        title={t.id === 'circle' ? 'Circle — choose center and point; requires a proved inequality'
+          : t.id === 'radii' ? 'Equal radii — choose a center and two checked points on one circle'
+            : 'Construct a line through two points'}
         onClick={() => { setToolId(t.id); setSelected([]); setPrepared(undefined); setMessage(t.prompts[0]); }}>
         {t.id === 'circle' ? <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" strokeWidth="2" />
           <path d="M16 16 L25.6 8.8" fill="none" stroke="currentColor" strokeWidth="2" />
+          <circle cx="16" cy="16" r="2" fill="currentColor" />
+        </svg> : t.id === 'radii' ? <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" strokeWidth="2" />
+          <path d="M16 16 L7.5 7.5 M16 16 L27.2 20.3" fill="none" stroke="currentColor" strokeWidth="2.4" />
           <circle cx="16" cy="16" r="2" fill="currentColor" />
         </svg> : t.label}
       </button>)}
