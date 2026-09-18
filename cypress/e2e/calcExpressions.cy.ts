@@ -1,5 +1,5 @@
 describe('Round calc expressions', () => {
-  it('completes the comparison level using distance and zero blocks', () => {
+  for (const reversedCalc of [false, true]) it(`handles reversed distance in ${reversedCalc ? 'the final apply' : 'a calc justification'}`, () => {
     cy.visit('/#CenterInside/5');
     cy.get('.modal-close').click();
     cy.contains('.proof-incomplete', 'Proof incomplete', { timeout: 90000 });
@@ -17,11 +17,12 @@ describe('Round calc expressions', () => {
       };
       const self = make('euclid_dist_self', { FACT: 'hAA' }); plug(self, 'POINT', prop('A'));
       const pos = make('euclid_dist_pos', { FACT: 'hpos' });
-      plug(pos, 'POINT1', prop('A')); plug(pos, 'POINT2', prop('B')); plug(pos, 'NE', prop('hAB'));
+      plug(pos, 'POINT1', prop('B')); plug(pos, 'POINT2', prop('A')); plug(pos, 'NE', prop('hAB'));
       const calc = make('tactic_calc', { NAME: 'hcompare', REL_0: 'EQ' });
       calc.loadExtraState({ bubbleCounts: [0, 0] }); calc.setFieldValue('LT', 'REL_1');
       plug(calc, 'LHS', distance('A', 'A')); plug(calc, 'RHS_0', make('term_zero'));
-      plug(calc, 'RHS_1', distance('A', 'B')); plug(calc, 'CONCLUDE_0_0', prop('hAA')); plug(calc, 'CONCLUDE_1_0', prop('hpos'));
+      plug(calc, 'RHS_1', reversedCalc ? distance('B', 'A') : distance('A', 'B'));
+      plug(calc, 'CONCLUDE_0_0', prop('hAA')); plug(calc, 'CONCLUDE_1_0', prop('hpos'));
       const apply = make('tactic_apply'); plug(apply, 'ARG', prop('hcompare'));
       self.nextConnection.connect(pos.previousConnection); pos.nextConnection.connect(calc.previousConnection);
       calc.nextConnection.connect(apply.previousConnection);
@@ -37,6 +38,6 @@ describe('Round calc expressions', () => {
       ws.setScale(0.6);
       ws.centerOnBlock(ws.getAllBlocks(false).find((b: any) => b.type === 'tactic_calc').id);
     });
-    cy.screenshot('round-calc-expressions');
+    cy.screenshot(`round-calc-expressions-${reversedCalc ? 'reversed-apply' : 'reversed-justification'}`);
   });
 });

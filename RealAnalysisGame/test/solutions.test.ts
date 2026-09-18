@@ -28,10 +28,11 @@ const SOLUTIONS_DIR = 'RealAnalysisGame/solutions';
 const norm = (s: string): string => s.replace(/\s+/g, ' ').trim();
 
 /** The block generator uses the game's explicit, order-insensitive `use_only`.
- * Reference proofs predate that pedagogical spelling, so erase only `only`
- * when comparing their otherwise identical tactic transcripts. */
+ * Reference proofs predate that pedagogical spelling and the geometry-aware
+ * apply wrapper. The wrapper tries ordinary apply first (unchanged for these
+ * analysis proofs); compare their underlying tactic transcripts. */
 const normForLedger = (s: string): string =>
-  norm(s).replace(/\buse_only\b/g, 'use');
+  norm(s).replace(/\buse_only\b/g, 'use').replace(/\bgeometry_apply\b/g, 'apply');
 
 /** Proof body = everything after the lemma's first `:= by`, with the synthetic
  * trailing `skip` marker-anchor (added by the lemma codegen, not a real tactic)

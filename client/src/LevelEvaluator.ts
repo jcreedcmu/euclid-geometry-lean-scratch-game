@@ -66,8 +66,8 @@ attribute [grind =] Rat.cast_natCast
 
 macro "conclude" "[" t:term,* "]" : tactic => do
   \`(tactic| first
-    | (first | $[geometry_apply $t:term]* | fail)
-    | iterate 5 (try (first
+    | (first | fail $[| (solve | geometry_apply $t:term)]*)
+    | (geometry_normalize; iterate 5 (try (first
     | rel [$t,*]
     | (fail_if_no_progress simp [$[$t:term],*])
     | (fail_if_no_progress field_simp [$[$t:term],*])

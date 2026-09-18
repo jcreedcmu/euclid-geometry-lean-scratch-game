@@ -43,4 +43,9 @@ private def applyModuloGeometry (goal : MVarId) (proof : Expr) : MetaM (List MVa
 elab "geometry_apply " t:term : tactic =>
   evalApplyLikeTactic applyModuloGeometry t
 
+/-- Used only inside a calc justification's local proof context. -/
+macro "geometry_normalize" : tactic =>
+  `(tactic| simp only [EuclidGeometry.pointPair_comm,
+    EuclidGeometry.distance_comm, IncidenceGeometry.length_symm] at *)
+
 end EuclidGameTactic
