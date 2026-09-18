@@ -167,7 +167,7 @@ function blockToChunks(
   const inputs = block.inputs ?? {};
   const blockId = block.id;
   const valueText = (name: string, fallback: string): string => {
-    const value = blockToChunks(inputs[name]?.block, '').map(c => c.text).join('').trim();
+    const value = blockToChunks(inputBlock(inputs[name]), '').map(c => c.text).join('').trim();
     return value || fallback;
   };
 
@@ -341,6 +341,14 @@ function blockToChunks(
       break;
     }
 
+    case 'euclid_distance': {
+      chunks = [chunk(`distance {${valueText('POINT1', '_')}, ${valueText('POINT2', '_')}}ᵤ`, blockId)];
+      break;
+    }
+    case 'term_zero': {
+      chunks = [chunk('0', blockId)];
+      break;
+    }
     case 'euclid_dist_self': {
       const point = valueText('POINT', 'P');
       chunks = [...indentChunk, chunk(
@@ -798,7 +806,7 @@ function blockToChunks(
 
     case 'tactic_calc': {
       const name = fields['NAME'] ?? 'h';
-      const lhs = fields['LHS'] ?? 'a';
+      const lhs = valueText('LHS', fields['LHS'] ?? '_');
       const relSym = (r: string | undefined) =>
         ({ 'LEQ': '≤', 'LT': '<' } as Record<string, string>)[r ?? ''] ?? '=';
       const concludeArgs = (stepIdx: number): string => {
@@ -813,10 +821,10 @@ function blockToChunks(
       chunks = [
         ...indentChunk,
         chunk(`have ${name} := calc\n`, blockId),
-        chunk(`${indent}  ${lhs} ${relSym(fields['REL_0'])} ${fields['RHS_0'] ?? 'b'} := by conclude [${concludeArgs(0)}]\n`, blockId),
+        chunk(`${indent}  ${lhs} ${relSym(fields['REL_0'])} ${valueText('RHS_0', fields['RHS_0'] ?? '_')} := by conclude [${concludeArgs(0)}]\n`, blockId),
       ];
-      for (let i = 1; `RHS_${i}` in fields; i++) {
-        chunks.push(chunk(`${indent}  _ ${relSym(fields[`REL_${i}`])} ${fields[`RHS_${i}`]} := by conclude [${concludeArgs(i)}]\n`, blockId));
+      for (let i = 1; `RHS_${i}` in fields || `RHS_${i}` in inputs || `REL_${i}` in fields; i++) {
+        chunks.push(chunk(`${indent}  _ ${relSym(fields[`REL_${i}`])} ${valueText(`RHS_${i}`, fields[`RHS_${i}`] ?? '_')} := by conclude [${concludeArgs(i)}]\n`, blockId));
       }
       break;
     }

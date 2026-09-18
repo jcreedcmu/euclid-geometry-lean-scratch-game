@@ -237,6 +237,7 @@ function permissionsForBlocks(blocks: readonly string[], choose = false): LevelP
   const apply = blocks.includes('tactic_apply');
   return [
     ...blocks.map(tacticName => ({ t: 'allowTactic' as const, tacticName })),
+    ...(blocks.includes('tactic_calc') ? ['euclid_distance', 'term_zero'].map(tacticName => ({ t: 'allowTactic' as const, tacticName })) : []),
     { t: 'allowAffordance', affordance: 'use' },
     ...(apply ? [{ t: 'allowAffordance' as const, affordance: 'apply' as const }] : []),
     ...(choose ? [{ t: 'allowAffordance' as const, affordance: 'choose' as const }] : []),

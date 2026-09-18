@@ -4,20 +4,23 @@ import * as Blockly from 'blockly';
 
 import { defineBlocks, isGeometryName } from '../src/blocks';
 import { workspaceToLean } from '../src/workspaceToLean';
+import { migrateCalcInputs } from '../src/calcMigration';
 
 describe('authored Euclid solutions', () => {
   beforeAll(() => defineBlocks());
   test('distance comparisons reuse the multi-row calc block', () => {
     const workspace = new Blockly.Workspace();
     const positive = workspace.newBlock('euclid_dist_pos');
-    const compare = Blockly.serialization.blocks.append({
+    const compare = Blockly.serialization.blocks.append(migrateCalcInputs({
       type: 'tactic_calc', extraState: { bubbleCounts: [0, 0] },
       fields: { NAME: 'hcompare', LHS: 'distance {A, A}ᵤ', REL_0: 'EQ', RHS_0: '0', REL_1: 'LT', RHS_1: 'distance {A, B}ᵤ' },
-    }, workspace);
+    }), workspace);
     expect(positive.getInput('SELF_FACT')).toBeNull();
     expect(compare.getInput('CONCLUDE_0_0')).not.toBeNull();
     expect(compare.getInput('CONCLUDE_1_0')).not.toBeNull();
     expect(compare.getFieldValue('REL_1')).toBe('LT');
+    expect(compare.getInputTargetBlock('LHS')?.getFieldValue('PROP_NAME')).toBe('distance {A, A}ᵤ');
+    expect(compare.getInputTargetBlock('RHS_1')?.getFieldValue('PROP_NAME')).toBe('distance {A, B}ᵤ');
     expect(compare.getField('GOAL_AT')).toBeNull();
     workspace.dispose();
   });

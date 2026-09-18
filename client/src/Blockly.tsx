@@ -4,6 +4,7 @@ import * as blockly from 'blockly'
 import type { ContextMenuRegistry, BlockSvg } from 'blockly'
 import * as blocks from './blocks'
 import { FieldTheoremStatement } from './blocks'
+import { migrateCalcInputs } from './calcMigration'
 import { toolbox as defaultToolbox, filterToolbox } from './toolbox'
 import { workspaceToLean, WorkspaceToLeanResult, SourceInfo, type SerializedBlock } from './workspaceToLean'
 import { resolveMarkerLocation, MarkerLocation } from './markerResolve'
@@ -125,7 +126,7 @@ function useBlockly(
     });
     wsRef.current = ws;
     if (initialData) {
-      blockly.serialization.workspaces.load(initialData, ws);
+      blockly.serialization.workspaces.load(migrateCalcInputs(initialData), ws);
     }
     // DEBUGGING LOAD AND SAVE
     (window as any).workspace = ws;
@@ -136,7 +137,7 @@ function useBlockly(
     };
     (window as any).loadWorkspace = () => {
       const state = JSON.parse(localStorage.getItem('workspace-state'));
-      blockly.serialization.workspaces.load(state, ws);
+      blockly.serialization.workspaces.load(migrateCalcInputs(state), ws);
     };
 
     // Register context menu item for showing goal state
@@ -238,7 +239,7 @@ export const Blockly = forwardRef<BlocklyHandle, BlocklyProps>((props, ref) => {
     },
     loadWorkspace: (data: BlocklyState) => {
       if (wsRef.current) {
-        blockly.serialization.workspaces.load(data, wsRef.current);
+        blockly.serialization.workspaces.load(migrateCalcInputs(data), wsRef.current);
       }
     },
     saveWorkspace: () => {

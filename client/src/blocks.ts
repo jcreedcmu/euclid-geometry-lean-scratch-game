@@ -392,6 +392,21 @@ function defineEuclidGeometry() {
       helpUrl: '',
     },
     {
+      type: 'euclid_distance',
+      message0: 'dist %1 %2',
+      args0: [
+        { type: 'input_value', name: 'POINT1', check: 'proposition' },
+        { type: 'input_value', name: 'POINT2', check: 'proposition' },
+      ],
+      inputsInline: true, output: 'proposition', colour: 260,
+      tooltip: 'The distance between two points.', helpUrl: '',
+    },
+    {
+      type: 'term_zero', message0: '0',
+      output: 'proposition', colour: 260,
+      tooltip: 'Zero.', helpUrl: '',
+    },
+    {
       type: 'euclid_dist_self',
       message0: 'Have %1 : distance from %2 to itself is zero',
       args0: [
@@ -1626,6 +1641,10 @@ function defineCalc() {
   const REL_OPTIONS: [string, string][] = [['=', 'EQ'], ['≤', 'LEQ'], ['<', 'LT']];
   type CalcBlock = blockly.Block & { extraStepCount_: number; stepBubbleCounts_: number[] };
 
+  function expressionDefault(block: blockly.Block, input: string, value: string) {
+    block.getInput(input)!.connection!.setShadowState({ type: 'prop', fields: { PROP_NAME: value } });
+  }
+
   function appendConcludeBubble(block: CalcBlock, stepIdx: number, bubbleIdx: number) {
     block.appendValueInput(`CONCLUDE_${stepIdx}_${bubbleIdx}`).setCheck('proposition');
     const anchor = stepIdx === 0 ? 'END_ROW_BASE' : `END_ROW_STEP_${stepIdx}`;
@@ -1654,12 +1673,14 @@ function defineCalc() {
   function appendCalcStep(block: CalcBlock, stepIdx: number, extraBubbles = 0) {
     block.appendDummyInput(`STEP_${stepIdx}`)
       .appendField(new blockly.FieldLabel('_'))
-      .appendField(new blockly.FieldDropdown(REL_OPTIONS), `REL_${stepIdx}`)
-      .appendField(new FieldMonospaceInput('b'), `RHS_${stepIdx}`)
-      .appendField(new blockly.FieldLabel('using'));
+      .appendField(new blockly.FieldDropdown(REL_OPTIONS), `REL_${stepIdx}`);
     block.moveInputBefore(`STEP_${stepIdx}`, 'STEP_CONTROLS');
+    block.appendValueInput(`RHS_${stepIdx}`).setCheck('proposition');
+    block.moveInputBefore(`RHS_${stepIdx}`, 'STEP_CONTROLS');
+    expressionDefault(block, `RHS_${stepIdx}`, 'b');
     const { plusBtn, minusBtn } = makeBubbleButtons(block, stepIdx);
     block.appendDummyInput(`BUBBLE_CONTROLS_${stepIdx}`)
+      .appendField(new blockly.FieldLabel('using'))
       .appendField(plusBtn, `PLUS_BUBBLE_${stepIdx}`)
       .appendField(minusBtn, `MINUS_BUBBLE_${stepIdx}`);
     block.moveInputBefore(`BUBBLE_CONTROLS_${stepIdx}`, 'STEP_CONTROLS');
@@ -1681,6 +1702,7 @@ function defineCalc() {
     block.removeInput(`END_ROW_STEP_${stepIdx}`);
     block.removeInput(`CONCLUDE_${stepIdx}_0`);
     block.removeInput(`BUBBLE_CONTROLS_${stepIdx}`);
+    block.removeInput(`RHS_${stepIdx}`);
     block.removeInput(`STEP_${stepIdx}`);
     block.stepBubbleCounts_.splice(stepIdx, 1);
   }
@@ -1690,9 +1712,9 @@ function defineCalc() {
     'message0': 'calc %1 : %2 %3 %4 using %5 %6',
     'args0': [
       { 'type': 'field_monospace_input', 'name': 'NAME', 'text': 'h' },
-      { 'type': 'field_monospace_input', 'name': 'LHS', 'text': 'a' },
+      { 'type': 'input_value', 'name': 'LHS', 'check': 'proposition' },
       { 'type': 'field_dropdown', 'name': 'REL_0', 'options': REL_OPTIONS },
-      { 'type': 'field_monospace_input', 'name': 'RHS_0', 'text': 'b' },
+      { 'type': 'input_value', 'name': 'RHS_0', 'check': 'proposition' },
       { 'type': 'input_dummy', 'name': 'BUBBLE_CONTROLS_0' },
       { 'type': 'input_value', 'name': 'CONCLUDE_0_0', 'check': 'proposition' },
     ],
@@ -1744,6 +1766,8 @@ function defineCalc() {
         const self = this as CalcBlock;
         self.extraStepCount_ = 0;
         self.stepBubbleCounts_ = [0];
+        expressionDefault(self, 'LHS', 'a');
+        expressionDefault(self, 'RHS_0', 'b');
         const { plusBtn: plusBubble0, minusBtn: minusBubble0 } = makeBubbleButtons(self, 0);
         self.getInput('BUBBLE_CONTROLS_0')!
           .appendField(plusBubble0, 'PLUS_BUBBLE_0')
