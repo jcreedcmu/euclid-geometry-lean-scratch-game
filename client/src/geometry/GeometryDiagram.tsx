@@ -226,7 +226,11 @@ export function GeometryDiagram(props: Props) {
         : toolId === 'circle' && selected.length && state
           ? !!distinctProof(state, selected[0], name)
           : true;
-      const color = selected.includes(name) ? '#e89313' : !eligible ? '#9ca3af' : toolId ? '#17804d' : '#3451a4';
+      const selectedIndex = selected.indexOf(name);
+      const intersectionCircleColor = toolId === 'intersection' && element instanceof JXG.Circle
+        ? selectedIndex === 0 ? '#c94a42' : selectedIndex === 1 ? '#2f73b8' : undefined
+        : undefined;
+      const color = intersectionCircleColor ?? (selectedIndex >= 0 ? '#e89313' : !eligible ? '#9ca3af' : toolId ? '#17804d' : '#3451a4');
       // Selection is governed by the current tool step, not JSXGraph's draw
       // order. An ineligible circle beneath a point (or point above a circle)
       // must not receive the pointer event at all.
@@ -258,9 +262,8 @@ export function GeometryDiagram(props: Props) {
           <path d="M16 16 L25.6 8.8" fill="none" stroke="currentColor" strokeWidth="2" />
           <circle cx="16" cy="16" r="2" fill="currentColor" />
         </svg> : t.id === 'intersection' ? <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <path d="M12.2 4.4 A12 12 0 0 1 12.2 27.6 M19.8 4.4 A12 12 0 0 0 19.8 27.6" fill="none" stroke="currentColor" strokeWidth="2.4" />
-          <circle cx="16" cy="9.8" r="1.8" fill="currentColor" />
-          <circle cx="16" cy="22.2" r="1.8" fill="currentColor" />
+          <path d="M2 32 A30 30 0 0 1 32 2" fill="none" stroke="#2f73b8" strokeWidth="2.8" strokeLinecap="round" />
+          <path d="M-8 2 A30 30 0 0 1 22 32" fill="none" stroke="#c94a42" strokeWidth="2.8" strokeLinecap="round" />
         </svg> : t.id === 'radii' ? <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" strokeWidth="2" />
           <path d="M16 16 L7.5 7.5 M16 16 L27.2 20.3" fill="none" stroke="currentColor" strokeWidth="2.4" />
