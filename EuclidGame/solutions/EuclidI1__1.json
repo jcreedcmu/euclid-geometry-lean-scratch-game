@@ -16,7 +16,7 @@
           "LEMMA_PROOF": {
             "block": {
               "type": "tactic_use",
-              "id": "_cVQW:EedVJk0qOz57@A",
+              "id": "e@^]D#Jnz;`2X9%2Bc!)",
               "extraState": {
                 "argCount": 2
               },
@@ -24,7 +24,7 @@
                 "ARG": {
                   "block": {
                     "type": "prop",
-                    "id": "[grQ/SL`iBM8NI+hbGj8",
+                    "id": "/niq%Ctn!/P,+L/8:C7s",
                     "fields": {
                       "PROP_NAME": "α"
                     }
@@ -33,14 +33,14 @@
                 "ARG1": {
                   "shadow": {
                     "type": "prop",
-                    "id": "|OgXc!zHsz)4wa/Z[5S#",
+                    "id": "@H:Lw`CqFQXJ2L3*-OBe",
                     "fields": {
                       "PROP_NAME": "h"
                     }
                   },
                   "block": {
                     "type": "prop",
-                    "id": "kHmUt}Q6fn?lT#SSmPgi",
+                    "id": "8koc;%/:obb^!:V=;u*h",
                     "fields": {
                       "PROP_NAME": "hAα"
                     }
@@ -49,14 +49,14 @@
                 "ARG2": {
                   "shadow": {
                     "type": "prop",
-                    "id": "$Ru:4,cAEcz6.ux5}T0J",
+                    "id": "U**qYV2;XA@G:W3)U^dg",
                     "fields": {
                       "PROP_NAME": "h"
                     }
                   },
                   "block": {
                     "type": "prop",
-                    "id": "9K$QzgOhGD/(d?1U(;6K",
+                    "id": "2[(PFDIJ~f20M_SwS[N+",
                     "fields": {
                       "PROP_NAME": "hBα"
                     }

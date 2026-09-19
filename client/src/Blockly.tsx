@@ -473,6 +473,16 @@ export const Blockly = forwardRef<BlocklyHandle, BlocklyProps>((props, ref) => {
     const injectionDiv = ws.getInjectionDiv() as HTMLElement;
     const container = blocklyRef.current!;
     const gameArea = container.closest('.game-area') as HTMLElement | null;
+    const goalsPanel = gameArea?.querySelector<HTMLElement>('.goals-panel') ?? null;
+    const panelScroll = goalsPanel
+      ? { top: goalsPanel.scrollTop, left: goalsPanel.scrollLeft }
+      : null;
+    const restorePanelScroll = () => {
+      if (goalsPanel && panelScroll) {
+        goalsPanel.scrollTop = panelScroll.top;
+        goalsPanel.scrollLeft = panelScroll.left;
+      }
+    };
     const saved = {
       injOverflow: injectionDiv.style.overflow,
       contZIndex: container.style.zIndex,
@@ -500,6 +510,12 @@ export const Blockly = forwardRef<BlocklyHandle, BlocklyProps>((props, ref) => {
     const dragger = new blockly.dragging.Dragger(dragBlock, ws);
     const nativeEvent = e.nativeEvent as PointerEvent;
     dragger.onDragStart(nativeEvent);
+    // Changing `.game-area` overflow can reflow a tall infoview (especially
+    // when the JSXGraph panel is mounted) and make the browser reset its
+    // scroll container. Keep the user's place while a hypothesis/goal block
+    // is popped out into the workspace.
+    restorePanelScroll();
+    requestAnimationFrame(restorePanelScroll);
 
     const startX = e.clientX;
     const startY = e.clientY;
@@ -518,6 +534,12 @@ export const Blockly = forwardRef<BlocklyHandle, BlocklyProps>((props, ref) => {
       container.style.zIndex = saved.contZIndex;
       container.style.position = saved.contPosition;
       if (gameArea) gameArea.style.overflow = saved.gameOverflow;
+      restorePanelScroll();
+      // Blockly and React may both finish layout work after pointerup.
+      requestAnimationFrame(() => {
+        restorePanelScroll();
+        requestAnimationFrame(restorePanelScroll);
+      });
     }
 
     function onPointerUp(ev: PointerEvent) {
