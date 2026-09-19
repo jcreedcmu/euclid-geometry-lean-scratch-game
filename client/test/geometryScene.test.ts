@@ -79,6 +79,13 @@ describe('geometry construction bridge', () => {
     for (let n = 1; n <= 7; n++) expect(levelSeed('EuclidI1', n).length).toBeGreaterThan(0);
     for (let n = 1; n <= 11; n++) expect(levelSeed('Sidedness', n).length).toBeGreaterThan(0);
   });
+  test('intersection lesson does not depict A or B as a circle center', () => {
+    const seed = levelSeed('EuclidI1', 3);
+    expect(seed).toContainEqual({ name: 'α', kind: 'circle', parents: ['$αCenter', 'B'] });
+    expect(seed).toContainEqual({ name: 'β', kind: 'circle', parents: ['$βCenter', 'A'] });
+    expect(seed).toContainEqual({ name: '$αCenter', kind: 'free', xy: [-1, 1], hidden: true });
+    expect(seed).toContainEqual({ name: '$βCenter', kind: 'free', xy: [1, -1], hidden: true });
+  });
   test('detached and future blocks cannot create scene objects', () => {
     const circle = { type: 'euclid_construct_circle', fields: { CIRCLE: 'γ' } };
     expect(buildScene('EuclidI1', 1, state, { blocks: { blocks: [circle] } }).some(n => n.name === 'γ')).toBe(false);

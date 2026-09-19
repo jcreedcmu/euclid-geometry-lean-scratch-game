@@ -240,6 +240,12 @@ contains those four geometric objects, but deliberately leaves the inside and
 on-circle proof sockets empty: choosing objects in the picture never replaces
 supplying their Lean-checked incidence facts.
 
+In this lesson A and B are arbitrary visible points, not circle centers. The
+diagram uses two unnamed hidden center points: α follows B as its selected
+on-circle point, while β follows A. Dragging A or B therefore preserves its
+on-circle construction dependency, and is accepted only while the corresponding
+checked inside-circle fact also remains true.
+
 ### Level 4: Choose a common point
 
 Introduce the rule that intersecting circles have a common point:

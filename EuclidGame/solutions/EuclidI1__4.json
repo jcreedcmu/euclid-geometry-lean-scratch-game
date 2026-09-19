@@ -1,0 +1,94 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "id": "lemma-EuclidI1_4",
+        "x": 61,
+        "y": 61,
+        "fields": {
+          "THEOREM_BLOCK_LABEL": "theorem EuclidI1_4",
+          "THEOREM_NAME": "EuclidI1_4",
+          "THEOREM_DECLARATION": "[IncidenceGeometry] (α β : Circle) (hαβ : CirclesInter α β) :\n    ∃ C, OnCircle C α ∧ OnCircle C β"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "euclid_choose_triangle_vertex",
+              "id": "uh][VAwJ+OVp6FUcV:^M",
+              "fields": {
+                "POINT": "C",
+                "ON1": "hCα",
+                "ON2": "hCβ"
+              },
+              "inputs": {
+                "INTER": {
+                  "block": {
+                    "type": "prop",
+                    "id": "~!Q{RP.-(`CV@0m,IR14",
+                    "fields": {
+                      "PROP_NAME": "hαβ"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_use",
+                  "id": "TQ]8;A/qCX:$K@651ok/",
+                  "extraState": {
+                    "argCount": 2
+                  },
+                  "inputs": {
+                    "ARG": {
+                      "block": {
+                        "type": "prop",
+                        "id": "yiX.ccbu`(/iZgC|t`?D",
+                        "fields": {
+                          "PROP_NAME": "C"
+                        }
+                      }
+                    },
+                    "ARG1": {
+                      "shadow": {
+                        "type": "prop",
+                        "id": "Es7MRZBDNg=2Vn7VY]=s",
+                        "fields": {
+                          "PROP_NAME": "h"
+                        }
+                      },
+                      "block": {
+                        "type": "prop",
+                        "id": "a]]3nwroBXDP1B,6iYEU",
+                        "fields": {
+                          "PROP_NAME": "hCα"
+                        }
+                      }
+                    },
+                    "ARG2": {
+                      "shadow": {
+                        "type": "prop",
+                        "id": "]Pi$V%@8QLj^oLD~r=^9",
+                        "fields": {
+                          "PROP_NAME": "h"
+                        }
+                      },
+                      "block": {
+                        "type": "prop",
+                        "id": "fY(3MkJ*5(/PlbIl)i0(",
+                        "fields": {
+                          "PROP_NAME": "hCβ"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

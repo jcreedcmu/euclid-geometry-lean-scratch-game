@@ -1,0 +1,120 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "id": "lemma-EuclidI1_3",
+        "x": 61,
+        "y": 61,
+        "fields": {
+          "THEOREM_BLOCK_LABEL": "theorem EuclidI1_3",
+          "THEOREM_NAME": "EuclidI1_3",
+          "THEOREM_DECLARATION": "[IncidenceGeometry] (A B : Point) (α β : Circle)\n    (hBα : OnCircle B α) (hAβ : OnCircle A β)\n    (hAin : InCircle A α) (hBin : InCircle B β) : CirclesInter α β"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "euclid_circle_intersection",
+              "id": "#:zod8[)R./Qa.ShGKl]",
+              "fields": {
+                "FACT": "hαβ"
+              },
+              "inputs": {
+                "CIRCLE1": {
+                  "block": {
+                    "type": "prop",
+                    "id": "/Tsn?LLQD$~zAu=6OaMU",
+                    "fields": {
+                      "PROP_NAME": "α"
+                    }
+                  }
+                },
+                "CIRCLE2": {
+                  "block": {
+                    "type": "prop",
+                    "id": "Vi,td3G@i`wJh.8Te8.b",
+                    "fields": {
+                      "PROP_NAME": "β"
+                    }
+                  }
+                },
+                "POINT1": {
+                  "block": {
+                    "type": "prop",
+                    "id": "78P(7?)$XR~7plwO9?=,",
+                    "fields": {
+                      "PROP_NAME": "A"
+                    }
+                  }
+                },
+                "POINT1_INSIDE_1": {
+                  "block": {
+                    "type": "prop",
+                    "id": "(pk{h:`7upZD9~P:!98l",
+                    "fields": {
+                      "PROP_NAME": "hAin"
+                    }
+                  }
+                },
+                "POINT1_ON_2": {
+                  "block": {
+                    "type": "prop",
+                    "id": "|31hz{Qj5kL=Q~jLJoBf",
+                    "fields": {
+                      "PROP_NAME": "hAβ"
+                    }
+                  }
+                },
+                "POINT2": {
+                  "block": {
+                    "type": "prop",
+                    "id": "jt*aVzs|-g{V.cJlJTd{",
+                    "fields": {
+                      "PROP_NAME": "B"
+                    }
+                  }
+                },
+                "POINT2_INSIDE_2": {
+                  "block": {
+                    "type": "prop",
+                    "id": "`{}BX^#HErhmNNm6h~+9",
+                    "fields": {
+                      "PROP_NAME": "hBin"
+                    }
+                  }
+                },
+                "POINT2_ON_1": {
+                  "block": {
+                    "type": "prop",
+                    "id": "WBo4G507Sv]/g|!q;C{l",
+                    "fields": {
+                      "PROP_NAME": "hBα"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_apply",
+                  "id": "J+G*Egm)g%O616B/:CoU",
+                  "inputs": {
+                    "ARG": {
+                      "block": {
+                        "type": "prop",
+                        "id": "(@+e;GbaKKWV~Vww6pE$",
+                        "fields": {
+                          "PROP_NAME": "hαβ"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

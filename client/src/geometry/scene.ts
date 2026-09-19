@@ -24,7 +24,16 @@ export function levelSeed(world: string, level: number): SceneNode[] {
     switch (level) {
       case 1: return [...ab, circle('α', 'A', 'B')];
       case 2: return ab;
-      case 3: return [...ab, circle('α', 'A', 'B'), circle('β', 'B', 'A')];
+      // This level assumes only B ∈ α, A ∈ β, A inside α, and B inside β.
+      // A and B are not the centers: hidden seed points carry that purely
+      // diagrammatic dependency while the visible points determine the radii.
+      case 3: return [
+        ...ab,
+        point('$αCenter', -1, 1, true),
+        point('$βCenter', 1, -1, true),
+        circle('α', '$αCenter', 'B'),
+        circle('β', '$βCenter', 'A'),
+      ];
       case 4: return pair;
       case 5: return [...ab, point('C', 0, 2), circle('α', 'A', 'B')];
       case 6: return [...ab, point('C', 0, 2)];
