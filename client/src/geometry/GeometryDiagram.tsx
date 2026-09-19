@@ -227,10 +227,12 @@ export function GeometryDiagram(props: Props) {
           ? !!distinctProof(state, selected[0], name)
           : true;
       const selectedIndex = selected.indexOf(name);
-      const intersectionCircleColor = toolId === 'intersection' && element instanceof JXG.Circle
-        ? selectedIndex === 0 ? '#c94a42' : selectedIndex === 1 ? '#2f73b8' : undefined
+      const intersectionSelectionColor = toolId === 'intersection'
+        ? selectedIndex === 0 || selectedIndex === 2 ? '#c94a42'
+          : selectedIndex === 1 || selectedIndex === 3 ? '#2f73b8'
+            : undefined
         : undefined;
-      const color = intersectionCircleColor ?? (selectedIndex >= 0 ? '#e89313' : !eligible ? '#9ca3af' : toolId ? '#17804d' : '#3451a4');
+      const color = intersectionSelectionColor ?? (selectedIndex >= 0 ? '#e89313' : !eligible ? '#9ca3af' : toolId ? '#17804d' : '#3451a4');
       // Selection is governed by the current tool step, not JSXGraph's draw
       // order. An ineligible circle beneath a point (or point above a circle)
       // must not receive the pointer event at all.
