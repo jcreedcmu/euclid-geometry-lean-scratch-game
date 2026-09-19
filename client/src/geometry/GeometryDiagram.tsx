@@ -56,9 +56,14 @@ export function GeometryDiagram(props: Props) {
     const getPoint = (n: string) => elements.get(n) as JXG.Point;
     const signed = (l: JXG.Line, p: JXG.Point) =>
       (l.point2.X() - l.point1.X()) * (p.Y() - l.point1.Y()) - (l.point2.Y() - l.point1.Y()) * (p.X() - l.point1.X());
-    const click = (name: string) => {
+    // A point on a circle can cause JSXGraph to emit `down` for both the point
+    // and the circle beneath it. Consume a native press only after finding an
+    // eligible object, so one press advances a construction tool exactly once.
+    let handledPress: Event | undefined;
+    const click = (name: string, event?: Event) => {
       const { state: current, tool: active, selected: chosen, busy } = live.current;
       if (!active || !current || busy) return;
+      if (event && handledPress === event) return;
       if (active.eligible && !active.eligible(chosen, name, current)) {
         const error = active.id === 'intersection'
           ? chosen.length < 2
@@ -71,6 +76,10 @@ export function GeometryDiagram(props: Props) {
               : `${name} is not proved to lie on the same circle as ${chosen[1]}.`;
         setMessage(error);
         return;
+      }
+      if (event) {
+        handledPress = event;
+        queueMicrotask(() => { if (handledPress === event) handledPress = undefined; });
       }
       const next = [...chosen, name];
       if (next.length < active.prompts.length) {
@@ -134,10 +143,10 @@ export function GeometryDiagram(props: Props) {
         if (object?.kind === 'Point') {
           pointElements.current.set(n.name, element as JXG.Point);
           selectableElements.current.set(n.name, element);
-          element.on('down', () => click(n.name));
+          element.on('down', (event: Event) => click(n.name, event));
         } else if (object?.kind === 'Circle') {
           selectableElements.current.set(n.name, element);
-          element.on('down', () => click(n.name));
+          element.on('down', (event: Event) => click(n.name, event));
         }
         if (!n.hidden) {
           const label = element.label;
@@ -209,6 +218,10 @@ export function GeometryDiagram(props: Props) {
           ? !!distinctProof(state, selected[0], name)
           : true;
       const color = selected.includes(name) ? '#e89313' : !eligible ? '#9ca3af' : toolId ? '#17804d' : '#3451a4';
+      // Selection is governed by the current tool step, not JSXGraph's draw
+      // order. An ineligible circle beneath a point (or point above a circle)
+      // must not receive the pointer event at all.
+      element.rendNode.style.pointerEvents = toolId && !eligible ? 'none' : 'auto';
       element.setAttribute(element instanceof JXG.Circle
         ? { strokeColor: color, highlightStrokeColor: color }
         : { fillColor: color, strokeColor: color });
