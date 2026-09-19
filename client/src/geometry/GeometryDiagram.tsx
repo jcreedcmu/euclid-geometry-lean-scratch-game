@@ -62,8 +62,8 @@ export function GeometryDiagram(props: Props) {
       if (active.eligible && !active.eligible(chosen, name, current)) {
         const error = active.id === 'intersection'
           ? chosen.length < 2
-            ? 'Choose two different circles first.'
-            : 'Now choose two different points.'
+            ? 'Choose a circle.'
+            : 'Choose a point.'
           : chosen.length === 0
             ? `There is no checked circle centered at ${name}.`
             : chosen.length === 1

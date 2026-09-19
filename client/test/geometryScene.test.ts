@@ -57,9 +57,10 @@ describe('geometry construction bridge', () => {
     const tool = geometryTools.find(t => t.id === 'intersection')!;
     expect(tool.available(s)).toBe(true);
     expect(tool.eligible?.([], 'α', s)).toBe(true);
-    expect(tool.eligible?.(['α'], 'α', s)).toBe(false);
+    expect(tool.eligible?.(['α'], 'α', s)).toBe(true);
     expect(tool.eligible?.(['α'], 'β', s)).toBe(true);
     expect(tool.eligible?.(['α', 'β'], 'A', s)).toBe(true);
+    expect(tool.eligible?.(['α', 'β', 'A'], 'A', s)).toBe(true);
     const result = tool.prepare(['α', 'β', 'A', 'B'], s);
     expect(typeof result).toBe('object');
     if (typeof result !== 'string') {

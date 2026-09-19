@@ -56,8 +56,8 @@ export const geometryTools: GeometryTool[] = [
     available: state => state.objects.filter(o => o.kind === 'Circle').length >= 2,
     eligible: (chosen, candidate, state) => {
       const object = state.objects.find(o => o.name === candidate);
-      if (chosen.length < 2) return object?.kind === 'Circle' && !chosen.includes(candidate);
-      return object?.kind === 'Point' && !chosen.slice(2).includes(candidate);
+      if (chosen.length < 2) return object?.kind === 'Circle';
+      return object?.kind === 'Point';
     },
     prepare: ([circle1, circle2, point1, point2], state) => {
       const fact = freshName(state, `h${circle1}${circle2}`);
