@@ -23,6 +23,7 @@ export function GeometryDiagram(props: Props) {
   const positions = useRef(new Map<string, [number, number]>());
   const labelOffsets = useRef(new Map<string, [number, number]>());
   const pointElements = useRef(new Map<string, JXG.Point>());
+  const selectableElements = useRef(new Map<string, Element>());
   const lastState = useRef<GeometryState | undefined>(undefined);
   const [toolId, setToolId] = useState<string>();
   const [selected, setSelected] = useState<string[]>([]);
@@ -59,11 +60,15 @@ export function GeometryDiagram(props: Props) {
       const { state: current, tool: active, selected: chosen, busy } = live.current;
       if (!active || !current || busy) return;
       if (active.eligible && !active.eligible(chosen, name, current)) {
-        const error = chosen.length === 0
-          ? `There is no checked circle centered at ${name}.`
-          : chosen.length === 1
-            ? `There is no checked circle centered at ${chosen[0]} and passing through ${name}.`
-            : `${name} is not proved to lie on the same circle as ${chosen[1]}.`;
+        const error = active.id === 'intersection'
+          ? chosen.length < 2
+            ? 'Choose two different circles first.'
+            : 'Now choose two different points.'
+          : chosen.length === 0
+            ? `There is no checked circle centered at ${name}.`
+            : chosen.length === 1
+              ? `There is no checked circle centered at ${chosen[0]} and passing through ${name}.`
+              : `${name} is not proved to lie on the same circle as ${chosen[1]}.`;
         setMessage(error);
         return;
       }
@@ -125,8 +130,13 @@ export function GeometryDiagram(props: Props) {
         elements.set(n.name, element);
         if ('parents' in n) for (const parent of n.parents) elements.get(parent)?.addChild(element);
         if (n.kind === 'intersection' && n.side) for (const parent of n.side) elements.get(parent)?.addChild(element);
-        if (!n.hidden && state.objects.some(o => o.name === n.name && o.kind === 'Point')) {
+        const object = !n.hidden ? state.objects.find(o => o.name === n.name) : undefined;
+        if (object?.kind === 'Point') {
           pointElements.current.set(n.name, element as JXG.Point);
+          selectableElements.current.set(n.name, element);
+          element.on('down', () => click(n.name));
+        } else if (object?.kind === 'Circle') {
+          selectableElements.current.set(n.name, element);
           element.on('down', () => click(n.name));
         }
         if (!n.hidden) {
@@ -185,13 +195,13 @@ export function GeometryDiagram(props: Props) {
         else { accepted = [p.X(), p.Y()]; positions.current.set(n.name, accepted); }
       });
     }
-    return () => { pointElements.current.clear(); JXG.JSXGraph.freeBoard(board); };
+    return () => { pointElements.current.clear(); selectableElements.current.clear(); JXG.JSXGraph.freeBoard(board); };
     // The serialized graph is the effect key, not unrelated workspace changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signature, id]);
 
   useEffect(() => {
-    for (const [name, p] of pointElements.current) {
+    for (const [name, element] of selectableElements.current) {
       const active = geometryTools.find(t => t.id === toolId);
       const eligible = state && active?.eligible
         ? active.eligible(selected, name, state)
@@ -199,7 +209,9 @@ export function GeometryDiagram(props: Props) {
           ? !!distinctProof(state, selected[0], name)
           : true;
       const color = selected.includes(name) ? '#e89313' : !eligible ? '#9ca3af' : toolId ? '#17804d' : '#3451a4';
-      p.setAttribute({ fillColor: color, strokeColor: color });
+      element.setAttribute(element instanceof JXG.Circle
+        ? { strokeColor: color, highlightStrokeColor: color }
+        : { fillColor: color, strokeColor: color });
     }
   }, [toolId, selected, signature]);
 
@@ -212,9 +224,10 @@ export function GeometryDiagram(props: Props) {
           <path fill="currentColor" d={typeof faHandPointer.icon[4] === 'string' ? faHandPointer.icon[4] : faHandPointer.icon[4].join(' ')} />
         </svg>
       </button>
-      {tools.map(t => <button type="button" key={t.id} aria-label={t.label} className={t.id === 'circle' || t.id === 'radii' ? 'geometry-icon-tool' : undefined} aria-pressed={toolId === t.id}
+      {tools.map(t => <button type="button" key={t.id} aria-label={t.label} className={t.id === 'circle' || t.id === 'intersection' || t.id === 'radii' ? 'geometry-icon-tool' : undefined} aria-pressed={toolId === t.id}
         disabled={!state || props.busy || props.complete || !t.available(state)}
         title={t.id === 'circle' ? 'Circle — choose center and point; requires a proved inequality'
+          : t.id === 'intersection' ? 'Circle intersection — choose two circles and two points; you provide the incidence proofs'
           : t.id === 'radii' ? 'Equal radii — choose a center and two checked points on one circle'
             : 'Construct a line through two points'}
         onClick={() => { setToolId(t.id); setSelected([]); setPrepared(undefined); setMessage(t.prompts[0]); }}>
@@ -222,6 +235,10 @@ export function GeometryDiagram(props: Props) {
           <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" strokeWidth="2" />
           <path d="M16 16 L25.6 8.8" fill="none" stroke="currentColor" strokeWidth="2" />
           <circle cx="16" cy="16" r="2" fill="currentColor" />
+        </svg> : t.id === 'intersection' ? <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M12.2 4.4 A12 12 0 0 1 12.2 27.6 M19.8 4.4 A12 12 0 0 0 19.8 27.6" fill="none" stroke="currentColor" strokeWidth="2.4" />
+          <circle cx="16" cy="9.8" r="1.8" fill="currentColor" />
+          <circle cx="16" cy="22.2" r="1.8" fill="currentColor" />
         </svg> : t.id === 'radii' ? <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" strokeWidth="2" />
           <path d="M16 16 L7.5 7.5 M16 16 L27.2 20.3" fill="none" stroke="currentColor" strokeWidth="2.4" />

@@ -45,6 +45,30 @@ describe('geometry construction bridge', () => {
       expect(result.block.inputs?.POINT2_FACT.block?.fields?.PROP_NAME).toBe('hBα');
     }
   });
+  test('circle-intersection tool fills geometry but leaves proof sockets to the player', () => {
+    const s: GeometryState = {
+      objects: [
+        ...state.objects,
+        { id: 'alpha', name: 'α', kind: 'Circle' },
+        { id: 'beta', name: 'β', kind: 'Circle' },
+      ],
+      relations: state.relations,
+    };
+    const tool = geometryTools.find(t => t.id === 'intersection')!;
+    expect(tool.available(s)).toBe(true);
+    expect(tool.eligible?.([], 'α', s)).toBe(true);
+    expect(tool.eligible?.(['α'], 'α', s)).toBe(false);
+    expect(tool.eligible?.(['α'], 'β', s)).toBe(true);
+    expect(tool.eligible?.(['α', 'β'], 'A', s)).toBe(true);
+    const result = tool.prepare(['α', 'β', 'A', 'B'], s);
+    expect(typeof result).toBe('object');
+    if (typeof result !== 'string') {
+      expect(result.block.type).toBe('euclid_circle_intersection');
+      expect(Object.keys(result.block.inputs ?? {}).sort()).toEqual(['CIRCLE1', 'CIRCLE2', 'POINT1', 'POINT2']);
+      expect(result.block.inputs?.CIRCLE1.block?.fields?.PROP_NAME).toBe('α');
+      expect(result.block.inputs?.POINT2.block?.fields?.PROP_NAME).toBe('B');
+    }
+  });
   test('circle names avoid names already in the context', () => {
     const s: GeometryState = { ...state, objects: [...state.objects, { id: 'c', name: 'α', kind: 'Circle' }] };
     expect(circleRequest(s, 'A', 'B')?.circle).toBe('β');

@@ -51,6 +51,32 @@ export const geometryTools: GeometryTool[] = [
     },
   },
   {
+    id: 'intersection', label: 'Circle intersection', blockType: 'euclid_circle_intersection',
+    prompts: ['Choose the first circle.', 'Choose the second circle.', 'Choose the first point.', 'Choose the second point.'],
+    available: state => state.objects.filter(o => o.kind === 'Circle').length >= 2,
+    eligible: (chosen, candidate, state) => {
+      const object = state.objects.find(o => o.name === candidate);
+      if (chosen.length < 2) return object?.kind === 'Circle' && !chosen.includes(candidate);
+      return object?.kind === 'Point' && !chosen.slice(2).includes(candidate);
+    },
+    prepare: ([circle1, circle2, point1, point2], state) => {
+      const fact = freshName(state, `h${circle1}${circle2}`);
+      return {
+        label: `Have ${fact}: circles ${circle1} and ${circle2} intersect`,
+        block: {
+          type: 'euclid_circle_intersection',
+          fields: { FACT: fact },
+          inputs: {
+            CIRCLE1: prop(circle1),
+            CIRCLE2: prop(circle2),
+            POINT1: prop(point1),
+            POINT2: prop(point2),
+          },
+        },
+      };
+    },
+  },
+  {
     id: 'radii', label: 'Equal radii', blockType: 'euclid_equal_radii',
     prompts: ['Choose the center.', 'Choose the first point on the circle.', 'Choose the second point on the same circle.'],
     available: state => state.relations.some(r => r.kind === 'CenterCircle'),

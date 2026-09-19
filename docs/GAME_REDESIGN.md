@@ -234,6 +234,12 @@ Introduce the reciprocal inside/on-circle criterion. Its block creates a named
 `CirclesInter α β` fact with **Have**; the player then applies that fact.
 The center-inside theorem proved in World 1 is available as a round input.
 
+The diagram unlocks a circle-intersection tool, shown as two crossing arcs.
+The player selects two circles and then two points. The prepared **Have** block
+contains those four geometric objects, but deliberately leaves the inside and
+on-circle proof sockets empty: choosing objects in the picture never replaces
+supplying their Lean-checked incidence facts.
+
 ### Level 4: Choose a common point
 
 Introduce the rule that intersecting circles have a common point:
