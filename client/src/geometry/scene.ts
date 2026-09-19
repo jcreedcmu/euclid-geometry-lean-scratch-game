@@ -6,6 +6,7 @@ export type SceneNode = { name: string; hidden?: boolean } & (
   | { kind: 'line'; parents: [string, string] }
   | { kind: 'circle'; parents: [string, string] }
   | { kind: 'intersection'; parents: [string, string]; branch: number; side?: [string, string] }
+  | { kind: 'oncircle'; parents: [string]; xy: [number, number] }
   | { kind: 'side'; parents: [string, string]; opposite: boolean }
   | { kind: 'inside'; parents: [string, string] }
 );
@@ -35,7 +36,7 @@ export function levelSeed(world: string, level: number): SceneNode[] {
         circle('β', '$βCenter', 'A'),
       ];
       case 4: return pair;
-      case 5: return [...ab, point('C', 0, 2), circle('α', 'A', 'B')];
+      case 5: return [...ab, circle('α', 'A', 'B'), { name: 'C', kind: 'oncircle', parents: ['α'], xy: [-2, 4] }];
       case 6: return [...ab, point('C', 0, 2)];
       case 7: return ab;
     }

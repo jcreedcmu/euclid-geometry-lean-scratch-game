@@ -269,6 +269,9 @@ point as its center and both remaining points on that circle. The tool then
 prepares the same named **Have** block; dragging it into the proof lets Lean
 verify the three incidence facts and the resulting radius equality.
 
+The given point C is rendered as a glider on α: it may be dragged around the
+circumference, but never away from the circle asserted by its `OnCircle` fact.
+
 ### Level 6: Recognize an equilateral triangle
 
 Introduce the concluding rule for `Equilateral A B C`: the player supplies

@@ -122,6 +122,11 @@ export function GeometryDiagram(props: Props) {
             const pick = () => signed(l, first) * signed(l, ref) > 0 ? first : second;
             element = board.create('point', [() => pick().X(), () => pick().Y()], { ...attrs, size: 4, fixed: true });
           }
+        } else if (n.kind === 'oncircle') {
+          const xy = positions.current.get(n.name) ?? n.xy;
+          element = board.create('glider', [xy[0], xy[1], elements.get(n.parents[0])], {
+            ...attrs, size: 4, fixed: false, strokeColor: '#3451a4', fillColor: '#3451a4',
+          });
         } else if (n.kind === 'inside') {
           const a = getPoint(n.parents[0]), b = getPoint(n.parents[1]);
           element = board.create('point', [() => a.X() + (b.X() - a.X()) * 0.4, () => a.Y() + (b.Y() - a.Y()) * 0.4], { ...attrs, size: 4, fixed: true });
@@ -179,6 +184,10 @@ export function GeometryDiagram(props: Props) {
       const es = r.args.map(a => elements.get(a));
       if (es.some(e => !e)) return true;
       if (r.kind === 'Distinct') return (es[0] as JXG.Point).Dist(es[1] as JXG.Point) > EPS;
+      if (r.kind === 'OnCircle') {
+        const c = es[1] as JXG.Circle;
+        return Math.abs((es[0] as JXG.Point).Dist(c.center) - c.Radius()) < EPS;
+      }
       if (r.kind === 'InCircle') {
         const c = es[1] as JXG.Circle;
         return (es[0] as JXG.Point).Dist(c.center) < c.Radius() - EPS;
@@ -195,7 +204,7 @@ export function GeometryDiagram(props: Props) {
       }
       return true;
     });
-    for (const n of scene) if (n.kind === 'free' && !n.hidden && elements.has(n.name)) {
+    for (const n of scene) if ((n.kind === 'free' || n.kind === 'oncircle') && !n.hidden && elements.has(n.name)) {
       const p = getPoint(n.name);
       let accepted: [number, number] = [p.X(), p.Y()];
       p.on('drag', () => {

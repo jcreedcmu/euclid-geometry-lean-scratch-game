@@ -86,6 +86,11 @@ describe('geometry construction bridge', () => {
     expect(seed).toContainEqual({ name: '$αCenter', kind: 'free', xy: [-1, 1], hidden: true });
     expect(seed).toContainEqual({ name: '$βCenter', kind: 'free', xy: [1, -1], hidden: true });
   });
+  test('equal-radii lesson constrains C to alpha', () => {
+    expect(levelSeed('EuclidI1', 5)).toContainEqual({
+      name: 'C', kind: 'oncircle', parents: ['α'], xy: [-2, 4],
+    });
+  });
   test('detached and future blocks cannot create scene objects', () => {
     const circle = { type: 'euclid_construct_circle', fields: { CIRCLE: 'γ' } };
     expect(buildScene('EuclidI1', 1, state, { blocks: { blocks: [circle] } }).some(n => n.name === 'γ')).toBe(false);
