@@ -1,0 +1,72 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "id": "lemma-FirstProofs_9",
+        "x": 61,
+        "y": 61,
+        "fields": {
+          "THEOREM_NAME": "FirstProofs_9",
+          "THEOREM_DECLARATION": "(n k : ℤ) (hk : 2 * k = n) : IsOdd (n + 1)"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_unfold",
+              "inputs": {
+                "ARG": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "IsOdd"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_use",
+                  "inputs": {
+                    "ARG": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "k"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_rewrite",
+                      "fields": {
+                        "DIRECTION_TYPE": "RIGHT"
+                      },
+                      "inputs": {
+                        "REWRITE_SOURCE": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "hk"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_refl"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

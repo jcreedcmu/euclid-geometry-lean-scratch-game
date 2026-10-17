@@ -1,4 +1,5 @@
 import EuclidGame.Levels.CenterInside
+import EuclidGame.Levels.FirstProofs
 import EuclidGame.Levels.EuclidI1
 import EuclidGame.Levels.Sidedness
 
@@ -12,6 +13,6 @@ those facts to prove propositions. The diagram is a sample realization; Lean
 is the authority.
 "
 
-Dependency CenterInside → EuclidI1 → Sidedness
+Dependency FirstProofs → CenterInside → EuclidI1 → Sidedness
 
 MakeGame

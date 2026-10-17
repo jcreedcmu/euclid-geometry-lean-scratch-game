@@ -505,6 +505,11 @@ function blockToChunks(
       break;
     }
 
+    case 'tactic_ring_step': {
+      chunks = [...indentChunk, chunk(`ring_step\n`, blockId)];
+      break;
+    }
+
     case 'tactic_simp': {
       chunks = [...indentChunk, chunk(`simp\n`, blockId)];
       break;

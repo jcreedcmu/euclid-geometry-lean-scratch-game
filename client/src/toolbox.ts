@@ -107,6 +107,10 @@ const LeanTacticsCategory: CategoryItem = {
     },
     {
       kind: 'block',
+      type: 'tactic_ring_step',
+    },
+    {
+      kind: 'block',
       type: 'tactic_ring_nf',
     },
     {

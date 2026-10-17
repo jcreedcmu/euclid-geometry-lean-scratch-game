@@ -1,4 +1,5 @@
 import SyntheticEuclid4
+import EuclidGeometry.Arithmetic
 import Mathlib.Data.Sym.Sym2
 
 /-!

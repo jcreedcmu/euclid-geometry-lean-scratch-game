@@ -1,0 +1,57 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "id": "lemma-FirstProofs_7",
+        "x": 61,
+        "y": 61,
+        "fields": {
+          "THEOREM_NAME": "FirstProofs_7",
+          "THEOREM_DECLARATION": "(h : ∀ k : ℤ, 2 * k = k * 2) : (2 : ℤ) * 3 = 3 * 2"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_specialize",
+              "inputs": {
+                "HYP": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "h"
+                    }
+                  }
+                },
+                "ARG": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "3"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_apply",
+                  "inputs": {
+                    "ARG": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "h"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

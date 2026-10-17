@@ -1,11 +1,12 @@
 import type { BlocklyState } from './Blockly.tsx';
 import { studentFacingGeometryText } from './studentFacing';
+import firstProofsFallback from './levels/FirstProofs/levels.json';
 
 // ── Public types ────────────────────────────────────────────────────
 
 export type LevelPermission =
   | { t: 'allowTactic'; tacticName: string }
-  | { t: 'allowAffordance'; affordance: 'rewrite' | 'apply' | 'use' | 'choose' }
+  | { t: 'allowAffordance'; affordance: 'rewrite' | 'apply' | 'use' | 'choose' | 'intro' | 'specialize' }
   | { t: 'allowAllAffordances' };
 
 export type TutorialAction =
@@ -250,6 +251,26 @@ function permissionsForBlocks(blocks: readonly string[], choose = false): LevelP
   ];
 }
 function curriculumPermissions(worldId: string, levelNumber: number): LevelPermission[] {
+  if (worldId === 'FirstProofs') {
+    const unlocks = [
+      ['tactic_refl'],
+      ['tactic_ring_step'],
+      ['tactic_use', 'prop'],
+      ['tactic_unfold'],
+      ['tactic_apply'],
+      ['tactic_intro'],
+      ['tactic_specialize'],
+      ['tactic_choose'],
+      ['tactic_rewrite'],
+    ];
+    const blocks = unlocks.slice(0, levelNumber).flat();
+    return [
+      ...permissionsForBlocks(blocks, levelNumber >= 8),
+      ...(levelNumber >= 6 ? [{ t: 'allowAffordance' as const, affordance: 'intro' as const }] : []),
+      ...(levelNumber >= 7 ? [{ t: 'allowAffordance' as const, affordance: 'specialize' as const }] : []),
+      ...(levelNumber >= 9 ? [{ t: 'allowAffordance' as const, affordance: 'rewrite' as const }] : []),
+    ];
+  }
   if (worldId === 'CenterInside') {
     // Level 4 introduces calc to chain the distance facts. The boss adds nothing.
     const unlockedCount = Math.min(levelNumber, centerInsideUnlocks.length);
@@ -293,6 +314,15 @@ for (const [path, data] of Object.entries(jsonLevelModules)) {
     permissions: curriculumPermissions(worldId, levelIdx),
     levelNumber: levelIdx,
   });
+}
+// CI can build the client without a local Lake build. Keep the opening world
+// available there too; generated Lean metadata takes precedence when present.
+if (!levelsByWorld.FirstProofs?.length) {
+  levelsByWorld.FirstProofs = firstProofsFallback.map(level => ({
+    ...level,
+    levelNumber: level.index,
+    permissions: curriculumPermissions('FirstProofs', level.index),
+  }));
 }
 for (const worldId of Object.keys(levelsByWorld)) {
   levelsByWorld[worldId].sort((a, b) => (a.levelNumber ?? 0) - (b.levelNumber ?? 0));
@@ -374,10 +404,17 @@ const sidednessFallback: LevelDefinition[] = [
 
 const redesignedWorlds: World[] = [
   {
+    id: 'FirstProofs',
+    name: 'Your First Proofs',
+    description: 'From 6 = 6 to proving that every even integer plus one is odd.',
+    levels: levelsFor('FirstProofs'),
+    dependsOn: [],
+  },
+  {
     id: 'CenterInside',
     name: 'The Center Is Inside',
     levels: levelsFor('CenterInside').length ? levelsFor('CenterInside') : centerInsideFallback,
-    dependsOn: [],
+    dependsOn: ['FirstProofs'],
   },
   {
     id: 'EuclidI1',

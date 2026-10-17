@@ -1,0 +1,44 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "id": "lemma-FirstProofs_3",
+        "x": 61,
+        "y": 61,
+        "fields": {
+          "THEOREM_NAME": "FirstProofs_3",
+          "THEOREM_DECLARATION": ": ∃ k : ℤ, 2 * k = 6"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_use",
+              "inputs": {
+                "ARG": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "3"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_ring_step",
+                  "next": {
+                    "block": {
+                      "type": "tactic_refl"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

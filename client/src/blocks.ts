@@ -1060,11 +1060,19 @@ function defineTactics() {
   defineBlocksWithBeforePills([
     {
       'type': 'tactic_refl',
-      'message0': 'reflexivity',
+      'message0': 'rfl',
       'previousStatement': 'tactic',
       'nextStatement': 'tactic',
-      'tooltip': 'refl proves goals of the form X = X.',
+      'tooltip': 'rfl (reflexivity) proves goals whose two sides are definitionally equal.',
       'helpUrl': 'refl',
+      'style': 'logic_blocks',
+    },
+    {
+      'type': 'tactic_ring_step',
+      'message0': 'ring',
+      'previousStatement': 'tactic',
+      'nextStatement': 'tactic',
+      'tooltip': 'Normalize the left side of an equality. Finish the resulting equality with rfl. Generates ring_step.',
       'style': 'logic_blocks',
     },
     {

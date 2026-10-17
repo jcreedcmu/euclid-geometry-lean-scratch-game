@@ -46,6 +46,7 @@ const DEFAULT_URI = 'file:///blockly/Blockly.lean';
 const DEFAULT_PRELUDE = `import MathlibDemo.Preamble
 
 open EuclidGeometry
+open EuclidArithmetic
 
 -- Generated proofs include no-op skip anchors (gap markers); without this the
 -- unused-tactic linter would flag every one.

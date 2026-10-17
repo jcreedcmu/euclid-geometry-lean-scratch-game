@@ -10,7 +10,7 @@ import { andThen, err } from "@penrose/core/dist/utils/Error"
 import { collectLabels, insertPending, mathjaxInit } from "@penrose/core/dist/utils/CollectLabels"
 import { compileStyle } from "@penrose/core/dist/compiler/Style"
 import * as SVG from "@svgdotjs/svg.js"
-import useResizeObserver from "use-resize-observer";
+import { useResizeObserver } from "use-resize-observer";
 
 /** See [here](https://penrose.cs.cmu.edu/docs/tutorial/welcome#what-makes-up-a-penrose-program). */
 export interface PenroseTrio {

@@ -24,7 +24,7 @@
     // "noUnusedParameters": true,
     // "noFallthroughCasesInSwitch": true
   },
-  "include": ["client/src/**/*.ts", "client/src/**/*.tsx"],
+  "include": ["client/src/**/*.ts", "client/src/**/*.tsx", "client/src/levels/**/*.json"],
   "exclude": [
     "server",
     "node_modules"
