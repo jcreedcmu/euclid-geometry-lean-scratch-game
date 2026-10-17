@@ -44,7 +44,7 @@ const CALC_FAILURE_MESSAGE = "I couldn't prove that from the information you gav
 // on-disk `MathlibDemo.Preamble` module so they compile once into a
 // `.olean` and never re-elaborate. Only level-specific definitions
 // live here.
-const DEFAULT_PRELUDE = `import MathlibDemo.Preamble
+export const DEFAULT_PRELUDE = `import MathlibDemo.Preamble
 
 open EuclidGeometry
 open EuclidArithmetic

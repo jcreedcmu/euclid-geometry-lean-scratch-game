@@ -5,7 +5,7 @@ describe('Opening arithmetic world', () => {
     cy.contains('The Center Is Inside');
   });
 
-  for (let index = 0; index < 10; index++) {
+  for (let index = 0; index < 30; index++) {
     it(`checks the saved solution for opening level ${index + 1}`, () => {
       cy.visit(`/#FirstProofs/${index}`, {
         onBeforeLoad(win) {

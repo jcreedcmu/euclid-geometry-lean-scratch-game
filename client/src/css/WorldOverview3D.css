@@ -14,6 +14,19 @@
   gap: 8px;
 }
 
+.world-3d-title {
+  position: absolute;
+  top: 56px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  color: #fff;
+  font: 600 24px sans-serif;
+  text-align: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
 .world-3d-first-world-anchor {
   position: absolute;
   z-index: 5;

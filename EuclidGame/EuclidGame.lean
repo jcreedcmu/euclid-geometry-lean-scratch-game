@@ -3,14 +3,14 @@ import EuclidGame.Levels.FirstProofs
 import EuclidGame.Levels.EuclidI1
 import EuclidGame.Levels.Sidedness
 
-Title "Euclid Geometry: The Game"
+Title "The Integer Game"
 
 Introduction "
-# Euclidean geometry, checked by Lean
+# The Integer Game
 
-Construct geometric objects with blocks, name every fact you learn, and use
-those facts to prove propositions. The diagram is a sample realization; Lean
-is the authority.
+Explore integers, discover parity rules, and build proofs with blocks.
+Name the facts you learn and reuse them to solve bigger puzzles.
+The existing geometry worlds remain available after the integer world.
 "
 
 Dependency FirstProofs → CenterInside → EuclidI1 → Sidedness

@@ -282,6 +282,7 @@ const LeanTheoremsCategory: CategoryItem = {
   kind: 'category',
   name: 'Theorems',
   contents: [
+    { kind: 'block', type: 'term_even_mul' },
     {
       kind: 'block',
       type: 'term_archprop',

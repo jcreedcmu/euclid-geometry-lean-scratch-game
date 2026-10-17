@@ -1,4 +1,4 @@
-# Curriculum
+# The Integer Game curriculum
 
 ## Implemented vertical slice
 
@@ -19,7 +19,44 @@
 10. **Even plus one is odd** — given `n : ℤ` and `hn : IsEven n`, combine witness extraction,
     `use`, and `calc` to prove `IsOdd (n + 1)`.
 
-This world precedes The Center Is Inside, Euclid I.1, and Lines and Sidedness.
+11. **Below zero** — `IsEven (-6)`.
+12. **An odd negative number** — `IsOdd (-1)`.
+13. **Double anything** — `∀ n : ℤ, IsEven (2 * n)`.
+14. **One beyond a double** — `∀ n : ℤ, IsOdd (2 * n + 1)`.
+15. **One before a double** — `∀ n : ℤ, IsOdd (2 * n - 1)`.
+16. **The machine at minus three** — `(f : ℤ → ℤ) (hf : ∀ x : ℤ, f x = x ^ 2) : f (-3) = 9`.
+17. **Move the input** — `(f : ℤ → ℤ) (hf : ∀ x : ℤ, f x = x ^ 2) : ∀ n : ℤ, f (n + 1) = (n + 1) ^ 2`.
+18. **A machine with even outputs** — `(f : ℤ → ℤ) (h : ∀ x : ℤ, ∃ a : ℤ, 2 * a = f x) : IsEven (f 5)`.
+19. **Any input you like** — `(f : ℤ → ℤ) (h : ∀ x : ℤ, ∃ a : ℤ, 2 * a = f x) : ∀ n : ℤ, IsEven (f (n - 1))`.
+20. **An even number's opposite** — `(n : ℤ) (hn : IsEven n) : IsEven (-n)`.
+21. **An odd number takes two steps** — `(n : ℤ) (hn : IsOdd n) : IsOdd (n + 2)`.
+22. **Even plus even** — `(m n : ℤ) (hm : IsEven m) (hn : IsEven n) : IsEven (m + n)`.
+23. **Odd plus even** — `(m n : ℤ) (hm : IsOdd m) (hn : IsEven n) : IsOdd (m + n)`.
+24. **Two odds make an even** — `(m n : ℤ) (hm : IsOdd m) (hn : IsOdd n) : IsEven (m + n)`.
+25. **Even times anything** — `(m n : ℤ) (hm : IsEven m) : IsEven (m * n)`.
+26. **Even times even, with a shortcut** — `(m n : ℤ) (hm : IsEven m) (hn : IsEven n) : IsEven (m * n)`.
+27. **Even times odd** — `(m n : ℤ) (hm : IsEven m) (hn : IsOdd n) : IsEven (m * n)`.
+28. **An odd number's opposite** — `(n : ℤ) (hn : IsOdd n) : IsOdd (-n)`.
+29. **Decode the odd product** — `∀ a b : ℤ, 2 * (2 * a * b + a + b) + 1 = (2 * a + 1) * (2 * b + 1)`.
+30. **Big Boss: Odd times odd** — `(m n : ℤ) (hm : IsOdd m) (hn : IsOdd n) : IsOdd (m * n)`.
+
+Levels 1–10 retain their identifiers and progress. Level 10 is now a checkpoint;
+level 30 is the final boss. Levels 11–15 explore negative integers and arbitrary
+witnesses, 16–19 combine specialization with fix, choose, and use, and 20–30
+build the parity rules. The even-product theorem unlocks at level 26, after the
+student proves it in level 25. Levels 26–27 contain an unnecessary second parity
+hypothesis so students can discover how a general theorem saves work.
+
+All arithmetic remains over integers, including subtraction at zero and below.
+Later challenges offer mathematical clues rather than a complete witness.
+Every level has a saved solution. Validation uses the same Lean prelude as the
+live client, including the calc justification tactic.
+
+Induction is planned for a later world: nonnegative integers, using a natural
+index internally and retaining integer arithmetic. No induction levels are
+implemented in this expansion.
+
+The existing geometry worlds remain available after this world.
 It has no diagram. Blocks unlock cumulatively; the boss introduces no new blocks.
 `IsEven` and `IsOdd` are shared definitions in `EuclidArithmetic`, available to
 both the authored Lean levels and the live player session.

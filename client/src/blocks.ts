@@ -1098,6 +1098,13 @@ function defineProposition() {
 function defineTactics() {
   defineBlocksWithoutMarkers([
     {
+      'type': 'term_even_mul',
+      'message0': 'even × integer is even',
+      'output': 'proposition',
+      'style': 'logic_blocks',
+      'tooltip': 'Your theorem from level 25: an even integer times any integer is even. Apply it, then supply evidence that the first factor is even.',
+    },
+    {
       'type': 'tactic_refl',
       'message0': 'rfl',
       'previousStatement': 'tactic',

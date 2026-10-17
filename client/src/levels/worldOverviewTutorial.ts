@@ -3,13 +3,13 @@ import type { TutorialStep } from '../gameData';
 const tutorial: TutorialStep[] = [
   {
     target: '.world-3d-container',
-    title: 'Welcome to Euclid Geometry, The Game!',
+    title: 'Welcome to The Integer Game!',
     content: 'This tutorial will show you around.',
     placement: 'center',
   },
   {
     target: '.world-3d-why-btn',
-    content: 'Learn why the game keeps formal proof separate from the sample diagram.',
+    content: 'Discover why a proof explains more than a collection of examples.',
     placement: 'bottom',
   },
   {
@@ -24,7 +24,7 @@ const tutorial: TutorialStep[] = [
   },
   {
     target: '.world-3d-first-world-anchor',
-    content: 'When you are ready, click Your First Proofs to learn the proof blocks with integers before moving on to geometry.',
+    content: 'Click Your First Proofs for thirty integer puzzles, from 6 = 6 to proving that odd times odd is odd.',
     placement: 'bottom',
   },
 ];
