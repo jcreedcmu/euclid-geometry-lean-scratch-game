@@ -437,6 +437,13 @@ export const Blockly = forwardRef<BlocklyHandle, BlocklyProps>((props, ref) => {
             block.render();
             return block;
           }
+          case 'assume': {
+            const block = ws.newBlock('tactic_assume') as BlockSvg;
+            block.setFieldValue(affordance.suggestedName, 'NAME');
+            block.initSvg();
+            block.render();
+            return block;
+          }
           case 'apply':
           case 'rewrite':
           case 'choose': {

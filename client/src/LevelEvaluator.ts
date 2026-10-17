@@ -102,7 +102,8 @@ theorem ArchProp {ε : ℝ} (hε : ε > 0) : ∃ N > (0 : ℕ), 1 / (N : ℝ) < 
 // ── Public types ─────────────────────────────────────────────────────
 
 /** A drag-and-drop affordance reported by Lean or adapted for the UI.
- * `fix` is the Level 6 presentation of Lean's `intro` affordance; the
+ * `fix` and `assume` present Lean's `intro` affordance for universal
+ * and implication goals respectively; the
  * other kinds match the server's inductive `Affordance` constructors. Variants
  * can carry data — e.g. `choose` carries the binder name of the
  * existential as a suggested default variable. */
@@ -113,6 +114,7 @@ export type Affordance =
   | { kind: 'use' }
   | { kind: 'intro'; suggestedName: string }
   | { kind: 'fix'; suggestedName: string }
+  | { kind: 'assume'; suggestedName: string }
   | { kind: 'specialize' };
 
 /** Per-hypothesis info extracted server-side from the Lean `Expr` AST.

@@ -233,7 +233,7 @@ export function Goal({
                 <InteractiveCode fmt={goal.type} onSubexprClick={interactionProps.onSubexprClick} functionNames={functionNames} />
               </span>
               {interactionProps.onGoalDragStart && targetAffordances.map((a) => {
-                if (a.kind !== 'use' && a.kind !== 'intro' && a.kind !== 'fix') return null;
+                if (a.kind !== 'use' && a.kind !== 'intro' && a.kind !== 'fix' && a.kind !== 'assume') return null;
                 if (interactionProps.allowedAffordances &&
                     !interactionProps.allowedAffordances.has(a.kind)) return null;
                 return (

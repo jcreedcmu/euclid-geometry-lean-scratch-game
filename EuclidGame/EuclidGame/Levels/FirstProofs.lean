@@ -76,34 +76,39 @@ Statement (n : ℤ) (h : ∃ l : ℤ, 2 * l = n) : ∃ k : ℤ, 2 * k = n + 2 :=
 
 Level 9
 Title "Build an oddness witness"
-Introduction "We define `IsOdd m` to mean ∃ k : ℤ, 2 * k + 1 = m. Here n and l are integers, and hl says 2 * l = n. The k in the definition is a bound placeholder, not a given integer; use l as its witness. Unfold IsOdd, use l, then use `calc` with hl to establish 2 * l + 1 = n + 1. Apply the named calculation."
-Statement (n l : ℤ) (hl : 2 * l = n) : IsOdd (n + 1) := by
+Introduction "We define `IsOdd m` to mean ∃ k : ℤ, 2 * k + 1 = m. Here n and l are integers, and hl says 2 * l = n. To prove that n - 3 is odd, find a witness two less than l. Unfold IsOdd, use l - 2, then use `calc` with hl to establish 2 * (l - 2) + 1 = n - 3. Apply the named calculation."
+Statement (n l : ℤ) (hl : 2 * l = n) : IsOdd (n - 3) := by
   unfold IsOdd
-  use l
+  use l - 2
   have hcalc := (calc
-    2 * l + 1 = n + 1 := by simpa only [hl])
+    2 * (l - 2) + 1 = n - 3 := by rw [← hl]; ring)
   apply hcalc
 
 Level 10
-Title "Checkpoint: Even plus one is odd"
-Introduction "You are given an integer n and hn : IsEven n. Put `unfold IsEven` inside the new `At` block and set its hypothesis to hn. This reveals hn : ∃ k : ℤ, 2 * k = n. Use `choose` to name k and hk, unfold IsOdd in the goal, and supply k. Use `calc` with hk to establish 2 * k + 1 = n + 1, then apply the named calculation."
-Statement (n : ℤ) (hn : IsEven n) : IsOdd (n + 1) := by
+Title "Checkpoint: Even minus one is odd"
+Introduction "You are given an integer n and hn : IsEven n. Put `unfold IsEven` inside the new `At` block and set its hypothesis to hn. This reveals hn : ∃ k : ℤ, 2 * k = n. Use `choose` to name k and hk, unfold IsOdd in the goal, and supply k - 1. Use `calc` with hk to establish 2 * (k - 1) + 1 = n - 1, then apply the named calculation."
+Statement (n : ℤ) (hn : IsEven n) : IsOdd (n - 1) := by
   unfold IsEven at hn
   choose k hk using hn
   unfold IsOdd
-  use k
+  use k - 1
   have hcalc := (calc
-    2 * k + 1 = n + 1 := by simpa only [hk])
+    2 * (k - 1) + 1 = n - 1 := by rw [← hk]; ring)
   apply hcalc
 
-Conclusion "An evenness witness for n also proves that n + 1 is odd. Next, explore negative integers and build your own parity rules."
+Conclusion "Subtracting one from an evenness witness for n gives an oddness witness for n - 1. Next, explore negative integers and build your own parity rules."
 
 Level 11
-Title "Below zero"
-Introduction "Negative integers can be even too. Prove that −6 is even. Find an integer whose double is −6."
-Statement : IsEven (-6) := by
-  unfold IsEven
-  use -3 <;> norm_num
+Title "Assume an even number"
+Introduction "You are given an integer n. To prove IsEven n → IsOdd (n - 1), drag the new `assume` hint from the goal and name the assumption h. Then choose its evenness witness and build an oddness witness for n - 1."
+Statement (n : ℤ) : IsEven n → IsOdd (n - 1) := by
+  intro h
+  choose k hk using h
+  unfold IsOdd
+  use k - 1
+  have hcalc := (calc
+    2 * (k - 1) + 1 = n - 1 := by rw [← hk]; ring)
+  apply hcalc
 
 Level 12
 Title "An odd negative number"

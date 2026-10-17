@@ -9,7 +9,7 @@
         "y": 61,
         "fields": {
           "THEOREM_NAME": "FirstProofs_9",
-          "THEOREM_DECLARATION": "(n l : ℤ) (hl : 2 * l = n) : IsOdd (n + 1)"
+          "THEOREM_DECLARATION": "(n l : ℤ) (hl : 2 * l = n) : IsOdd (n - 3)"
         },
         "inputs": {
           "LEMMA_PROOF": {
@@ -33,7 +33,7 @@
                       "block": {
                         "type": "prop",
                         "fields": {
-                          "PROP_NAME": "l"
+                          "PROP_NAME": "l - 2"
                         }
                       }
                     }
@@ -55,7 +55,7 @@
                           "block": {
                             "type": "prop",
                             "fields": {
-                              "PROP_NAME": "2 * l + 1"
+                              "PROP_NAME": "2 * (l - 2) + 1"
                             }
                           }
                         },
@@ -63,7 +63,7 @@
                           "block": {
                             "type": "prop",
                             "fields": {
-                              "PROP_NAME": "n + 1"
+                              "PROP_NAME": "n - 3"
                             }
                           }
                         },

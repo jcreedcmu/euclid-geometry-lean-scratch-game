@@ -54,6 +54,10 @@ const LeanTacticsCategory: CategoryItem = {
     },
     {
       kind: 'block',
+      type: 'tactic_assume',
+    },
+    {
+      kind: 'block',
       type: 'tactic_use',
       id: 'tutorial-toolbox-use',
     },

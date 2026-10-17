@@ -6,7 +6,7 @@ import firstProofsFallback from './levels/FirstProofs/levels.json';
 
 export type LevelPermission =
   | { t: 'allowTactic'; tacticName: string }
-  | { t: 'allowAffordance'; affordance: 'rewrite' | 'apply' | 'use' | 'choose' | 'intro' | 'fix' | 'specialize' }
+  | { t: 'allowAffordance'; affordance: 'rewrite' | 'apply' | 'use' | 'choose' | 'intro' | 'fix' | 'assume' | 'specialize' }
   | { t: 'allowAllAffordances' };
 
 export type TutorialAction =
@@ -269,10 +269,12 @@ function curriculumPermissions(worldId: string, levelNumber: number): LevelPermi
     ];
     const blocks = unlocks.slice(0, levelNumber).flat();
     if (levelNumber >= 10) blocks.push('tactic_at');
+    if (levelNumber >= 11) blocks.push('tactic_assume');
     if (levelNumber >= 26) blocks.push('term_even_mul');
     return [
       ...permissionsForBlocks(blocks, levelNumber >= 8, false),
       ...(levelNumber >= 6 ? [{ t: 'allowAffordance' as const, affordance: 'fix' as const }] : []),
+      ...(levelNumber >= 11 ? [{ t: 'allowAffordance' as const, affordance: 'assume' as const }] : []),
       ...(levelNumber >= 7 ? [{ t: 'allowAffordance' as const, affordance: 'specialize' as const }] : []),
     ];
   }

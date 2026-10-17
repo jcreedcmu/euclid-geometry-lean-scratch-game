@@ -922,6 +922,18 @@ function defineMisc() {
     'tooltip': 'Name an arbitrary variable in a universal goal.',
   }]);
 
+  defineBlocksWithoutMarkers([{
+    'type': 'tactic_assume',
+    'message0': 'assume %1',
+    'args0': [
+      { 'type': 'field_monospace_input', 'name': 'NAME', 'text': 'h' },
+    ],
+    'previousStatement': 'tactic',
+    'nextStatement': 'tactic',
+    'style': 'logic_blocks',
+    'tooltip': 'Name the assumption in an implication goal.',
+  }]);
+
   // `intro` uses square text-field slots (new names being introduced); you
   // never drag a term into them, so they read as fields rather than sockets.
   defineBlocksWithoutMarkers([{

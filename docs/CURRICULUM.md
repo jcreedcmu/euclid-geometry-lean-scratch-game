@@ -15,12 +15,12 @@
    to prove `f 3 = 3²` for an unknown function `f`.
 8. **Unpack an existence hypothesis** — given `h : ∃ l : ℤ, 2 * l = n`, choose `l` and its named fact `hl`, then use `l + 1` and `calc` to prove `∃ k : ℤ, 2 * k = n + 2`.
 9. **Build an oddness witness** — given integers `n` and `l` with `hl : 2 * l = n`,
-   unfold `IsOdd (n + 1)`, supply `l` as its witness, and use `calc` with `hl`.
-10. **Even plus one is odd** — given `n : ℤ` and `hn : IsEven n`, use the new `At` block
+   unfold `IsOdd (n - 3)`, supply `l - 2` as its witness, and use `calc` with `hl`.
+10. **Even minus one is odd** — given `n : ℤ` and `hn : IsEven n`, use the new `At` block
     to unfold `IsEven` in `hn`, then combine witness extraction, `use`, and `calc`
-    to prove `IsOdd (n + 1)`.
+    to prove `IsOdd (n - 1)` using witness `k - 1` when `2 * k = n`.
 
-11. **Below zero** — `IsEven (-6)`.
+11. **Assume an even number** — given `n : ℤ`, prove `IsEven n → IsOdd (n - 1)` by introducing the assumption with the new `assume h` block, then choosing and adapting its witness.
 12. **An odd negative number** — `IsOdd (-1)`.
 13. **Double anything** — `∀ n : ℤ, IsEven (2 * n)`.
 14. **One beyond a double** — `∀ n : ℤ, IsOdd (2 * n + 1)`.
@@ -42,7 +42,7 @@
 30. **Big Boss: Odd times odd** — `(m n : ℤ) (hm : IsOdd m) (hn : IsOdd n) : IsOdd (m * n)`.
 
 Levels 1–10 retain their identifiers and progress. Level 10 is now a checkpoint;
-level 30 is the final boss. Levels 11–15 explore negative integers and arbitrary
+level 30 is the final boss. Level 11 introduces assumptions; levels 12–15 explore negative integers and arbitrary
 witnesses, 16–19 combine specialization with fix, choose, and use, and 20–30
 build the parity rules. The even-product theorem unlocks at level 26, after the
 student proves it in level 25. Levels 26–27 contain an unnecessary second parity

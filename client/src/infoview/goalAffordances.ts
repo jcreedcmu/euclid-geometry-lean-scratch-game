@@ -8,6 +8,16 @@ function flattenGoalType(type: InteractiveGoal['type']): string {
   return '';
 }
 
+function hasTopLevelImplication(text: string): boolean {
+  let depth = 0;
+  for (const char of text) {
+    if ('([{'.includes(char)) depth++;
+    else if (')]}'.includes(char)) depth = Math.max(0, depth - 1);
+    else if (char === '→' && depth === 0) return true;
+  }
+  return false;
+}
+
 /** Keep the existential `use` hint available even while goal-info RPC data is
  * absent or stale. Lean remains the primary source for all other affordances. */
 export function targetAffordancesForGoal(
@@ -30,6 +40,11 @@ export function targetAffordancesForGoal(
       ? intro.suggestedName
       : text.match(/^\s*∀\s*[({]?\s*([^\s:,)}]+)/u)?.[1] ?? 'n';
     return [...affordances.filter(a => a.kind !== 'intro'), { kind: 'fix', suggestedName }];
+  }
+  if ((!allowedAffordances || allowedAffordances.has('assume')) && hasTopLevelImplication(text)
+      && !/^\s*∀/u.test(text)) {
+    return [...affordances.filter(a => a.kind !== 'intro'),
+      { kind: 'assume', suggestedName: 'h' }];
   }
   return affordances;
 }
