@@ -50,6 +50,13 @@ describe('integer world saved solutions', () => {
     expect(code).toContain('EuclidArithmetic.OddPlusEven');
   });
 
+  test('neither opening world needs a Rewrite block', () => {
+    for (const { worldId, index } of levels) {
+      const blocks = JSON.stringify(solution(worldId, index));
+      expect(blocks).not.toMatch(/"type":"tactic_rewrite(?:_at)?"/);
+    }
+  });
+
   test('committed browser metadata matches the saved solution statements', () => {
     for (const world of worlds) {
       const metadata = JSON.parse(fs.readFileSync(`client/src/levels/${world.id}/levels.json`, 'utf8'));

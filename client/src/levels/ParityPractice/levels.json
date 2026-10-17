@@ -76,7 +76,7 @@
     "theoremName": "ParityPractice_9",
     "theoremStatement": ": ∀ m n : ℤ, IsOdd m → IsOdd n → IsEven (m - n)",
     "goal": "∀ m n : ℤ, IsOdd m → IsOdd n → IsEven (m - n)",
-    "introduction": "Use Have to combine OddNeg, OddPlusOdd, and EvenNeg. Then rewrite a simple sign identity to reach m - n.",
+    "introduction": "Choose witnesses a and b for the two odd integers. Their difference a - b is an evenness witness for m - n.",
     "conclusion": "",
     "index": 9
   },
@@ -94,7 +94,7 @@
     "theoremName": "ParityPractice_11",
     "theoremStatement": ": ∀ n : ℤ, IsOdd n → IsEven (n ^ 2 - 1)",
     "goal": "∀ n : ℤ, IsOdd n → IsEven (n ^ 2 - 1)",
-    "introduction": "First make n - 1 even, then multiply it by n + 1 using EvenMul. Use a ring identity to rewrite the result as n² - 1.",
+    "introduction": "Choose a witness a for odd n. Find a direct witness for n² - 1, then use calc to check the expansion.",
     "conclusion": "",
     "index": 11
   },

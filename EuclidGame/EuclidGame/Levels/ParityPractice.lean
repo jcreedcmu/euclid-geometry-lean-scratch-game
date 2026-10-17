@@ -89,15 +89,13 @@ Statement : ∀ m n p : ℤ, IsOdd m → IsOdd n → IsOdd p → IsOdd (p + (m +
 
 Level 9
 Title "Odd minus odd"
-Introduction "Use Have to combine OddNeg, OddPlusOdd, and EvenNeg. Then rewrite a simple sign identity to reach m - n."
+Introduction "Choose witnesses a and b for the two odd integers. Their difference a - b is an evenness witness for m - n."
 Statement : ∀ m n : ℤ, IsOdd m → IsOdd n → IsEven (m - n) := by
   intro m n hm hn
-  have hNegM : IsOdd (-m) := OddNeg hm
-  have hSum : IsEven (n + -m) := OddPlusOdd hn hNegM
-  have hNegSum : IsEven (-(n + -m)) := EvenNeg hSum
-  have hIdentity : -(n + -m) = m - n := by ring
-  rw [← hIdentity]
-  exact hNegSum
+  choose a ha using hm
+  choose b hb using hn
+  unfold IsEven
+  use a - b <;> (rw [← ha, ← hb]; ring)
 
 Level 10
 Title "Even times anything"
@@ -110,19 +108,12 @@ Statement : ∀ m n : ℤ, IsEven m → IsEven (m * n) := by
 
 Level 11
 Title "An odd square, minus one"
-Introduction "First make n - 1 even, then multiply it by n + 1 using EvenMul. Use a ring identity to rewrite the result as n² - 1."
+Introduction "Choose a witness a for odd n. Find a direct witness for n² - 1, then use calc to check the expansion."
 Statement : ∀ n : ℤ, IsOdd n → IsEven (n ^ 2 - 1) := by
   intro n hn
   choose a ha using hn
-  have hPrev : IsEven (n - 1) := by
-    unfold IsEven
-    use a <;> (rw [← ha]; ring)
-  have hProd : IsEven ((n - 1) * (n + 1)) := by
-    exact even_mul hPrev
-  have hIdentity : (n - 1) * (n + 1) = n ^ 2 - 1 := by
-    ring
-  rw [← hIdentity]
-  exact hProd
+  unfold IsEven
+  use 2 * a * (a + 1) <;> (rw [← ha]; ring)
 
 Level 12
 Title "Big Boss: Odd times odd"

@@ -63,10 +63,6 @@ const LeanTacticsCategory: CategoryItem = {
     },
     {
       kind: 'block',
-      type: 'tactic_rewrite',
-    },
-    {
-      kind: 'block',
       type: 'tactic_apply',
       id: 'tutorial-toolbox-apply',
     },
@@ -128,10 +124,6 @@ const LeanTacticsCategory: CategoryItem = {
     {
       kind: 'block',
       type: 'tactic_conclude',
-    },
-    {
-      kind: 'block',
-      type: 'tactic_rewrite_at',
     },
     {
       kind: 'block',
