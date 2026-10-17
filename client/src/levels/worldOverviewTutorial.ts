@@ -24,7 +24,7 @@ const tutorial: TutorialStep[] = [
   },
   {
     target: '.world-3d-first-world-anchor',
-    content: 'When you are ready, click the Foundations world to begin constructing geometry.',
+    content: 'When you are ready, click Your First Proofs to learn the proof blocks with integers before moving on to geometry.',
     placement: 'bottom',
   },
 ];

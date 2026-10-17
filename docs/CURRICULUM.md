@@ -13,11 +13,11 @@
    with the `fix n` block followed by `rfl`.
 7. **Specialize a general fact** — use `hf : ∀ x : ℤ, f x = x²` at `3`
    to prove `f 3 = 3²` for an unknown function `f`.
-8. **Unpack an evenness witness** — given `h : ∃ l : ℤ, 2 * l = n`, choose `l` and its named fact `hl`, then use `l + 1` and `calc` to prove `∃ k : ℤ, 2 * k = n + 2`.
-9. **Build an oddness witness** — unfold `IsOdd m := ∃ k : ℤ, 2 * k + 1 = m`,
-   supply a given witness, and rewrite with its equation.
-10. **Even plus one is odd** — use `intro` also for an implication, then combine witness extraction, use,
-    and rewriting to prove `∀ n : ℤ, IsEven n → IsOdd (n + 1)`.
+8. **Unpack an existence hypothesis** — given `h : ∃ l : ℤ, 2 * l = n`, choose `l` and its named fact `hl`, then use `l + 1` and `calc` to prove `∃ k : ℤ, 2 * k = n + 2`.
+9. **Build an oddness witness** — given integers `n` and `l` with `hl : 2 * l = n`,
+   unfold `IsOdd (n + 1)`, supply `l` as its witness, and use `calc` with `hl`.
+10. **Even plus one is odd** — given `n : ℤ` and `hn : IsEven n`, combine witness extraction,
+    `use`, and `calc` to prove `IsOdd (n + 1)`.
 
 This world precedes The Center Is Inside, Euclid I.1, and Lines and Sidedness.
 It has no diagram. Blocks unlock cumulatively; the boss introduces no new blocks.

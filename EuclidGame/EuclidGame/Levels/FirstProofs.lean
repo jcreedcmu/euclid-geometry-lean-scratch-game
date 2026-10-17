@@ -17,7 +17,7 @@ Statement : (6 : ℤ) = 6 := by
 
 Level 2
 Title "Use a named fact"
-Introduction "You are given an integer n and a named fact h : 2 * 3 = n. This fact is exactly the goal. Drag h from the context into the `apply` block. A fact is evidence you can reuse."
+Introduction "You are given an integer n and a named fact h : 2 * 3 = n. This fact is exactly the goal. Put h in the `apply` block. A fact is evidence you can reuse."
 Statement (n : ℤ) (h : 2 * 3 = n) : 2 * 3 = n := by
   apply h
 
@@ -50,20 +50,20 @@ Statement : IsEven 6 := by
 
 Level 6
 Title "Introduce an arbitrary integer"
-Introduction "The goal begins ∀ n : ℤ: prove the statement for every integer. Use `fix n` to name an arbitrary integer. The remaining goal is 2 * n = 2 * n, so finish with `rfl`."
+Introduction "The goal begins with ∀ n : ℤ, meaning you must prove the statement for every integer. Use `fix n` to name an arbitrary integer. The remaining goal is 2 * n = 2 * n, so finish with `rfl`."
 Statement : ∀ n : ℤ, 2 * n = 2 * n := by
   intro n
   rfl
 
 Level 7
 Title "Specialize a general fact"
-Introduction "The function f is unknown, but hf tells you that f x = x² for every integer x. Specialize hf at 3, then apply the resulting fact to prove f 3 = 3². Arithmetic alone cannot determine the value of f."
+Introduction "The function f is unknown, but hf tells you that f x = x² for every integer x. Put hf and 3 into the two `specialize` inputs, then apply the resulting fact to prove f 3 = 3²."
 Statement (f : ℤ → ℤ) (hf : ∀ x : ℤ, f x = x ^ 2) : f 3 = 3 ^ 2 := by
   specialize hf 3
   apply hf
 
 Level 8
-Title "Unpack an evenness witness"
+Title "Unpack an existence hypothesis"
 Introduction "The hypothesis h says that some integer l satisfies 2 * l = n. Use `choose` on h to name that witness l and its equation hl. Supply l + 1 with `use`. In `calc`, show 2 * (l + 1) = 2 * l + 2, then n + 2 using hl. Apply the resulting fact."
 Statement (n : ℤ) (h : ∃ l : ℤ, 2 * l = n) : ∃ k : ℤ, 2 * k = n + 2 := by
   choose l hl using h
@@ -76,23 +76,23 @@ Statement (n : ℤ) (h : ∃ l : ℤ, 2 * l = n) : ∃ k : ℤ, 2 * k = n + 2 :=
 
 Level 9
 Title "Build an oddness witness"
-Introduction "We define `IsOdd m` to mean ∃ k : ℤ, 2 * k + 1 = m. Here k and hk : 2 * k = n are already given. Unfold IsOdd and use k. The remaining goal is 2 * k + 1 = n + 1. Rewrite with hk from left to right, replacing 2 * k by n, then finish with rfl."
-Statement (n k : ℤ) (hk : 2 * k = n) : IsOdd (n + 1) := by
+Introduction "We define `IsOdd m` to mean ∃ k : ℤ, 2 * k + 1 = m. Here n and l are integers, and hl says 2 * l = n. The k in the definition is a bound placeholder, not a given integer; use l as its witness. Unfold IsOdd, use l, then use `calc` with hl to establish 2 * l + 1 = n + 1. Apply the named calculation."
+Statement (n l : ℤ) (hl : 2 * l = n) : IsOdd (n + 1) := by
   unfold IsOdd
-  use k
-  rewrite [hk]
-  rfl
+  use l
+  have hcalc := (calc
+    2 * l + 1 = n + 1 := by simpa only [hl])
+  apply hcalc
 
 Level 10
 Title "Big Boss: Even plus one is odd"
-Introduction "Prove that for every integer n, if n is even then n + 1 is odd. Use `intro n` for the arbitrary integer. Intro also handles an implication: `intro h` names the assumption that n is even. Extract k and hk from h with choose, unfold IsOdd, and supply the same witness k. Rewrite with hk and finish. No new block is needed."
-Statement : ∀ n : ℤ, IsEven n → IsOdd (n + 1) := by
-  intro n
-  intro h
-  choose k hk using h
+Introduction "You are given an integer n and hn : IsEven n. Because IsEven n means an evenness witness exists, `choose` can unpack hn directly into k and hk. Unfold IsOdd and supply k. Use `calc` with hk to establish 2 * k + 1 = n + 1, then apply the named calculation. No new block is needed."
+Statement (n : ℤ) (hn : IsEven n) : IsOdd (n + 1) := by
+  choose k hk using hn
   unfold IsOdd
   use k
-  rewrite [hk]
-  rfl
+  have hcalc := (calc
+    2 * k + 1 = n + 1 := by simpa only [hk])
+  apply hcalc
 
-Conclusion "An evenness witness n = 2k is also an oddness witness for n + 1 = 2k + 1. These same proof moves will let you introduce geometric objects, unpack constructions, and reuse named facts."
+Conclusion "An evenness witness n = 2k is also an oddness witness for n + 1 = 2k + 1. These same proof moves will let you construct geometric objects, unpack constructions, and reuse named facts."

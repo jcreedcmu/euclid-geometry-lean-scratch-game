@@ -263,23 +263,15 @@ function curriculumPermissions(worldId: string, levelNumber: number): LevelPermi
       ['tactic_calc'],
       ['tactic_use'],
       ['tactic_unfold'],
-      ['tactic_intro'],
+      ['tactic_fix'],
       ['tactic_specialize'],
       ['tactic_choose'],
-      ['tactic_rewrite'],
     ];
     const blocks = unlocks.slice(0, levelNumber).flat();
-    // Level 6 introduces one universal variable with a simple `fix n` block.
-    // The general `intro` block is available again from Level 7 onward.
-    if (levelNumber === 6) {
-      blocks.splice(blocks.indexOf('tactic_intro'), 1, 'tactic_fix');
-    }
     return [
       ...permissionsForBlocks(blocks, levelNumber >= 8, false),
       ...(levelNumber === 6 ? [{ t: 'allowAffordance' as const, affordance: 'fix' as const }] : []),
-      ...(levelNumber >= 7 ? [{ t: 'allowAffordance' as const, affordance: 'intro' as const }] : []),
       ...(levelNumber >= 7 ? [{ t: 'allowAffordance' as const, affordance: 'specialize' as const }] : []),
-      ...(levelNumber >= 9 ? [{ t: 'allowAffordance' as const, affordance: 'rewrite' as const }] : []),
     ];
   }
   if (worldId === 'CenterInside') {
@@ -417,7 +409,7 @@ const redesignedWorlds: World[] = [
   {
     id: 'FirstProofs',
     name: 'Your First Proofs',
-    description: 'From 6 = 6 to proving that every even integer plus one is odd.',
+    description: 'Learn the proof blocks with integers, culminating in a proof that an even integer plus one is odd.',
     levels: levelsFor('FirstProofs'),
     dependsOn: [],
   },
