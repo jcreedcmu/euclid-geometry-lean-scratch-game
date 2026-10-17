@@ -37,7 +37,8 @@ import { log, logError } from './log';
 
 const TAG = 'LevelEvaluator';
 const DEFAULT_URI = 'file:///blockly/Blockly.lean';
-const CALC_FAILURE_MESSAGE = "I couldn't prove that from the information you gave me.";
+const CALC_FAILURE_PREFIX = "I couldn't prove that ";
+const CALC_FAILURE_SUFFIX = ' from the information you gave me.';
 
 // In-memory prelude prepended to the player's contribution. The stable
 // bits — `import Mathlib`, the per-goal info RPC, etc. — live in the
@@ -66,6 +67,11 @@ attribute [grind =] Mathlib.Tactic.Rify.ratCast_le._simp_1
 attribute [grind =] Int.cast_natCast
 attribute [grind =] Rat.cast_natCast
 
+elab "calc_failure" : tactic => do
+  let target ← (← Lean.Elab.Tactic.getMainGoal).getType
+  let goalText ← Lean.Meta.ppExpr target
+  throwError m!"${CALC_FAILURE_PREFIX}{goalText}${CALC_FAILURE_SUFFIX}"
+
 macro "conclude" "[" t:term,* "]" : tactic => do
   \`(tactic| first
     | (first | fail $[| (solve | geometry_apply $t:term)]*)
@@ -78,7 +84,7 @@ macro "conclude" "[" t:term,* "]" : tactic => do
     | ring_nf | norm_num | norm_cast
     | linarith only [$t,*] | nlinarith only [$t,*]
     | positivity | abel | omega))))
-    | fail "${CALC_FAILURE_MESSAGE}")
+    | calc_failure)
 
 def FunLimAt (f : ℝ → ℝ) (L : ℝ) (c : ℝ) : Prop :=
   ∀ ε > 0, ∃ δ > 0, ∀ y ≠ c, |y - c| < δ → |f y - L| < ε
@@ -196,7 +202,6 @@ function flattenAnyTaggedText(tt: any): string {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function renderGoalAsText(goal: any): string {
   const lines: string[] = [];
-  if (goal.userName) lines.push(`case ${goal.userName}`);
   for (const h of goal.hyps ?? []) {
     const names = (h.names ?? []).join(' ');
     const typeStr = flattenAnyTaggedText(h.type);
@@ -341,11 +346,15 @@ export class LevelEvaluator {
       }
 
       const message = flattenInteractiveMessage(diag.message);
-      const isCalcFailure = message.includes(CALC_FAILURE_MESSAGE);
+      const calcFailureStart = message.indexOf(CALC_FAILURE_PREFIX);
+      const calcFailureEnd = message.indexOf(CALC_FAILURE_SUFFIX, calcFailureStart);
+      const isCalcFailure = calcFailureStart >= 0 && calcFailureEnd >= 0;
       diagnostics.push({
         range: this.translateRangeToContribution(diag.range),
         severity: diag.severity,
-        message: isCalcFailure ? CALC_FAILURE_MESSAGE : studentFacingGeometryText(message),
+        message: isCalcFailure
+          ? message.slice(calcFailureStart, calcFailureEnd + CALC_FAILURE_SUFFIX.length)
+          : studentFacingGeometryText(message),
       });
 
       // A failed calc justification is an error on that line, not a new

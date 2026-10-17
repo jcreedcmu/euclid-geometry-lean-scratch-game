@@ -63,19 +63,6 @@
   line-height: 1.5;
 }
 
-.goal-case {
-  margin-bottom: 0.5em;
-  color: #666;
-}
-
-.goal-case-label {
-  font-weight: bold;
-}
-
-.goal-case-name {
-  color: #007acc;
-}
-
 /* Hypothesis groups (Objects / Assumptions) */
 .hyp-group {
   margin-bottom: 0.5em;

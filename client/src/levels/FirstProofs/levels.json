@@ -97,7 +97,7 @@
     "objects": "(n : ℤ)",
     "assumptions": "(hn : IsEven n)",
     "goal": "IsOdd (n + 1)",
-    "introduction": "You are given an integer n and hn : IsEven n. Because IsEven n means an evenness witness exists, `choose` can unpack hn directly into k and hk. Unfold IsOdd and supply k. Use `calc` with hk to establish 2 * k + 1 = n + 1, then apply the named calculation. No new block is needed.",
+    "introduction": "You are given an integer n and hn : IsEven n. Put `unfold IsEven` inside the new `At` block and set its hypothesis to hn. This reveals hn : ∃ k : ℤ, 2 * k = n. Use `choose` to name k and hk, unfold IsOdd in the goal, and supply k. Use `calc` with hk to establish 2 * k + 1 = n + 1, then apply the named calculation.",
     "conclusion": "An evenness witness for n also proves that n + 1 is odd. Next, explore negative integers and build your own parity rules.",
     "index": 10
   },

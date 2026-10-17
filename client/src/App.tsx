@@ -78,6 +78,15 @@ function App() {
   // gating so every tactic and affordance is available. Hidden from ordinary
   // users; toggled with Ctrl+Shift+D.
   const [debugMode, setDebugMode] = useState<boolean>(false);
+  // A display-only debugging switch. Lean's goal diagnostics remain available
+  // internally for proof status, goal tabs, and completion even when hidden.
+  const [showUnsolvedGoalErrors, setShowUnsolvedGoalErrors] = useState<boolean>(
+    () => localStorage.getItem('debugShowUnsolvedGoalErrors') === '1',
+  );
+
+  useEffect(() => {
+    localStorage.setItem('debugShowUnsolvedGoalErrors', showUnsolvedGoalErrors ? '1' : '0');
+  }, [showUnsolvedGoalErrors]);
 
   // The unified goal selection (null until the first evaluation). `pillGoals`
   // holds the goal queried for a 'pill' selection; `leafPills[i]` is the status
@@ -727,7 +736,9 @@ function App() {
   const selectedGeometry = selection?.kind === 'leaf'
     ? evaluation?.geometryStateMap.get(evaluation.leafGoals[selection.index]?.goal.mvarId)
     : selection?.kind === 'pill' ? pillGeometry : evaluation?.complete ? completedGeometry : undefined;
-  const diagnostics = evaluation?.diagnostics ?? [];
+  const diagnostics = (evaluation?.diagnostics ?? []).filter(
+    d => showUnsolvedGoalErrors || !isGoalStateDiagnostic(d),
+  );
 
   return <div className="app-root">
     <Tutorial
@@ -773,6 +784,14 @@ function App() {
               : 'Store the current blocks as this level’s solution'}
           >Store Solution</button>
         )}
+        <label className="goal-diagnostics-toggle" title="Show Lean's unsolved-goals errors for debugging">
+          <input
+            type="checkbox"
+            checked={showUnsolvedGoalErrors}
+            onChange={e => setShowUnsolvedGoalErrors(e.target.checked)}
+          />
+          Debug: goal errors
+        </label>
         <button
           className="navbar-btn navbar-tutorial-btn"
           onClick={() => tutorial.start()}

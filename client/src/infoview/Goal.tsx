@@ -170,13 +170,6 @@ export function Goal({
 
   return (
     <div className="goal">
-      {goal.userName && (
-        <div className="goal-case">
-          <span className="goal-case-label">case </span>
-          <span className="goal-case-name">{goal.userName}</span>
-        </div>
-      )}
-
       {hasKindData ? (
         <>
           {renderHypGroup('Objects', objectHyps, interactionProps, goalInfo)}

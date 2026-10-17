@@ -16,8 +16,9 @@
 8. **Unpack an existence hypothesis** — given `h : ∃ l : ℤ, 2 * l = n`, choose `l` and its named fact `hl`, then use `l + 1` and `calc` to prove `∃ k : ℤ, 2 * k = n + 2`.
 9. **Build an oddness witness** — given integers `n` and `l` with `hl : 2 * l = n`,
    unfold `IsOdd (n + 1)`, supply `l` as its witness, and use `calc` with `hl`.
-10. **Even plus one is odd** — given `n : ℤ` and `hn : IsEven n`, combine witness extraction,
-    `use`, and `calc` to prove `IsOdd (n + 1)`.
+10. **Even plus one is odd** — given `n : ℤ` and `hn : IsEven n`, use the new `At` block
+    to unfold `IsEven` in `hn`, then combine witness extraction, `use`, and `calc`
+    to prove `IsOdd (n + 1)`.
 
 11. **Below zero** — `IsEven (-6)`.
 12. **An odd negative number** — `IsOdd (-1)`.

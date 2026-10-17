@@ -86,8 +86,9 @@ Statement (n l : ℤ) (hl : 2 * l = n) : IsOdd (n + 1) := by
 
 Level 10
 Title "Checkpoint: Even plus one is odd"
-Introduction "You are given an integer n and hn : IsEven n. Because IsEven n means an evenness witness exists, `choose` can unpack hn directly into k and hk. Unfold IsOdd and supply k. Use `calc` with hk to establish 2 * k + 1 = n + 1, then apply the named calculation. No new block is needed."
+Introduction "You are given an integer n and hn : IsEven n. Put `unfold IsEven` inside the new `At` block and set its hypothesis to hn. This reveals hn : ∃ k : ℤ, 2 * k = n. Use `choose` to name k and hk, unfold IsOdd in the goal, and supply k. Use `calc` with hk to establish 2 * k + 1 = n + 1, then apply the named calculation."
 Statement (n : ℤ) (hn : IsEven n) : IsOdd (n + 1) := by
+  unfold IsEven at hn
   choose k hk using hn
   unfold IsOdd
   use k

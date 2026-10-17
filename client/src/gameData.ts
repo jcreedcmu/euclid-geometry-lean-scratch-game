@@ -268,6 +268,7 @@ function curriculumPermissions(worldId: string, levelNumber: number): LevelPermi
       ['tactic_choose'],
     ];
     const blocks = unlocks.slice(0, levelNumber).flat();
+    if (levelNumber >= 10) blocks.push('tactic_at');
     if (levelNumber >= 26) blocks.push('term_even_mul');
     return [
       ...permissionsForBlocks(blocks, levelNumber >= 8, false),
