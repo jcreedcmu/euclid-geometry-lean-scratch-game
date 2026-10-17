@@ -436,7 +436,7 @@ const redesignedWorlds: World[] = [
   },
   {
     id: 'ParityPractice',
-    name: 'Parity Practice',
+    name: 'Parity',
     description: 'Nineteen challenges with negative numbers, sums, and products of even and odd integers.',
     levels: levelsFor('ParityPractice'),
     dependsOn: ['FirstProofs'],

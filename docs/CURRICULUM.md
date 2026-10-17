@@ -17,7 +17,7 @@
 11. **Assume an even number** — given `n : ℤ`, introduce the assumption in `IsEven n → IsOdd (n - 1)` with the new `assume` block.
 12. **Big Boss: Every even integer minus one is odd** — prove `∀ n : ℤ, IsEven n → IsOdd (n - 1)` using `fix`, `assume`, `unfold` at the assumption, `choose`, `use`, and `calc`.
 
-### Parity Practice (19 levels)
+### Parity (19 levels)
 
 1. **An odd negative number** — `IsOdd (-1)`.
 2. **Double anything** — `∀ n : ℤ, IsEven (2 * n)`.
@@ -41,10 +41,10 @@
 
 The first world ends with a proof about every even integer. The second world
 practices negative integers, general rules, and parity of sums and products.
-The even-product theorem unlocks as a reusable block in Parity Practice level 15.
+The even-product theorem unlocks as a reusable block in Parity level 15.
 All arithmetic uses integers; induction over natural indices is planned for a later world.
 Every level has a saved Blockly solution checked against the live Lean prelude.
-The geometry worlds follow Parity Practice.
+The geometry worlds follow Parity.
 
 ### Straightedge and Compass
 

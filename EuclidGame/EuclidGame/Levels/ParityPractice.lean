@@ -5,7 +5,7 @@ import Mathlib.Tactic.Use
 open EuclidArithmetic
 
 World "ParityPractice"
-Title "Parity Practice"
+Title "Parity"
 
 Introduction "Practice with negative integers and algebraic witnesses, then prove the addition and multiplication rules for even and odd numbers."
 
