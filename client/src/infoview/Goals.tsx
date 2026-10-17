@@ -7,6 +7,7 @@ import type { GoalInfo, GoalInfoMap } from '../LevelEvaluator';
 export interface GoalsProps extends HypInteractionProps {
   /** The unsolved-goal leaves shown as the "Main Goal"/"Goal N" tabs. */
   goals: InteractiveGoals | null;
+  hiddenHypothesisNames?: string[];
   /** The active tab index, or null when an `overrideGoal` is being shown
    * (a selected pill that doesn't correspond to any unsolved-goal leaf). */
   selectedGoal: number | null;
@@ -34,6 +35,7 @@ export interface GoalsProps extends HypInteractionProps {
  */
 export function Goals({
   goals,
+  hiddenHypothesisNames,
   selectedGoal,
   onSelectGoal,
   overrideGoal,
@@ -77,6 +79,7 @@ export function Goals({
       <div className={`goals-content${pending ? ' pending' : ''}`}>
         <Goal
           goal={displayed}
+          hiddenHypothesisNames={hiddenHypothesisNames}
           goalInfo={showingOverride
             ? overrideGoalInfo
             : (displayed.mvarId ? goalInfoMap?.get(displayed.mvarId) : undefined)}

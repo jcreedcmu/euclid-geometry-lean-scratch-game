@@ -859,6 +859,7 @@ function App() {
               onBlockDrag={(block, e) => blocklyRef.current?.startGeometryDrag(block, e)} />}
             <Goals
               goals={goalsForView}
+              hiddenHypothesisNames={evaluation?.failedCalcNames}
               selectedGoal={selectedTab}
               onSelectGoal={selectLeaf}
               overrideGoal={overrideGoal}

@@ -29,6 +29,7 @@ export const defaultGoalFilter: GoalFilterState = {
 
 export interface GoalProps extends HypInteractionProps {
   goal: InteractiveGoal;
+  hiddenHypothesisNames?: string[];
   /** Server-extracted info about this specific goal. Absent when the
    * `getGoalInfo` RPC hasn't populated yet or failed for this mvarId. */
   goalInfo?: GoalInfo;
@@ -134,6 +135,7 @@ function renderHypGroup(
  */
 export function Goal({
   goal,
+  hiddenHypothesisNames = [],
   goalInfo,
   convGoalTargets,
   filter = defaultGoalFilter,
@@ -157,7 +159,17 @@ export function Goal({
       }
     : rawInteractionProps;
 
-  const filteredHyps = filterHypotheses(goal.hyps, filter);
+  const hiddenNames = new Set(hiddenHypothesisNames);
+  const filteredHyps = filterHypotheses(goal.hyps, filter)
+    .map(h => {
+      const kept = h.names.map((name, i) => i).filter(i => !hiddenNames.has(h.names[i]));
+      return {
+        ...h,
+        names: kept.map(i => h.names[i]),
+        fvarIds: h.fvarIds ? kept.map(i => h.fvarIds![i]) : undefined,
+      };
+    })
+    .filter(h => h.names.length > 0);
   // Split multi-name bundles so each hypothesis gets its own row
   const splitHyps = filteredHyps.flatMap((h) =>
     h.names.map((name, nameIdx) => ({

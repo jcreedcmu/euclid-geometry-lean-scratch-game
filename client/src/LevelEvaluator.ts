@@ -172,6 +172,9 @@ export interface LeafGoal {
 export interface EvaluationResult {
   diagnostics: ContributionDiagnostic[];
   leafGoals: LeafGoal[];
+  /** Names introduced by calc blocks whose justifications failed. Lean may
+   * leave these declarations in later goal contexts despite the error. */
+  failedCalcNames: string[];
   /** Server-extracted info about each leaf goal (hypothesis kinds and
    * target syntax), keyed by mvarId. */
   goalInfoMap: GoalInfoMap;
@@ -309,6 +312,19 @@ export class LevelEvaluator {
    */
   async evaluate(contribution: string): Promise<EvaluationResult | null> {
     const fullSource = this.prelude + contribution;
+    const contributionLines = contribution.split('\n');
+    const calcDeclarations: { name: string; start: number; end: number }[] = [];
+    for (let start = 0; start < contributionLines.length; start++) {
+      const match = contributionLines[start].match(/^\s*have\s+([^\s:]+)\s*:=\s*\(calc\s*$/);
+      if (!match) continue;
+      let end = start;
+      while (end + 1 < contributionLines.length) {
+        end++;
+        if (/\bconclude\s*\[[^\n]*\]\)\s*$/.test(contributionLines[end])) break;
+      }
+      calcDeclarations.push({ name: match[1], start, end });
+      start = end;
+    }
 
     let interactiveDiagnostics: InteractiveDiagnostic[];
     try {
@@ -333,6 +349,7 @@ export class LevelEvaluator {
     // server response — they are two views of the same data.
     const diagnostics: ContributionDiagnostic[] = [];
     const leafGoals: LeafGoal[] = [];
+    const failedCalcNames = new Set<string>();
     for (const diag of interactiveDiagnostics) {
       // Skip anything entirely inside the preamble.
       if (diag.range.end.line < this.preludeLineCount) continue;
@@ -349,6 +366,11 @@ export class LevelEvaluator {
       const calcFailureStart = message.indexOf(CALC_FAILURE_PREFIX);
       const calcFailureEnd = message.indexOf(CALC_FAILURE_SUFFIX, calcFailureStart);
       const isCalcFailure = calcFailureStart >= 0 && calcFailureEnd >= 0;
+      if (isCalcFailure) {
+        const line = diag.range.start.line - this.preludeLineCount;
+        const declaration = calcDeclarations.find(d => d.start <= line && line <= d.end);
+        if (declaration) failedCalcNames.add(declaration.name);
+      }
       diagnostics.push({
         range: this.translateRangeToContribution(diag.range),
         severity: diag.severity,
@@ -400,7 +422,7 @@ export class LevelEvaluator {
       });
     }
 
-    return { diagnostics, leafGoals, goalInfoMap, geometryStateMap, complete };
+    return { diagnostics, leafGoals, failedCalcNames: [...failedCalcNames], goalInfoMap, geometryStateMap, complete };
   }
 
   /**
