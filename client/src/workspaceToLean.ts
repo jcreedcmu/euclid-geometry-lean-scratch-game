@@ -594,6 +594,11 @@ function blockToChunks(
       break;
     }
 
+    case 'tactic_fix': {
+      chunks = [...indentChunk, chunk(`intro ${fields['NAME'] ?? 'n'}\n`, blockId)];
+      break;
+    }
+
     case 'tactic_intro': {
       const names = collectSequentialFields(fields, 'NAME', 'NAME_');
       const nameStr = names.join(' ');

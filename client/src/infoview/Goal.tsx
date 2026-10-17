@@ -44,7 +44,7 @@ function isInaccessibleName(name: string): boolean {
 
 // In conv mode the goal is a focused expression, not a `\u22A2` goal, so only
 // `rw` is applicable \u2014 apply/choose/specialize (hyp-side) and use/intro
-// (goal-side) are tactic-mode tactics that don't exist in conv. We keep the
+// and fix (goal-side) are tactic-mode tactics that don't exist in conv. We keep the
 // bare hyp-name drag and subexpr `enter` drag, which aren't gated here.
 const CONV_ALLOWED_AFFORDANCES = new Set(['rewrite']);
 
@@ -165,7 +165,8 @@ export function Goal({
   const hasKindData = !!goalInfo && goalInfo.hyps.size > 0;
   const objectHyps = hasKindData ? hyps.filter(h => isAssumption(h, goalInfo) !== true) : hyps;
   const assumptionHyps = hasKindData ? hyps.filter(h => isAssumption(h, goalInfo) === true) : [];
-  const targetAffordances = targetAffordancesForGoal(goal.type, goalInfo);
+  const targetAffordances = targetAffordancesForGoal(
+    goal.type, goalInfo, interactionProps.allowedAffordances);
 
   return (
     <div className="goal">
@@ -214,7 +215,7 @@ export function Goal({
                 <InteractiveCode fmt={goal.type} onSubexprClick={interactionProps.onSubexprClick} />
               </span>
               {interactionProps.onGoalDragStart && targetAffordances.map((a) => {
-                if (a.kind !== 'use' && a.kind !== 'intro') return null;
+                if (a.kind !== 'use' && a.kind !== 'intro' && a.kind !== 'fix') return null;
                 if (interactionProps.allowedAffordances &&
                     !interactionProps.allowedAffordances.has(a.kind)) return null;
                 return (

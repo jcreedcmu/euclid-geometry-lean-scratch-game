@@ -37,6 +37,7 @@ import { log, logError } from './log';
 
 const TAG = 'LevelEvaluator';
 const DEFAULT_URI = 'file:///blockly/Blockly.lean';
+const CALC_FAILURE_MESSAGE = "I couldn't prove that from the information you gave me.";
 
 // In-memory prelude prepended to the player's contribution. The stable
 // bits — `import Mathlib`, the per-goal info RPC, etc. — live in the
@@ -68,7 +69,7 @@ attribute [grind =] Rat.cast_natCast
 macro "conclude" "[" t:term,* "]" : tactic => do
   \`(tactic| first
     | (first | fail $[| (solve | geometry_apply $t:term)]*)
-    | ((try geometry_normalize); first
+    | (solve | ((try geometry_normalize); first
     | (solve | linarith only [$t,*])
     | iterate 5 (try (first
     | rel [$t,*]
@@ -77,6 +78,7 @@ macro "conclude" "[" t:term,* "]" : tactic => do
     | ring_nf | norm_num | norm_cast
     | linarith only [$t,*] | nlinarith only [$t,*]
     | positivity | abel | omega))))
+    | fail "${CALC_FAILURE_MESSAGE}")
 
 def FunLimAt (f : ℝ → ℝ) (L : ℝ) (c : ℝ) : Prop :=
   ∀ ε > 0, ∃ δ > 0, ∀ y ≠ c, |y - c| < δ → |f y - L| < ε
@@ -93,9 +95,9 @@ theorem ArchProp {ε : ℝ} (hε : ε > 0) : ∃ N > (0 : ℕ), 1 / (N : ℝ) < 
 
 // ── Public types ─────────────────────────────────────────────────────
 
-/** A drag-and-drop affordance reported by the Lean RPC. Each variant's
- * `kind` matches the server's inductive `Affordance` constructor name
- * and is also the key used in per-level `allowedAffordances`. Variants
+/** A drag-and-drop affordance reported by Lean or adapted for the UI.
+ * `fix` is the Level 6 presentation of Lean's `intro` affordance; the
+ * other kinds match the server's inductive `Affordance` constructors. Variants
  * can carry data — e.g. `choose` carries the binder name of the
  * existential as a suggested default variable. */
 export type Affordance =
@@ -104,6 +106,7 @@ export type Affordance =
   | { kind: 'choose'; suggestedName: string }
   | { kind: 'use' }
   | { kind: 'intro'; suggestedName: string }
+  | { kind: 'fix'; suggestedName: string }
   | { kind: 'specialize' };
 
 /** Per-hypothesis info extracted server-side from the Lean `Expr` AST.
@@ -337,13 +340,18 @@ export class LevelEvaluator {
         if (/^Try this: intro/.test(flat)) continue;
       }
 
+      const message = flattenInteractiveMessage(diag.message);
+      const isCalcFailure = message.includes(CALC_FAILURE_MESSAGE);
       diagnostics.push({
         range: this.translateRangeToContribution(diag.range),
         severity: diag.severity,
-        message: studentFacingGeometryText(flattenInteractiveMessage(diag.message)),
+        message: isCalcFailure ? CALC_FAILURE_MESSAGE : studentFacingGeometryText(message),
       });
 
-      const goals = extractGoalsFromTaggedText(diag.message);
+      // A failed calc justification is an error on that line, not a new
+      // proof obligation for the player to solve elsewhere.
+      const goals = isCalcFailure
+        ? [] : extractGoalsFromTaggedText(diag.message);
       const position = this.translatePositionToContribution(diag.range.start);
       for (const goal of goals) {
         leafGoals.push({ position, goal });

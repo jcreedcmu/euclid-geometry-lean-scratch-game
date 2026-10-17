@@ -9,40 +9,42 @@
     "index": 1
   },
   {
-    "name": "Calculate, then finish",
-    "theoremName": "FirstProofs_2",
-    "theoremStatement": ": (2 : ℤ) * 3 = 6",
-    "goal": "(2 : ℤ) * 3 = 6",
-    "introduction": "Prove that 2 × 3 = 6. Add `ring`, then `rfl`. In this world, the `ring` block normalizes the left side and leaves the equality for you to finish. Its Lean code is `ring_step`; ordinary Lean `ring` also finishes equalities automatically. On this particular example, Lean can also compute the multiplication with `rfl` alone.",
-    "conclusion": "",
-    "index": 2
-  },
-  {
-    "name": "Supply a witness",
-    "theoremName": "FirstProofs_3",
-    "theoremStatement": ": ∃ k : ℤ, 2 * k = 6",
-    "goal": "∃ k : ℤ, 2 * k = 6",
-    "introduction": "The symbol ∃ means ‘there exists’. To prove ∃ k : ℤ, 2 * k = 6, provide an integer witness. Drag a term from Values, change it to `3`, and plug it into `use`. The remaining goal is 2 * 3 = 6; finish with `ring` and `rfl`.",
-    "conclusion": "",
-    "index": 3
-  },
-  {
-    "name": "Six is even",
-    "theoremName": "FirstProofs_4",
-    "theoremStatement": ": IsEven 6",
-    "goal": "IsEven 6",
-    "introduction": "We define `IsEven n` to mean ∃ k : ℤ, 2 * k = n. Prove `IsEven 6`. Use `unfold` with a term containing `IsEven` to reveal the definition, then supply witness `3` and finish as before.",
-    "conclusion": "",
-    "index": 4
-  },
-  {
     "name": "Use a named fact",
-    "theoremName": "FirstProofs_5",
+    "theoremName": "FirstProofs_2",
     "theoremStatement": "(n : ℤ) (h : 2 * 3 = n) : 2 * 3 = n",
     "objects": "(n : ℤ)",
     "assumptions": "(h : 2 * 3 = n)",
     "goal": "2 * 3 = n",
     "introduction": "You are given an integer n and a named fact h : 2 * 3 = n. This fact is exactly the goal. Drag h from the context into the `apply` block. A fact is evidence you can reuse.",
+    "conclusion": "",
+    "index": 2
+  },
+  {
+    "name": "Calculate, then apply",
+    "theoremName": "FirstProofs_3",
+    "theoremStatement": "(n : ℤ) (hn : n = 3) : 2 * n = 6",
+    "objects": "(n : ℤ)",
+    "assumptions": "(hn : n = 3)",
+    "goal": "2 * n = 6",
+    "introduction": "You know hn : n = 3 and need to prove 2 * n = 6. Use `calc` to record the goal as a named fact h, then `apply h`. Work out which fact from the context justifies the calculation.",
+    "conclusion": "",
+    "index": 3
+  },
+  {
+    "name": "Supply a witness",
+    "theoremName": "FirstProofs_4",
+    "theoremStatement": ": ∃ k : ℤ, 2 * k = 6",
+    "goal": "∃ k : ℤ, 2 * k = 6",
+    "introduction": "The symbol ∃ means ‘there exists’. To prove ∃ k : ℤ, 2 * k = 6, provide an integer witness. Drag a term from Values, change it to `3`, and plug it into `use`. Then use `calc` to establish 2 * 3 = 6 and apply the named fact.",
+    "conclusion": "",
+    "index": 4
+  },
+  {
+    "name": "Six is even",
+    "theoremName": "FirstProofs_5",
+    "theoremStatement": ": IsEven 6",
+    "goal": "IsEven 6",
+    "introduction": "We define `IsEven n` to mean ∃ k : ℤ, 2 * k = n. Prove `IsEven 6`. Use `unfold` to reveal the definition, supply witness `3`, then use `calc` and `apply` as before.",
     "conclusion": "",
     "index": 5
   },
@@ -51,28 +53,29 @@
     "theoremName": "FirstProofs_6",
     "theoremStatement": ": ∀ n : ℤ, 2 * n = 2 * n",
     "goal": "∀ n : ℤ, 2 * n = 2 * n",
-    "introduction": "The goal begins ∀ n : ℤ: prove the statement for every integer. Use `intro n` to name an arbitrary integer. The remaining goal is 2 * n = 2 * n, so finish with `rfl`.",
+    "introduction": "The goal begins ∀ n : ℤ: prove the statement for every integer. Use `fix n` to name an arbitrary integer. The remaining goal is 2 * n = 2 * n, so finish with `rfl`.",
     "conclusion": "",
     "index": 6
   },
   {
     "name": "Specialize a general fact",
     "theoremName": "FirstProofs_7",
-    "theoremStatement": "(h : ∀ k : ℤ, 2 * k = k * 2) : (2 : ℤ) * 3 = 3 * 2",
-    "assumptions": "(h : ∀ k : ℤ, 2 * k = k * 2)",
-    "goal": "(2 : ℤ) * 3 = 3 * 2",
-    "introduction": "The fact h works for every integer k. Use `specialize` with h and argument `3` to replace it with its instance at 3. Then `apply h`. Compare the directions: intro names an arbitrary object in a universal goal; specialize supplies a particular object to a universal hypothesis.",
+    "theoremStatement": "(f : ℤ → ℤ) (hf : ∀ x : ℤ, f x = x ^ 2) : f 3 = 3 ^ 2",
+    "objects": "(f : ℤ → ℤ)",
+    "assumptions": "(hf : ∀ x : ℤ, f x = x ^ 2)",
+    "goal": "f 3 = 3 ^ 2",
+    "introduction": "The function f is unknown, but hf tells you that f x = x² for every integer x. Specialize hf at 3, then apply the resulting fact to prove f 3 = 3². Arithmetic alone cannot determine the value of f.",
     "conclusion": "",
     "index": 7
   },
   {
     "name": "Unpack an evenness witness",
     "theoremName": "FirstProofs_8",
-    "theoremStatement": "(n : ℤ) (h : IsEven n) : ∃ k : ℤ, 2 * k = n",
+    "theoremStatement": "(n : ℤ) (h : ∃ l : ℤ, 2 * l = n) : ∃ k : ℤ, 2 * k = n + 2",
     "objects": "(n : ℤ)",
-    "assumptions": "(h : IsEven n)",
-    "goal": "∃ k : ℤ, 2 * k = n",
-    "introduction": "Knowing h : IsEven n means some integer k satisfies 2 * k = n. Use `choose`, fill its two name fields with `k` and `hk`, and put h in its ‘using’ socket. This exposes k and hk : 2 * k = n. Supply k with `use`, then `apply hk`. Use supplies a witness to a goal; choose extracts a witness and its named fact from a hypothesis.",
+    "assumptions": "(h : ∃ l : ℤ, 2 * l = n)",
+    "goal": "∃ k : ℤ, 2 * k = n + 2",
+    "introduction": "The hypothesis h says that some integer l satisfies 2 * l = n. Use `choose` on h to name that witness l and its equation hl. Supply l + 1 with `use`. In `calc`, show 2 * (l + 1) = 2 * l + 2, then n + 2 using hl. Apply the resulting fact.",
     "conclusion": "",
     "index": 8
   },

@@ -6,7 +6,7 @@ import firstProofsFallback from './levels/FirstProofs/levels.json';
 
 export type LevelPermission =
   | { t: 'allowTactic'; tacticName: string }
-  | { t: 'allowAffordance'; affordance: 'rewrite' | 'apply' | 'use' | 'choose' | 'intro' | 'specialize' }
+  | { t: 'allowAffordance'; affordance: 'rewrite' | 'apply' | 'use' | 'choose' | 'intro' | 'fix' | 'specialize' }
   | { t: 'allowAllAffordances' };
 
 export type TutorialAction =
@@ -239,12 +239,17 @@ const sidednessUnlocks = [
   'euclid_opposite_same_side',
 ] as const;
 
-function permissionsForBlocks(blocks: readonly string[], choose = false): LevelPermission[] {
+function permissionsForBlocks(
+  blocks: readonly string[],
+  choose = false,
+  includeZeroFromCalc = true,
+): LevelPermission[] {
   const apply = blocks.includes('tactic_apply');
   return [
     ...blocks.map(tacticName => ({ t: 'allowTactic' as const, tacticName })),
     ...(blocks.includes('euclid_dist_pos') ? [{ t: 'allowTactic' as const, tacticName: 'euclid_distance' }] : []),
-    ...(blocks.includes('tactic_calc') ? [{ t: 'allowTactic' as const, tacticName: 'term_zero' }] : []),
+    ...(includeZeroFromCalc && blocks.includes('tactic_calc')
+      ? [{ t: 'allowTactic' as const, tacticName: 'term_zero' }] : []),
     ...(blocks.includes('tactic_use') ? [{ t: 'allowAffordance' as const, affordance: 'use' as const }] : []),
     ...(apply ? [{ t: 'allowAffordance' as const, affordance: 'apply' as const }] : []),
     ...(choose ? [{ t: 'allowAffordance' as const, affordance: 'choose' as const }] : []),
@@ -254,19 +259,25 @@ function curriculumPermissions(worldId: string, levelNumber: number): LevelPermi
   if (worldId === 'FirstProofs') {
     const unlocks = [
       ['tactic_refl'],
-      ['tactic_ring_step'],
-      ['tactic_use', 'prop'],
+      ['tactic_apply', 'prop'],
+      ['tactic_calc'],
+      ['tactic_use'],
       ['tactic_unfold'],
-      ['tactic_apply'],
       ['tactic_intro'],
       ['tactic_specialize'],
       ['tactic_choose'],
       ['tactic_rewrite'],
     ];
     const blocks = unlocks.slice(0, levelNumber).flat();
+    // Level 6 introduces one universal variable with a simple `fix n` block.
+    // The general `intro` block is available again from Level 7 onward.
+    if (levelNumber === 6) {
+      blocks.splice(blocks.indexOf('tactic_intro'), 1, 'tactic_fix');
+    }
     return [
-      ...permissionsForBlocks(blocks, levelNumber >= 8),
-      ...(levelNumber >= 6 ? [{ t: 'allowAffordance' as const, affordance: 'intro' as const }] : []),
+      ...permissionsForBlocks(blocks, levelNumber >= 8, false),
+      ...(levelNumber === 6 ? [{ t: 'allowAffordance' as const, affordance: 'fix' as const }] : []),
+      ...(levelNumber >= 7 ? [{ t: 'allowAffordance' as const, affordance: 'intro' as const }] : []),
       ...(levelNumber >= 7 ? [{ t: 'allowAffordance' as const, affordance: 'specialize' as const }] : []),
       ...(levelNumber >= 9 ? [{ t: 'allowAffordance' as const, affordance: 'rewrite' as const }] : []),
     ];

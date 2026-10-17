@@ -14,7 +14,7 @@
         "inputs": {
           "LEMMA_PROOF": {
             "block": {
-              "type": "tactic_intro",
+              "type": "tactic_fix",
               "fields": {
                 "NAME": "n"
               },

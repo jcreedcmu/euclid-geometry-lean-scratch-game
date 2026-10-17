@@ -50,6 +50,10 @@ const LeanTacticsCategory: CategoryItem = {
     },
     {
       kind: 'block',
+      type: 'tactic_fix',
+    },
+    {
+      kind: 'block',
       type: 'tactic_use',
       id: 'tutorial-toolbox-use',
     },
@@ -177,7 +181,6 @@ const EuclidDistanceCategory: CategoryItem = {
   name: 'Distance',
   contents: [
     { kind: 'block', type: 'euclid_distance' },
-    { kind: 'block', type: 'term_zero' },
     { kind: 'block', type: 'euclid_dist_self' },
     { kind: 'block', type: 'euclid_dist_pos', inputs: {
       DISTANCE: { block: { type: 'euclid_distance' } },
@@ -256,6 +259,10 @@ const LeanValueCategory: CategoryItem = {
   contents: [
     {
       kind: 'block',
+      type: 'term_zero',
+    },
+    {
+      kind: 'block',
       type: 'prop',
     },
   ],
@@ -308,10 +315,13 @@ export const toolbox: blockly.utils.toolbox.ToolboxDefinition = {
 export function filterToolbox(allowedBlocks: string[]): blockly.utils.toolbox.ToolboxDefinition {
   const allowedSet = new Set(allowedBlocks);
 
+  // Named definition presets reuse the generic `prop` block type. Granting
+  // Values must not also reveal unrelated definitions such as FunLimAt.
   const filteredCategories = allCategories
     .map(category => ({
       ...category,
-      contents: category.contents.filter(block => allowedSet.has(block.type))
+      contents: category.contents.filter(block =>
+        category !== LeanDefinitionsCategory && allowedSet.has(block.type))
     }))
     .filter(category => category.contents.length > 0);
 

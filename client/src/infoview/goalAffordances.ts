@@ -13,9 +13,23 @@ function flattenGoalType(type: InteractiveGoal['type']): string {
 export function targetAffordancesForGoal(
   type: InteractiveGoal['type'],
   goalInfo?: GoalInfo,
+  allowedAffordances?: Set<string>,
 ): Affordance[] {
-  const affordances = goalInfo?.target.affordances ?? [];
-  const isExistential = /^\s*(?:∃|Exists\b)/u.test(flattenGoalType(type));
-  if (!isExistential || affordances.some(a => a.kind === 'use')) return affordances;
-  return [...affordances, { kind: 'use' }];
+  const text = flattenGoalType(type);
+  let affordances = goalInfo?.target.affordances ?? [];
+  const isExistential = /^\s*(?:∃|Exists\b)/u.test(text);
+  if (isExistential && !affordances.some(a => a.kind === 'use'))
+    affordances = [...affordances, { kind: 'use' }];
+
+  // Level 6 presents the universal-introduction helper as `fix`. Keep the
+  // binder name suggested by Lean, with a display-text fallback while its
+  // goal-info RPC is still loading.
+  if (allowedAffordances?.has('fix') && /^\s*∀/u.test(text)) {
+    const intro = affordances.find(a => a.kind === 'intro');
+    const suggestedName = intro?.kind === 'intro'
+      ? intro.suggestedName
+      : text.match(/^\s*∀\s*[({]?\s*([^\s:,)}]+)/u)?.[1] ?? 'n';
+    return [...affordances.filter(a => a.kind !== 'intro'), { kind: 'fix', suggestedName }];
+  }
+  return affordances;
 }

@@ -9,41 +9,63 @@
         "y": 61,
         "fields": {
           "THEOREM_NAME": "FirstProofs_4",
-          "THEOREM_DECLARATION": ": IsEven 6"
+          "THEOREM_DECLARATION": ": ∃ k : ℤ, 2 * k = 6"
         },
         "inputs": {
           "LEMMA_PROOF": {
             "block": {
-              "type": "tactic_unfold",
+              "type": "tactic_use",
               "inputs": {
                 "ARG": {
                   "block": {
                     "type": "prop",
                     "fields": {
-                      "PROP_NAME": "IsEven"
+                      "PROP_NAME": "3"
                     }
                   }
                 }
               },
               "next": {
                 "block": {
-                  "type": "tactic_use",
+                  "type": "tactic_calc",
+                  "extraState": {
+                    "bubbleCounts": [
+                      0
+                    ]
+                  },
+                  "fields": {
+                    "NAME": "h",
+                    "REL_0": "EQ"
+                  },
                   "inputs": {
-                    "ARG": {
+                    "LHS": {
                       "block": {
                         "type": "prop",
                         "fields": {
-                          "PROP_NAME": "3"
+                          "PROP_NAME": "2 * 3"
+                        }
+                      }
+                    },
+                    "RHS_0": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "6"
                         }
                       }
                     }
                   },
                   "next": {
                     "block": {
-                      "type": "tactic_ring_step",
-                      "next": {
-                        "block": {
-                          "type": "tactic_refl"
+                      "type": "tactic_apply",
+                      "inputs": {
+                        "ARG": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "h"
+                            }
+                          }
                         }
                       }
                     }

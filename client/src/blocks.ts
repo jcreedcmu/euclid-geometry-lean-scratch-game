@@ -4,22 +4,48 @@ import { attachAbbreviationRewriter } from './abbreviations';
 import { leanGeometryText, studentFacingGeometryText } from './studentFacing';
 import './FieldProofStatus';
 import './FieldGoalMarker';
-import { applyBeforePills } from './beforePills';
 import { noArgTactics } from './tacticData';
 
 /*
 Adapted from https://github.com/aneilmac/blockly-plugin-lean under the Apache 2.0 license
 */
 
-// Aliased so `defineBlocksWithBeforePills` can call the real Blockly API
+// Aliased so `defineBlocksWithoutMarkers` can call the real Blockly API
 // without the project-wide `defineBlocksWithJsonArray(` → wrapper rewrite
 // turning it into infinite recursion.
 const defineBlocksRaw = blockly.defineBlocksWithJsonArray.bind(blockly);
 
-/** Like `blockly.defineBlocksWithJsonArray`, but first gives leaf tactics a
- * left "before" goal-marker pill (see {@link applyBeforePills}). */
-function defineBlocksWithBeforePills(defs: Array<Record<string, unknown>>): void {
-  defineBlocksRaw(applyBeforePills(defs));
+/** Omit all oval goal markers while retaining the surrounding block inputs. */
+function defineBlocksWithoutMarkers(defs: Array<Record<string, unknown>>): void {
+  defineBlocksRaw(defs.map(def => {
+    const result = { ...def };
+    for (const key of Object.keys(def)) {
+      if (!/^args\d+$/.test(key) || !Array.isArray(def[key])) continue;
+      const args = def[key] as Array<{ type?: string }>;
+      const kept: typeof args = [];
+      const renumber = new Map<number, number>();
+      for (let i = 0; i < args.length; i++) {
+        const arg = args[i];
+        const marker = arg.type === 'field_goal_marker' || arg.type === 'field_proof_status';
+        const trailingSpacer = i > 0 && arg.type === 'input_dummy'
+          && (args[i - 1].type === 'field_goal_marker' || args[i - 1].type === 'field_proof_status');
+        if (marker || trailingSpacer) continue;
+        kept.push(arg);
+        renumber.set(i + 1, kept.length);
+      }
+      result[key] = kept;
+      const messageKey = key.replace('args', 'message');
+      if (typeof def[messageKey] === 'string') {
+        result[messageKey] = (def[messageKey] as string)
+          .replace(/%(\d+)/g, (_match, number: string) => {
+            const next = renumber.get(Number(number));
+            return next ? `%${next}` : '';
+          })
+          .trim();
+      }
+    }
+    return result;
+  }));
 }
 
 /**
@@ -218,7 +244,7 @@ function defineEuclidGeometry() {
   const ACTION_COLOUR = 205;
   const RULE_COLOUR = 260;
   const EXPRESSION_COLOUR = 230;
-  defineBlocksWithBeforePills([
+  defineBlocksWithoutMarkers([
     {
       type: 'euclid_construct_line',
       message0: 'Draw line %1 through %2 and %3',
@@ -620,7 +646,7 @@ function defineEuclidGeometry() {
 function defineExtraTactics() {
   // No-arg tactic blocks (literal closers + plain no-arg), generated from data.
   // Each emits its bare name; codegen is the shared path in `workspaceToLean`.
-  defineBlocksWithBeforePills(noArgTactics.map((t) => ({
+  defineBlocksWithoutMarkers(noArgTactics.map((t) => ({
     'type': `tactic_${t.name}`,
     'message0': t.msg ?? t.name,
     'previousStatement': 'tactic',
@@ -630,7 +656,7 @@ function defineExtraTactics() {
     'helpUrl': t.name,
   })));
 
-  defineBlocksWithBeforePills([
+  defineBlocksWithoutMarkers([
     {
       // `by_contra h`
       'type': 'tactic_by_contra',
@@ -704,7 +730,7 @@ function defineExtraTactics() {
 }
 
 function defineTermTheorems() {
-  defineBlocksWithBeforePills([
+  defineBlocksWithoutMarkers([
     {
       'type': 'term_archprop',
       'message0': 'ArchProp %1',
@@ -870,7 +896,7 @@ function defineMisc() {
     }
     return definition;
   }
-  defineBlocksWithBeforePills(singleArgTactics.map(single_arg_tactic));
+  defineBlocksWithoutMarkers(singleArgTactics.map(single_arg_tactic));
 
   if (!blockly.Extensions.isRegistered('multi_arg_tactic_buttons')) {
     blockly.Extensions.registerMutator(
@@ -880,9 +906,22 @@ function defineMisc() {
     );
   }
 
+  // `fix` introduces one named variable, without the multi-name controls.
+  defineBlocksWithoutMarkers([{
+    'type': 'tactic_fix',
+    'message0': 'fix %1',
+    'args0': [
+      { 'type': 'field_monospace_input', 'name': 'NAME', 'text': 'n' },
+    ],
+    'previousStatement': 'tactic',
+    'nextStatement': 'tactic',
+    'style': 'logic_blocks',
+    'tooltip': 'Name an arbitrary variable in a universal goal.',
+  }]);
+
   // `intro` uses square text-field slots (new names being introduced); you
   // never drag a term into them, so they read as fields rather than sockets.
-  defineBlocksWithBeforePills([{
+  defineBlocksWithoutMarkers([{
     'type': 'tactic_intro',
     'message0': '%1 intro %2 %3 %4',
     'args0': [
@@ -951,7 +990,7 @@ function defineMisc() {
 }
 
 function defineLemma() {
-  defineBlocksWithBeforePills([
+  defineBlocksWithoutMarkers([
     {
       'type': 'lemma',
       'extensions': ['lemma_init'],
@@ -1001,7 +1040,7 @@ function defineLemma() {
 }
 
 function defineProposition() {
-  defineBlocksWithBeforePills([
+  defineBlocksWithoutMarkers([
     {
       'type': 'prop_declaration',
       'message0': '%1 : %2',
@@ -1057,7 +1096,7 @@ function defineProposition() {
 }
 
 function defineTactics() {
-  defineBlocksWithBeforePills([
+  defineBlocksWithoutMarkers([
     {
       'type': 'tactic_refl',
       'message0': 'rfl',
@@ -1592,14 +1631,13 @@ function defineTactics() {
 }
 
 function defineSpecialize() {
-  defineBlocksWithBeforePills([
+  defineBlocksWithoutMarkers([
     {
       'type': 'tactic_specialize',
-      'message0': 'specialize %1 to (%2) %3 %4',
+      'message0': 'specialize %1 to %2 %3',
       'args0': [
         { 'type': 'input_value', 'name': 'HYP', 'check': 'proposition', 'align': 'LEFT' },
         { 'type': 'input_value', 'name': 'ARG', 'check': 'proposition', 'align': 'LEFT' },
-        { 'type': 'input_dummy', 'name': 'CLOSE_0' },
         { 'type': 'input_dummy', 'name': 'CONTROLS' },
       ],
       'inputsInline': true,
@@ -1631,16 +1669,11 @@ function defineSpecialize() {
         while (this.extraArgCount_ < target) {
           const nextIndex = this.extraArgCount_ + 1;
           this.appendValueInput(`ARG${nextIndex}`)
-            .appendField(new blockly.FieldLabel('('))
             .setCheck('proposition');
           this.moveInputBefore(`ARG${nextIndex}`, 'CONTROLS');
-          this.appendDummyInput(`CLOSE_${nextIndex}`)
-            .appendField(new blockly.FieldLabel(')'));
-          this.moveInputBefore(`CLOSE_${nextIndex}`, 'CONTROLS');
           this.extraArgCount_ = nextIndex;
         }
         while (this.extraArgCount_ > target) {
-          this.removeInput(`CLOSE_${this.extraArgCount_}`);
           this.removeInput(`ARG${this.extraArgCount_}`);
           this.extraArgCount_ -= 1;
         }
@@ -1658,12 +1691,8 @@ function defineSpecialize() {
           () => {
             const nextIndex = self.extraArgCount_ + 1;
             self.appendValueInput(`ARG${nextIndex}`)
-              .appendField(new blockly.FieldLabel('('))
               .setCheck('proposition');
             self.moveInputBefore(`ARG${nextIndex}`, 'CONTROLS');
-            self.appendDummyInput(`CLOSE_${nextIndex}`)
-              .appendField(new blockly.FieldLabel(')'));
-            self.moveInputBefore(`CLOSE_${nextIndex}`, 'CONTROLS');
             self.extraArgCount_ = nextIndex;
           },
         );
@@ -1671,7 +1700,6 @@ function defineSpecialize() {
           MINUS_ICON_URI, 14, 14, '−',
           () => {
             if (self.extraArgCount_ > 0) {
-              self.removeInput(`CLOSE_${self.extraArgCount_}`);
               self.removeInput(`ARG${self.extraArgCount_}`);
               self.extraArgCount_ -= 1;
             }
@@ -1755,7 +1783,7 @@ function defineCalc() {
     block.stepBubbleCounts_.splice(stepIdx, 1);
   }
 
-  defineBlocksWithBeforePills([{
+  defineBlocksWithoutMarkers([{
     'type': 'tactic_calc',
     'message0': 'calc %1 : %2 %3 %4 using %5 %6',
     'args0': [

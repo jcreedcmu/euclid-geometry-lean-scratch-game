@@ -30,8 +30,8 @@ describe('First Proofs saved solutions', () => {
     }
   });
 
-  test('the arithmetic lesson retains an explicit final reflexivity step', () => {
-    expect(workspaceToLean(solution(2)).leanCode).toMatch(/ring_step\s+rfl/);
+  test('the arithmetic lesson records a calculation and applies it', () => {
+    expect(workspaceToLean(solution(3)).leanCode).toMatch(/have h := \(calc[\s\S]*apply h/);
   });
 
   test('committed browser metadata matches the saved solution statements', () => {
@@ -52,11 +52,6 @@ describe('First Proofs saved solutions', () => {
       'open EuclidArithmetic',
       'set_option linter.unusedTactic false',
       ...levels.map(n => workspaceToLean(solution(n)).leanCode),
-      // Check the intermediate state: normalization must not finish the goal.
-      'example : (2 : ℤ) * 3 = 6 := by',
-      '  ring_step',
-      '  guard_target = (6 : ℤ) = 6',
-      '  rfl',
     ].join('\n');
     const result = spawnSync('lake', ['env', 'lean', '--stdin'], {
       cwd: path.resolve('Projects/MathlibDemo'), input: source, encoding: 'utf8', timeout: 120000,

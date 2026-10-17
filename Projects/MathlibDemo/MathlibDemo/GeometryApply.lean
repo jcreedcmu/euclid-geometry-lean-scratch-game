@@ -6,9 +6,9 @@ Hidden matching for the geometry game's `apply` and `calc` blocks.
 Inspired by Vladimir Sedlacek's `perm` / `length_nf` in
 SyntheticEuclid4/tactics.lean (Apache-2.0), which sorts free-variable names.
 Here Lean's ordered simplifier provides a consistent expression order, also
-for compound point terms and binders. Only the explicitly listed geometric
-symmetries are allowed; no arithmetic or arbitrary commutativity is added.
-The supplied proof is transported by a kernel-checked equality. Existing local
+for compound point terms and binders. The geometric normalization uses only
+the explicitly listed symmetries. If applying a fact still fails, the public
+tactic also tries `exact_mod_cast` to bridge numeric types. Existing local
 facts and the student's block expressions are not rewritten.
 -/
 
@@ -40,8 +40,12 @@ private def applyModuloGeometry (goal : MVarId) (proof : Expr) : MetaM (List MVa
       throw originalError
 
 /-- Ordinary apply first; retry modulo proved unordered-endpoint symmetries. -/
-elab "geometry_apply " t:term : tactic =>
+elab "geometry_apply_core " t:term : tactic =>
   evalApplyLikeTactic applyModuloGeometry t
+
+/-- If applying a fact fails, also accept its numerically cast equivalent. -/
+macro "geometry_apply " t:term : tactic =>
+  `(tactic| first | geometry_apply_core $t | exact_mod_cast $t)
 
 /-- Used only inside a calc justification's local proof context. -/
 macro "geometry_normalize" : tactic =>

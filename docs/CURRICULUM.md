@@ -5,14 +5,15 @@
 ### Your First Proofs (opening world)
 
 1. **Six equals six** — drag `rfl` into the proof of `(6 : ℤ) = 6`.
-2. **Calculate, then finish** — normalize `2 * 3 = 6` with `ring`, then `rfl`.
-3. **Supply a witness** — prove `∃ k : ℤ, 2 * k = 6` using `3`.
-4. **Six is even** — unfold `IsEven n := ∃ k : ℤ, 2 * k = n`.
-5. **Use a named fact** — apply a hypothesis that matches the goal.
+2. **Use a named fact** — apply `h : 2 * 3 = n` to the matching goal.
+3. **Calculate, then apply** — use `hn : n = 3` in `calc` to prove `2 * n = 6`, then apply the named fact.
+4. **Supply a witness** — prove `∃ k : ℤ, 2 * k = 6` using `3`, `calc`, and `apply`.
+5. **Six is even** — unfold `IsEven n := ∃ k : ℤ, 2 * k = n`, then use the witness and calculation.
 6. **Introduce an arbitrary integer** — prove `∀ n : ℤ, 2 * n = 2 * n`
-   with `intro n` followed by `rfl`.
-7. **Specialize a general fact** — instantiate a universal hypothesis at `3`.
-8. **Unpack an evenness witness** — choose `k` and its named fact `hk` from `h`.
+   with the `fix n` block followed by `rfl`.
+7. **Specialize a general fact** — use `hf : ∀ x : ℤ, f x = x²` at `3`
+   to prove `f 3 = 3²` for an unknown function `f`.
+8. **Unpack an evenness witness** — given `h : ∃ l : ℤ, 2 * l = n`, choose `l` and its named fact `hl`, then use `l + 1` and `calc` to prove `∃ k : ℤ, 2 * k = n + 2`.
 9. **Build an oddness witness** — unfold `IsOdd m := ∃ k : ℤ, 2 * k + 1 = m`,
    supply a given witness, and rewrite with its equation.
 10. **Even plus one is odd** — use `intro` also for an implication, then combine witness extraction, use,
@@ -23,11 +24,8 @@ It has no diagram. Blocks unlock cumulatively; the boss introduces no new blocks
 `IsEven` and `IsOdd` are shared definitions in `EuclidArithmetic`, available to
 both the authored Lean levels and the live player session.
 
-The opening world's `ring` block emits `ring_step`, a checked conversion using
-`ring_nf` on the equality's left side that deliberately retains the resulting
-goal. Standard `ring_nf` closes the numerical example automatically. The lesson
-also acknowledges that `rfl` alone can compute this particular product.
-Existing `ring` blocks elsewhere retain their original `ring_nf` semantics.
+This world introduces `calc` in Level 3 and reuses it for the arithmetic in
+later witness proofs. The `ring` block is not available in this world.
 
 ### Straightedge and Compass
 
