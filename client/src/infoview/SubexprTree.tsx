@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useState } from 'react';
 import type { CodeWithInfos, SubexprInfo, TaggedText } from '@leanprover/infoview-api';
-import { studentFacingGeometryCode } from '../studentFacing';
+import { studentFacingFunctionCode, studentFacingGeometryCode } from '../studentFacing';
 
 /** Identifies the "current" subexpression box. `path` is a stable structural
  * id (so we can compare/highlight without object identity); `pos` is the Lean
@@ -13,6 +13,7 @@ export interface CurrentNode {
 
 export interface SubexprTreeProps {
   fmt: CodeWithInfos;
+  functionNames?: string[];
   /** Controlled "current" node. Omit to let the component manage it itself. */
   current?: CurrentNode | null;
   /** Notified whenever the current node changes (hover or extrinsic). */
@@ -39,7 +40,7 @@ interface RenderCtx {
  * `conv` target are draggable, spawning a bare `enter` block with that path.
  */
 export function SubexprTree({
-  fmt, current, onCurrentChange, convTargets, onSubexprDrag,
+  fmt, functionNames = [], current, onCurrentChange, convTargets, onSubexprDrag,
 }: SubexprTreeProps): React.ReactElement {
   const [internal, setInternal] = useState<CurrentNode | null>(null);
   // Controlled when `current` is provided (even as null); uncontrolled otherwise.
@@ -51,7 +52,7 @@ export function SubexprTree({
 
   const ctx: RenderCtx = { current: value, setCurrent, convTargets, onSubexprDrag };
 
-  const displayFmt = studentFacingGeometryCode(fmt);
+  const displayFmt = studentFacingFunctionCode(studentFacingGeometryCode(fmt), functionNames);
   return <span className="subexpr-tree">{renderNode(displayFmt, '', null, ctx, 0)}</span>;
 }
 

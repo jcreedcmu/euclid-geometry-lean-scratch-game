@@ -64,3 +64,46 @@ export function studentFacingGeometryCode<T>(tt: TaggedText<T>): TaggedText<T> {
 
   return rewrite(tt);
 }
+
+/** Parenthesize simple arguments to locally named functions in the infoview.
+ * Insert text inside the existing tagged leaves so subexpression interactions
+ * continue to refer to the same Lean expressions. */
+export function studentFacingFunctionCode<T>(tt: TaggedText<T>, functionNames: string[]): TaggedText<T> {
+  if (functionNames.length === 0) return tt;
+  const flattened = flattenTaggedText(tt);
+  const names = functionNames
+    .filter(name => /^[\p{L}_][\p{L}\p{N}_']*$/u.test(name))
+    .map(name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (names.length === 0) return tt;
+
+  const insertions = new Map<number, string>();
+  const pattern = new RegExp(
+    `(^|[^\\p{L}\\p{N}_'.])(?:${names.join('|')})[ \\t]+([\\p{L}_][\\p{L}\\p{N}_']*|[0-9]+)(?![\\p{L}\\p{N}_'.])`,
+    'gu',
+  );
+  for (const match of flattened.matchAll(pattern)) {
+    const arg = match[2];
+    const start = (match.index ?? 0) + match[0].length - arg.length;
+    insertions.set(start, '(');
+    insertions.set(start + arg.length, ')');
+  }
+  if (insertions.size === 0) return tt;
+
+  let offset = 0;
+  const rewrite = (node: TaggedText<T>): TaggedText<T> => {
+    if ('text' in node) {
+      let text = '';
+      for (const char of node.text) {
+        text += (insertions.get(offset) ?? '') + char;
+        offset += char.length;
+      }
+      return { ...node, text };
+    }
+    if ('append' in node) return { ...node, append: node.append.map(rewrite) };
+    if ('tag' in node) return { ...node, tag: [node.tag[0], rewrite(node.tag[1])] };
+    return node;
+  };
+  const rewritten = rewrite(tt);
+  const ending = insertions.get(flattened.length);
+  return ending ? { append: [rewritten, { text: ending }] } : rewritten;
+}

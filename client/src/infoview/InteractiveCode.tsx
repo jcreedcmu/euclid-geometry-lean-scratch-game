@@ -1,10 +1,11 @@
 import * as React from 'react';
 import type { CodeWithInfos, SubexprInfo, TaggedText } from '@leanprover/infoview-api';
-import { studentFacingGeometryCode } from '../studentFacing';
+import { studentFacingFunctionCode, studentFacingGeometryCode } from '../studentFacing';
 
 export interface InteractiveCodeProps {
   fmt: CodeWithInfos;
   onSubexprClick?: (info: SubexprInfo) => void;
+  functionNames?: string[];
 }
 
 /**
@@ -15,8 +16,8 @@ export interface InteractiveCodeProps {
  * - { append: TaggedText[] } - concatenation of children
  * - { tag: [T, TaggedText] } - tagged subexpression with metadata
  */
-export function InteractiveCode({ fmt, onSubexprClick }: InteractiveCodeProps): React.ReactElement {
-  const displayFmt = studentFacingGeometryCode(fmt);
+export function InteractiveCode({ fmt, onSubexprClick, functionNames = [] }: InteractiveCodeProps): React.ReactElement {
+  const displayFmt = studentFacingFunctionCode(studentFacingGeometryCode(fmt), functionNames);
   return <span className="interactive-code">{renderTaggedText(displayFmt, onSubexprClick, 0)}</span>;
 }
 

@@ -96,11 +96,18 @@ function hypObjectKind(
   return goalInfo.hyps.get(h.fvarIds[0])?.objectKind;
 }
 
+function codeText(code: InteractiveHypothesisBundle['type']): string {
+  if ('text' in code) return code.text;
+  if ('append' in code) return code.append.map(codeText).join('');
+  return codeText(code.tag[1]);
+}
+
 function renderHypGroup(
   title: string,
   hyps: InteractiveHypothesisBundle[],
   props: HypInteractionProps,
   goalInfo: GoalInfo | undefined,
+  functionNames: string[],
 ): React.ReactElement | null {
   if (hyps.length === 0) return null;
   return (
@@ -113,6 +120,7 @@ function renderHypGroup(
             hyp={h}
             displayType={hypObjectKind(h, goalInfo)}
             affordances={hypAffordances(h, goalInfo)}
+            functionNames={functionNames}
             {...props}
           />
         ))}
@@ -160,6 +168,9 @@ export function Goal({
     }))
   );
   const hyps = filter.reverse ? [...splitHyps].reverse() : splitHyps;
+  const functionNames = hyps
+    .filter(h => codeText(h.type).includes('→'))
+    .flatMap(h => h.names);
 
   // Split into objects vs assumptions if we have goalInfo for this goal
   const hasKindData = !!goalInfo && goalInfo.hyps.size > 0;
@@ -172,8 +183,8 @@ export function Goal({
     <div className="goal">
       {hasKindData ? (
         <>
-          {renderHypGroup('Objects', objectHyps, interactionProps, goalInfo)}
-          {renderHypGroup('Assumptions', assumptionHyps, interactionProps, goalInfo)}
+          {renderHypGroup('Objects', objectHyps, interactionProps, goalInfo, functionNames)}
+          {renderHypGroup('Assumptions', assumptionHyps, interactionProps, goalInfo, functionNames)}
         </>
       ) : (
         hyps.length > 0 && (
@@ -182,6 +193,7 @@ export function Goal({
               <Hyp
                 key={i}
                 hyp={h}
+                functionNames={functionNames}
                 {...interactionProps}
               />
             ))}
@@ -198,6 +210,7 @@ export function Goal({
             <span className="goal-type">
               <SubexprTree
                 fmt={goal.type}
+                functionNames={functionNames}
                 convTargets={convGoalTargets}
                 onSubexprDrag={interactionProps.onSubexprDrag}
               />
@@ -205,7 +218,7 @@ export function Goal({
           ) : (
             <>
               <span className="goal-type">
-                <InteractiveCode fmt={goal.type} onSubexprClick={interactionProps.onSubexprClick} />
+                <InteractiveCode fmt={goal.type} onSubexprClick={interactionProps.onSubexprClick} functionNames={functionNames} />
               </span>
               {interactionProps.onGoalDragStart && targetAffordances.map((a) => {
                 if (a.kind !== 'use' && a.kind !== 'intro' && a.kind !== 'fix') return null;
