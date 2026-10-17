@@ -281,9 +281,18 @@ function curriculumPermissions(worldId: string, levelNumber: number): LevelPermi
   if (worldId === 'ParityPractice') {
     return [
       ...curriculumPermissions('FirstProofs', 12),
-      ...(levelNumber >= 15
-        ? [{ t: 'allowTactic' as const, tacticName: 'term_even_mul' }]
-        : []),
+      // These are deliberate curriculum choices, not automatic rewards for
+      // completing any theorem-shaped level.
+      ...([
+        [3, 'term_even_neg'],
+        [4, 'term_odd_neg'],
+        [6, 'term_odd_plus_even'],
+        [7, 'term_odd_plus_odd'],
+        [11, 'term_even_mul'],
+      ] as const).filter(([firstLevel]) => levelNumber >= firstLevel)
+        .map(([, tacticName]) => ({ t: 'allowTactic' as const, tacticName })),
+      ...(levelNumber >= 8 ? [{ t: 'allowTactic' as const, tacticName: 'tactic_have' }] : []),
+      ...(levelNumber >= 9 ? [{ t: 'allowTactic' as const, tacticName: 'tactic_rewrite' }] : []),
     ];
   }
   if (worldId === 'CenterInside') {
@@ -313,8 +322,8 @@ for (const [path, data] of Object.entries(jsonLevelModules)) {
   if (!match || !data) continue;
   const worldId = match[1];
   const levelIdx = parseInt(match[2], 10);
-  // Lake may leave obsolete JSON from before the opening world was split.
-  if (worldId === 'FirstProofs' && levelIdx > 12) continue;
+  // Lake may leave obsolete JSON from earlier curriculum versions.
+  if ((worldId === 'FirstProofs' || worldId === 'ParityPractice') && levelIdx > 12) continue;
   const displayOverride = worldId === 'EuclidI1' && levelIdx === 7
     ? {
         theoremBlockLabel: 'Prop I.1: Construct an equilateral triangle',
@@ -436,8 +445,8 @@ const redesignedWorlds: World[] = [
   },
   {
     id: 'ParityPractice',
-    name: 'Parity',
-    description: 'Nineteen challenges with negative numbers, sums, and products of even and odd integers.',
+    name: 'Parity World',
+    description: 'Twelve challenges about negative numbers, parity of sums, and products.',
     levels: levelsFor('ParityPractice'),
     dependsOn: ['FirstProofs'],
   },

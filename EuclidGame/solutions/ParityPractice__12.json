@@ -9,130 +9,172 @@
         "y": 61,
         "fields": {
           "THEOREM_NAME": "ParityPractice_12",
-          "THEOREM_DECLARATION": "(m n : ℤ) (hm : IsOdd m) (hn : IsEven n) : IsOdd (m + n)"
+          "THEOREM_DECLARATION": ": ∀ m n : ℤ, IsOdd m → IsOdd n → IsOdd (m * n)"
         },
         "inputs": {
           "LEMMA_PROOF": {
             "block": {
-              "type": "tactic_choose",
-              "extraState": {
-                "argCount": 1
-              },
+              "type": "tactic_fix",
               "fields": {
-                "CHOSEN_NAME": "a",
-                "CHOSEN_NAME_1": "ha"
-              },
-              "inputs": {
-                "SOURCE": {
-                  "block": {
-                    "type": "prop",
-                    "fields": {
-                      "PROP_NAME": "hm"
-                    }
-                  }
-                }
+                "NAME": "m"
               },
               "next": {
                 "block": {
-                  "type": "tactic_choose",
-                  "extraState": {
-                    "argCount": 1
-                  },
+                  "type": "tactic_fix",
                   "fields": {
-                    "CHOSEN_NAME": "b",
-                    "CHOSEN_NAME_1": "hb"
-                  },
-                  "inputs": {
-                    "SOURCE": {
-                      "block": {
-                        "type": "prop",
-                        "fields": {
-                          "PROP_NAME": "hn"
-                        }
-                      }
-                    }
+                    "NAME": "n"
                   },
                   "next": {
                     "block": {
-                      "type": "tactic_unfold",
-                      "inputs": {
-                        "ARG": {
-                          "block": {
-                            "type": "prop",
-                            "fields": {
-                              "PROP_NAME": "IsOdd"
-                            }
-                          }
-                        }
+                      "type": "tactic_assume",
+                      "fields": {
+                        "NAME": "hm"
                       },
                       "next": {
                         "block": {
-                          "type": "tactic_use",
-                          "inputs": {
-                            "ARG": {
-                              "block": {
-                                "type": "prop",
-                                "fields": {
-                                  "PROP_NAME": "a + b"
-                                }
-                              }
-                            }
+                          "type": "tactic_assume",
+                          "fields": {
+                            "NAME": "hn"
                           },
                           "next": {
                             "block": {
-                              "type": "tactic_calc",
+                              "type": "tactic_choose",
                               "extraState": {
-                                "bubbleCounts": [
-                                  1
-                                ]
+                                "argCount": 1
                               },
                               "fields": {
-                                "NAME": "hcalc",
-                                "REL_0": "EQ"
+                                "CHOSEN_NAME": "a",
+                                "CHOSEN_NAME_1": "ha"
                               },
                               "inputs": {
-                                "LHS": {
+                                "SOURCE": {
                                   "block": {
                                     "type": "prop",
                                     "fields": {
-                                      "PROP_NAME": "2 * (a + b) + 1"
-                                    }
-                                  }
-                                },
-                                "RHS_0": {
-                                  "block": {
-                                    "type": "prop",
-                                    "fields": {
-                                      "PROP_NAME": "m + n"
-                                    }
-                                  }
-                                },
-                                "CONCLUDE_0_0": {
-                                  "block": {
-                                    "type": "prop",
-                                    "fields": {
-                                      "PROP_NAME": "ha"
-                                    }
-                                  }
-                                },
-                                "CONCLUDE_0_1": {
-                                  "block": {
-                                    "type": "prop",
-                                    "fields": {
-                                      "PROP_NAME": "hb"
+                                      "PROP_NAME": "hm"
                                     }
                                   }
                                 }
                               },
                               "next": {
                                 "block": {
-                                  "type": "tactic_apply",
+                                  "type": "tactic_choose",
+                                  "extraState": {
+                                    "argCount": 1
+                                  },
+                                  "fields": {
+                                    "CHOSEN_NAME": "b",
+                                    "CHOSEN_NAME_1": "hb"
+                                  },
                                   "inputs": {
-                                    "ARG": {
+                                    "SOURCE": {
                                       "block": {
                                         "type": "prop",
                                         "fields": {
-                                          "PROP_NAME": "hcalc"
+                                          "PROP_NAME": "hn"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_unfold",
+                                      "inputs": {
+                                        "ARG": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "IsOdd"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "tactic_use",
+                                          "inputs": {
+                                            "ARG": {
+                                              "block": {
+                                                "type": "prop",
+                                                "fields": {
+                                                  "PROP_NAME": "2 * a * b + a + b"
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "tactic_calc",
+                                              "extraState": {
+                                                "bubbleCounts": [
+                                                  0,
+                                                  1
+                                                ]
+                                              },
+                                              "fields": {
+                                                "NAME": "hcalc",
+                                                "REL_0": "EQ",
+                                                "REL_1": "EQ"
+                                              },
+                                              "inputs": {
+                                                "LHS": {
+                                                  "block": {
+                                                    "type": "prop",
+                                                    "fields": {
+                                                      "PROP_NAME": "2 * (2 * a * b + a + b) + 1"
+                                                    }
+                                                  }
+                                                },
+                                                "RHS_0": {
+                                                  "block": {
+                                                    "type": "prop",
+                                                    "fields": {
+                                                      "PROP_NAME": "(2 * a + 1) * (2 * b + 1)"
+                                                    }
+                                                  }
+                                                },
+                                                "RHS_1": {
+                                                  "block": {
+                                                    "type": "prop",
+                                                    "fields": {
+                                                      "PROP_NAME": "m * n"
+                                                    }
+                                                  }
+                                                },
+                                                "CONCLUDE_1_0": {
+                                                  "block": {
+                                                    "type": "prop",
+                                                    "fields": {
+                                                      "PROP_NAME": "ha"
+                                                    }
+                                                  }
+                                                },
+                                                "CONCLUDE_1_1": {
+                                                  "block": {
+                                                    "type": "prop",
+                                                    "fields": {
+                                                      "PROP_NAME": "hb"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "tactic_apply",
+                                                  "inputs": {
+                                                    "ARG": {
+                                                      "block": {
+                                                        "type": "prop",
+                                                        "fields": {
+                                                          "PROP_NAME": "hcalc"
+                                                        }
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
                                         }
                                       }
                                     }

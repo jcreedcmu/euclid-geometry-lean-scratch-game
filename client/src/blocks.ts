@@ -1113,11 +1113,39 @@ function defineProposition() {
 function defineTactics() {
   defineBlocksWithoutMarkers([
     {
-      'type': 'term_even_mul',
-      'message0': 'even × integer is even',
+      'type': 'term_even_neg',
+      'message0': 'EvenNeg',
       'output': 'proposition',
       'style': 'logic_blocks',
-      'tooltip': 'Your theorem from level 25: an even integer times any integer is even. Apply it, then supply evidence that the first factor is even.',
+      'tooltip': 'The negative of an even integer is even.',
+    },
+    {
+      'type': 'term_odd_neg',
+      'message0': 'OddNeg',
+      'output': 'proposition',
+      'style': 'logic_blocks',
+      'tooltip': 'The negative of an odd integer is odd.',
+    },
+    {
+      'type': 'term_odd_plus_even',
+      'message0': 'OddPlusEven',
+      'output': 'proposition',
+      'style': 'logic_blocks',
+      'tooltip': 'An odd integer plus an even integer is odd.',
+    },
+    {
+      'type': 'term_odd_plus_odd',
+      'message0': 'OddPlusOdd',
+      'output': 'proposition',
+      'style': 'logic_blocks',
+      'tooltip': 'The sum of two odd integers is even.',
+    },
+    {
+      'type': 'term_even_mul',
+      'message0': 'EvenMul',
+      'output': 'proposition',
+      'style': 'logic_blocks',
+      'tooltip': 'An even integer times any integer is even.',
     },
     {
       'type': 'tactic_refl',

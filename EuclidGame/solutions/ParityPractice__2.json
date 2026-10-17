@@ -9,7 +9,7 @@
         "y": 61,
         "fields": {
           "THEOREM_NAME": "ParityPractice_2",
-          "THEOREM_DECLARATION": ": ∀ n : ℤ, IsEven (2 * n)"
+          "THEOREM_DECLARATION": ": ∀ n : ℤ, IsEven n → IsEven (-n)"
         },
         "inputs": {
           "LEMMA_PROOF": {
@@ -20,33 +20,113 @@
               },
               "next": {
                 "block": {
-                  "type": "tactic_unfold",
-                  "inputs": {
-                    "ARG": {
-                      "block": {
-                        "type": "prop",
-                        "fields": {
-                          "PROP_NAME": "IsEven"
-                        }
-                      }
-                    }
+                  "type": "tactic_assume",
+                  "fields": {
+                    "NAME": "hn"
                   },
                   "next": {
                     "block": {
-                      "type": "tactic_use",
+                      "type": "tactic_choose",
+                      "extraState": {
+                        "argCount": 1
+                      },
+                      "fields": {
+                        "CHOSEN_NAME": "a",
+                        "CHOSEN_NAME_1": "ha"
+                      },
                       "inputs": {
-                        "ARG": {
+                        "SOURCE": {
                           "block": {
                             "type": "prop",
                             "fields": {
-                              "PROP_NAME": "n"
+                              "PROP_NAME": "hn"
                             }
                           }
                         }
                       },
                       "next": {
                         "block": {
-                          "type": "tactic_refl"
+                          "type": "tactic_unfold",
+                          "inputs": {
+                            "ARG": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "IsEven"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_use",
+                              "inputs": {
+                                "ARG": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "-a"
+                                    }
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "tactic_calc",
+                                  "extraState": {
+                                    "bubbleCounts": [
+                                      0
+                                    ]
+                                  },
+                                  "fields": {
+                                    "NAME": "hcalc",
+                                    "REL_0": "EQ"
+                                  },
+                                  "inputs": {
+                                    "LHS": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "2 * (-a)"
+                                        }
+                                      }
+                                    },
+                                    "RHS_0": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "-n"
+                                        }
+                                      }
+                                    },
+                                    "CONCLUDE_0_0": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "ha"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_apply",
+                                      "inputs": {
+                                        "ARG": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "hcalc"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
                         }
                       }
                     }

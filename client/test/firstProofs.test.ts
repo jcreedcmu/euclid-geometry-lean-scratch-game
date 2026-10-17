@@ -6,7 +6,7 @@ import { defineBlocks } from '../src/blocks';
 import { workspaceToLean } from '../src/workspaceToLean';
 import { DEFAULT_PRELUDE } from '../src/LevelEvaluator';
 
-const worlds = [{ id: 'FirstProofs', count: 12 }, { id: 'ParityPractice', count: 19 }];
+const worlds = [{ id: 'FirstProofs', count: 12 }, { id: 'ParityPractice', count: 12 }];
 const levels = worlds.flatMap(world => Array.from({ length: world.count }, (_, i) => ({
   worldId: world.id, index: i + 1,
 })));
@@ -41,6 +41,13 @@ describe('integer world saved solutions', () => {
   test('the opening boss combines fix, assume, unfold at, choose, use, and calc', () => {
     const code = workspaceToLean(solution('FirstProofs', 12)).leanCode;
     expect(code).toMatch(/intro n[\s\S]*intro h[\s\S]*unfold IsEven at h[\s\S]*choose k hk using h[\s\S]*unfold IsOdd[\s\S]*use_only k - 1[\s\S]*calc/);
+  });
+
+  test('Parity World introduces Have at level 8 and uses curated theorem cards', () => {
+    const code = workspaceToLean(solution('ParityPractice', 8)).leanCode;
+    expect(code).toContain('have hMN : IsEven (m + n) := by');
+    expect(code).toContain('EuclidArithmetic.OddPlusOdd');
+    expect(code).toContain('EuclidArithmetic.OddPlusEven');
   });
 
   test('committed browser metadata matches the saved solution statements', () => {

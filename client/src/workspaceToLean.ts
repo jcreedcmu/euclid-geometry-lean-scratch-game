@@ -189,6 +189,26 @@ function blockToChunks(
       break;
     }
 
+    case 'term_even_neg': {
+      chunks = [chunk('EuclidArithmetic.EvenNeg', blockId)];
+      break;
+    }
+
+    case 'term_odd_neg': {
+      chunks = [chunk('EuclidArithmetic.OddNeg', blockId)];
+      break;
+    }
+
+    case 'term_odd_plus_even': {
+      chunks = [chunk('EuclidArithmetic.OddPlusEven', blockId)];
+      break;
+    }
+
+    case 'term_odd_plus_odd': {
+      chunks = [chunk('EuclidArithmetic.OddPlusOdd', blockId)];
+      break;
+    }
+
     case 'term_even_mul': {
       chunks = [chunk('EuclidArithmetic.even_mul', blockId)];
       break;

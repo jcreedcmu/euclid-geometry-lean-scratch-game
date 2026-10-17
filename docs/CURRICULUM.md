@@ -17,34 +17,28 @@
 11. **Assume an even number** — given `n : ℤ`, introduce the assumption in `IsEven n → IsOdd (n - 1)` with the new `assume` block.
 12. **Big Boss: Every even integer minus one is odd** — prove `∀ n : ℤ, IsEven n → IsOdd (n - 1)` using `fix`, `assume`, `unfold` at the assumption, `choose`, `use`, and `calc`.
 
-### Parity (19 levels)
+### Parity World (12 levels)
 
-1. **An odd negative number** — `IsOdd (-1)`.
-2. **Double anything** — `∀ n : ℤ, IsEven (2 * n)`.
-3. **One beyond a double** — `∀ n : ℤ, IsOdd (2 * n + 1)`.
-4. **One before a double** — `∀ n : ℤ, IsOdd (2 * n - 1)`.
-5. **The machine at minus three** — specialize a square rule at `-3`.
-6. **Move the input** — fix `n` and specialize a square rule at `n + 1`.
-7. **A machine with even outputs** — specialize an existential rule at `5` and choose a witness.
-8. **Any input you like** — combine `fix`, `specialize`, `choose`, and `use`.
-9. **An even number's opposite** — `IsEven n → IsEven (-n)`.
-10. **An odd number takes two steps** — `IsOdd n → IsOdd (n + 2)`.
-11. **Even plus even** — `IsEven m → IsEven n → IsEven (m + n)`.
-12. **Odd plus even** — `IsOdd m → IsEven n → IsOdd (m + n)`.
-13. **Two odds make an even** — `IsOdd m → IsOdd n → IsEven (m + n)`.
-14. **Even times anything** — an even factor makes the product even.
-15. **Even times even, with a shortcut** — reuse the theorem from level 14.
-16. **Even times odd** — reuse the same theorem.
-17. **An odd number's opposite** — `IsOdd n → IsOdd (-n)`.
-18. **Decode the odd product** — calculate the expansion of two odd factors.
-19. **Big Boss: Odd times odd** — choose witnesses and prove their product is odd.
+1. **Odd plus three** — `∀ n, IsOdd n → IsEven (n + 3)`; the earlier boss is now a warmup.
+2. **An even number's opposite** — build a negated witness; `EvenNeg` becomes a curated theorem card afterward.
+3. **An odd number's opposite** — correct the negated witness by one; `OddNeg` becomes a card afterward.
+4. **Two evens make an even** — introduce two variables and assumptions, then choose two witnesses; no theorem card is added.
+5. **Odd plus even** — adapt the two-witness proof; `OddPlusEven` is selected for later use.
+6. **Two odds make an even** — handle the two extra ones; `OddPlusOdd` is selected for later use.
+7. **Recover the missing odd** — reason backwards from an even sum and one odd summand.
+8. **A useful intermediate fact** — introduce the `Have` block to name an even sum, then combine `OddPlusOdd` and `OddPlusEven`.
+9. **Odd minus odd** — compose `OddNeg`, `OddPlusOdd`, and `EvenNeg` with `Have`, then introduce `Rewrite` for the final sign identity.
+10. **Even times anything** — prove the absorbing product rule; `EvenMul` becomes a card afterward.
+11. **An odd square, minus one** — reuse `Have`, `EvenMul`, a ring identity, and `Rewrite`.
+12. **Big Boss: Odd times odd** — choose witnesses and build the product witness.
 
-The first world ends with a proof about every even integer. The second world
+The first world ends with a proof about every even integer. Parity World
 practices negative integers, general rules, and parity of sums and products.
-The even-product theorem unlocks as a reusable block in Parity level 15.
+Finishing a level never automatically adds a theorem card; each card above is
+an explicit curriculum choice.
 All arithmetic uses integers; induction over natural indices is planned for a later world.
 Every level has a saved Blockly solution checked against the live Lean prelude.
-The geometry worlds follow Parity.
+The geometry worlds follow Parity World.
 
 ### Straightedge and Compass
 
