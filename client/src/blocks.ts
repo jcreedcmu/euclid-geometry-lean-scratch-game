@@ -15,10 +15,13 @@ Adapted from https://github.com/aneilmac/blockly-plugin-lean under the Apache 2.
 // turning it into infinite recursion.
 const defineBlocksRaw = blockly.defineBlocksWithJsonArray.bind(blockly);
 
-/** Omit all oval goal markers while retaining the surrounding block inputs. */
+/** Omit tactic goal markers, but keep the main theorem's proof status badge. */
 function defineBlocksWithoutMarkers(defs: Array<Record<string, unknown>>): void {
   defineBlocksRaw(defs.map(def => {
     const result = { ...def };
+    const omitMarker = (arg: { type?: string }) =>
+      arg.type === 'field_goal_marker'
+      || (arg.type === 'field_proof_status' && def.type !== 'lemma');
     for (const key of Object.keys(def)) {
       if (!/^args\d+$/.test(key) || !Array.isArray(def[key])) continue;
       const args = def[key] as Array<{ type?: string }>;
@@ -26,9 +29,9 @@ function defineBlocksWithoutMarkers(defs: Array<Record<string, unknown>>): void 
       const renumber = new Map<number, number>();
       for (let i = 0; i < args.length; i++) {
         const arg = args[i];
-        const marker = arg.type === 'field_goal_marker' || arg.type === 'field_proof_status';
+        const marker = omitMarker(arg);
         const trailingSpacer = i > 0 && arg.type === 'input_dummy'
-          && (args[i - 1].type === 'field_goal_marker' || args[i - 1].type === 'field_proof_status');
+          && omitMarker(args[i - 1]);
         if (marker || trailingSpacer) continue;
         kept.push(arg);
         renumber.set(i + 1, kept.length);
