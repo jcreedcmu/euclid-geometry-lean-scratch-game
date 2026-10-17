@@ -48,6 +48,8 @@ export type BlocklyHandle = {
   /** Apply per-pill statuses, addressing each pill by (blockId, target). */
   updateProofStatuses: (statuses: PillStatus[]) => void;
   clearProofStatuses: () => void;
+  /** Show a red X on calc blocks with a failed justification. */
+  setCalcFailures: (blockIds: string[]) => void;
   /** Briefly flash the source a diagnostic was attributed to — either a
    * specific status pill or (fallback) a whole block. */
   flashDiagnosticSource: (source: DiagnosticSource) => void;
@@ -287,6 +289,34 @@ export const Blockly = forwardRef<BlocklyHandle, BlocklyProps>((props, ref) => {
             }
           }
         }
+      }
+    },
+    setCalcFailures: (blockIds: string[]) => {
+      if (!wsRef.current) return;
+      const failed = new Set(blockIds);
+      for (const block of wsRef.current.getAllBlocks(false)) {
+        if (block.type !== 'tactic_calc') continue;
+        const svg = (block as BlockSvg).getSvgRoot();
+        if (!svg) continue;
+        svg.querySelector('.calc-failure-badge')?.remove();
+        if (!failed.has(block.id)) continue;
+        // BlockSvg.width/height describe this block alone; getHeightWidth()
+        // includes the whole chain stacked beneath it.
+        const { width, height } = block as BlockSvg;
+        const badge = blockly.utils.dom.createSvgElement(blockly.utils.Svg.G, {
+          class: 'calc-failure-badge',
+          transform: `translate(${Math.max(4, width - 32)}, ${Math.max(4, height - 24)})`,
+          'pointer-events': 'none',
+        }, svg);
+        blockly.utils.dom.createSvgElement('ellipse', {
+          cx: '13', cy: '10', rx: '12', ry: '9',
+          fill: '#fff', stroke: '#c62828', 'stroke-width': '2',
+        }, badge);
+        const cross = blockly.utils.dom.createSvgElement(blockly.utils.Svg.TEXT, {
+          x: '13', y: '10', 'text-anchor': 'middle', 'dominant-baseline': 'central',
+          'font-size': '14', 'font-weight': 'bold', fill: '#c62828',
+        }, badge);
+        cross.textContent = '×';
       }
     },
     setSelectedMarker: (sel: { blockId: string; target: string } | null) => {

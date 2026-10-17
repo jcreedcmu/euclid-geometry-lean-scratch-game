@@ -158,6 +158,7 @@ function App() {
     const seq = ++evalSeqRef.current;
     setEvaluating(true);
     blocklyRef.current?.clearProofStatuses();
+    blocklyRef.current?.setCalcFailures([]);
 
     let result: EvaluationResult | null = null;
     let finishedScene: GeometryState | undefined;
@@ -189,6 +190,14 @@ function App() {
     setEvaluating(false);
     setEvaluation(result);
     setCompletedGeometry(finishedScene);
+    if (result) {
+      const calcRanges = sourceInfo.filter(s => blocklyRef.current?.getBlockType(s.id) === 'tactic_calc');
+      const failedBlocks = calcRanges
+        .filter(s => result.failedCalcLines.some(line =>
+          s.startLineCol[0] <= line && line <= s.endLineCol[0]))
+        .map(s => s.id);
+      blocklyRef.current?.setCalcFailures(failedBlocks);
+    }
 
     // The pill the user had selected, by stable (blockId, target) identity, so
     // we can keep it selected across edits rather than snapping to the main goal.
