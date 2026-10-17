@@ -268,9 +268,10 @@ function curriculumPermissions(worldId: string, levelNumber: number): LevelPermi
       ['tactic_choose'],
     ];
     const blocks = unlocks.slice(0, levelNumber).flat();
+    if (levelNumber >= 26) blocks.push('term_even_mul');
     return [
       ...permissionsForBlocks(blocks, levelNumber >= 8, false),
-      ...(levelNumber === 6 ? [{ t: 'allowAffordance' as const, affordance: 'fix' as const }] : []),
+      ...(levelNumber >= 6 ? [{ t: 'allowAffordance' as const, affordance: 'fix' as const }] : []),
       ...(levelNumber >= 7 ? [{ t: 'allowAffordance' as const, affordance: 'specialize' as const }] : []),
     ];
   }
@@ -409,7 +410,7 @@ const redesignedWorlds: World[] = [
   {
     id: 'FirstProofs',
     name: 'Your First Proofs',
-    description: 'Learn the proof blocks with integers, culminating in a proof that an even integer plus one is odd.',
+    description: 'Thirty puzzles about integers: from 6 = 6 to proving that odd times odd is odd.',
     levels: levelsFor('FirstProofs'),
     dependsOn: [],
   },

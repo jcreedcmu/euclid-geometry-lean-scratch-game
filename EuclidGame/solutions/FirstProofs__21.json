@@ -1,0 +1,126 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "id": "lemma-FirstProofs_21",
+        "x": 61,
+        "y": 61,
+        "fields": {
+          "THEOREM_NAME": "FirstProofs_21",
+          "THEOREM_DECLARATION": "(n : ℤ) (hn : IsOdd n) : IsOdd (n + 2)"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_choose",
+              "extraState": {
+                "argCount": 1
+              },
+              "fields": {
+                "CHOSEN_NAME": "a",
+                "CHOSEN_NAME_1": "ha"
+              },
+              "inputs": {
+                "SOURCE": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "hn"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_unfold",
+                  "inputs": {
+                    "ARG": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "IsOdd"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_use",
+                      "inputs": {
+                        "ARG": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "a + 1"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_calc",
+                          "extraState": {
+                            "bubbleCounts": [
+                              0
+                            ]
+                          },
+                          "fields": {
+                            "NAME": "hcalc",
+                            "REL_0": "EQ"
+                          },
+                          "inputs": {
+                            "LHS": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "2 * (a + 1) + 1"
+                                }
+                              }
+                            },
+                            "RHS_0": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "n + 2"
+                                }
+                              }
+                            },
+                            "CONCLUDE_0_0": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "ha"
+                                }
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "tactic_apply",
+                              "inputs": {
+                                "ARG": {
+                                  "block": {
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "hcalc"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

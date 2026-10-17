@@ -1,0 +1,62 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "id": "lemma-FirstProofs_13",
+        "x": 61,
+        "y": 61,
+        "fields": {
+          "THEOREM_NAME": "FirstProofs_13",
+          "THEOREM_DECLARATION": ": ∀ n : ℤ, IsEven (2 * n)"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_fix",
+              "fields": {
+                "NAME": "n"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_unfold",
+                  "inputs": {
+                    "ARG": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "IsEven"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_use",
+                      "inputs": {
+                        "ARG": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "n"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_refl"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

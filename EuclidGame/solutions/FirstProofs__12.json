@@ -1,0 +1,96 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "id": "lemma-FirstProofs_12",
+        "x": 61,
+        "y": 61,
+        "fields": {
+          "THEOREM_NAME": "FirstProofs_12",
+          "THEOREM_DECLARATION": ": IsOdd (-1)"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_unfold",
+              "inputs": {
+                "ARG": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "IsOdd"
+                    }
+                  }
+                }
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_use",
+                  "inputs": {
+                    "ARG": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "-1"
+                        }
+                      }
+                    }
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_calc",
+                      "extraState": {
+                        "bubbleCounts": [
+                          0
+                        ]
+                      },
+                      "fields": {
+                        "NAME": "hcalc",
+                        "REL_0": "EQ"
+                      },
+                      "inputs": {
+                        "LHS": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "(2 : ℤ) * (-1) + 1"
+                            }
+                          }
+                        },
+                        "RHS_0": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "-1"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_apply",
+                          "inputs": {
+                            "ARG": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "hcalc"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

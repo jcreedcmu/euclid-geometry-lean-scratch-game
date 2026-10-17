@@ -4,8 +4,9 @@ import { spawnSync } from 'node:child_process';
 import * as Blockly from 'blockly';
 import { defineBlocks } from '../src/blocks';
 import { workspaceToLean } from '../src/workspaceToLean';
+import { DEFAULT_PRELUDE } from '../src/LevelEvaluator';
 
-const levels = Array.from({ length: 10 }, (_, i) => i + 1);
+const levels = Array.from({ length: 30 }, (_, i) => i + 1);
 const solution = (n: number) => JSON.parse(fs.readFileSync(
   path.resolve(`EuclidGame/solutions/FirstProofs__${n}.json`), 'utf8'));
 
@@ -36,7 +37,7 @@ describe('First Proofs saved solutions', () => {
 
   test('committed browser metadata matches the saved solution statements', () => {
     const metadata = JSON.parse(fs.readFileSync('client/src/levels/FirstProofs/levels.json', 'utf8'));
-    expect(metadata).toHaveLength(10);
+    expect(metadata).toHaveLength(30);
     for (const level of metadata) {
       expect(solution(level.index).blocks.blocks[0].fields.THEOREM_DECLARATION)
         .toBe(level.theoremStatement);
@@ -48,9 +49,7 @@ describe('First Proofs saved solutions', () => {
   const leanTest = process.env.CHECK_LEAN_SOLUTIONS === '1' ? test : test.skip;
   leanTest('all generated solutions are checked by the live-session Lean environment', () => {
     const source = [
-      'import MathlibDemo.Preamble',
-      'open EuclidArithmetic',
-      'set_option linter.unusedTactic false',
+      DEFAULT_PRELUDE,
       ...levels.map(n => workspaceToLean(solution(n)).leanCode),
     ].join('\n');
     const result = spawnSync('lake', ['env', 'lean', '--stdin'], {

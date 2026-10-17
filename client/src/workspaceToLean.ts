@@ -189,6 +189,11 @@ function blockToChunks(
       break;
     }
 
+    case 'term_even_mul': {
+      chunks = [chunk('EuclidArithmetic.even_mul', blockId)];
+      break;
+    }
+
     case 'prop':
     case 'prop_dynamic': {
       const value = block.data ?? fields['PROP_NAME'] ?? '';

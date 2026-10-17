@@ -71,6 +71,7 @@ export function WorldOverview3D({ worlds, onSelectWorld }: Props) {
 
   return (
     <div className="world-3d-container" ref={containerRef}>
+      <h1 className="world-3d-title">The Integer Game</h1>
       <Tutorial
         run={runTutorial}
         steps={worldOverviewTutorial}
@@ -82,7 +83,7 @@ export function WorldOverview3D({ worlds, onSelectWorld }: Props) {
         style={{ position: 'absolute', top: 12, left: 12, zIndex: 20 }}
         onClick={() => setShowWhy(true)}
       >
-        Why formal geometry?
+        Why prove it?
       </button>
       <div className="world-3d-controls">
         <button
@@ -126,16 +127,16 @@ export function WorldOverview3D({ worlds, onSelectWorld }: Props) {
       {showWhy && (
         <Modal onClose={() => setShowWhy(false)}>
           <div style={{ maxWidth: 620, padding: 24 }}>
-            <h2>Construct, name, prove</h2>
+            <h2>Discover, name, prove</h2>
             <p>
-              Each block creates real Lean code. Constructions introduce named
-              points, lines, circles, and named facts about them; Lean checks
-              every deduction.
+              Trying examples can suggest a pattern. A proof explains why it
+              works for every integer, including zero and negative numbers.
+              Build your argument with blocks, name the facts you discover,
+              and reuse them to solve the next puzzle.
             </p>
             <p>
-              The geometry panel shows one possible realization of the current
-              formal state. It supports intuition, but the picture is never the
-              proof—Lean is.
+              Lean checks every step. In the optional geometry worlds, diagrams
+              help you explore, while the named facts justify your conclusions.
             </p>
           </div>
         </Modal>
