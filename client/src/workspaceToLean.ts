@@ -199,6 +199,11 @@ function blockToChunks(
       break;
     }
 
+    case 'term_evens_sum': {
+      chunks = [chunk('EuclidArithmetic.EvensSum', blockId)];
+      break;
+    }
+
     case 'term_odd_plus_even': {
       chunks = [chunk('EuclidArithmetic.OddPlusEven', blockId)];
       break;

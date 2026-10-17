@@ -22,7 +22,7 @@
 1. **Odd plus three** — `∀ n, IsOdd n → IsEven (n + 3)`; the earlier boss is now a warmup.
 2. **An even number's opposite** — build a negated witness; `EvenNeg` becomes a curated theorem card afterward.
 3. **An odd number's opposite** — correct the negated witness by one; `OddNeg` becomes a card afterward.
-4. **Two evens make an even** — introduce two variables and assumptions, then choose two witnesses; no theorem card is added.
+4. **Two evens make an even** — introduce two variables and assumptions, then choose two witnesses; `EvensSum` is selected as a theorem card.
 5. **Odd plus even** — adapt the two-witness proof; `OddPlusEven` is selected for later use.
 6. **Two odds make an even** — handle the two extra ones; `OddPlusOdd` is selected for later use.
 7. **Recover the missing odd** — reason backwards from an even sum and one odd summand.

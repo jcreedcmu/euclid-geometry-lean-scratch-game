@@ -39,7 +39,7 @@ Statement : ∀ n : ℤ, IsOdd n → IsOdd (-n) := by
 
 Level 4
 Title "Two evens make an even"
-Introduction "This time you must fix two integers, assume two facts, and choose two witnesses. Nothing is automatically added to the theorem toolbox."
+Introduction "This time you must fix two integers, assume two facts, and choose two witnesses. EvensSum is deliberately selected for the theorem toolbox after this level."
 Statement : ∀ m n : ℤ, IsEven m → IsEven n → IsEven (m + n) := by
   intro m n hm hn
   choose a ha using hm

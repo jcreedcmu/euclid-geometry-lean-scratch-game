@@ -23,6 +23,13 @@ theorem OddNeg {n : ℤ} (hn : IsOdd n) : IsOdd (-n) := by
   unfold IsOdd
   use -a - 1 <;> (rw [← ha]; ring)
 
+/-- The sum of two even integers is even. -/
+theorem EvensSum {m n : ℤ} (hm : IsEven m) (hn : IsEven n) : IsEven (m + n) := by
+  choose a ha using hm
+  choose b hb using hn
+  unfold IsEven
+  use a + b <;> (rw [← ha, ← hb]; ring)
+
 /-- An odd integer plus an even integer is odd. -/
 theorem OddPlusEven {m n : ℤ} (hm : IsOdd m) (hn : IsEven n) : IsOdd (m + n) := by
   choose a ha using hm

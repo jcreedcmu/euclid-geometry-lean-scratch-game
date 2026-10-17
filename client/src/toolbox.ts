@@ -280,6 +280,7 @@ const LeanTheoremsCategory: CategoryItem = {
   contents: [
     { kind: 'block', type: 'term_even_neg' },
     { kind: 'block', type: 'term_odd_neg' },
+    { kind: 'block', type: 'term_evens_sum' },
     { kind: 'block', type: 'term_odd_plus_even' },
     { kind: 'block', type: 'term_odd_plus_odd' },
     { kind: 'block', type: 'term_even_mul' },

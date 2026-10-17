@@ -286,6 +286,7 @@ function curriculumPermissions(worldId: string, levelNumber: number): LevelPermi
       ...([
         [3, 'term_even_neg'],
         [4, 'term_odd_neg'],
+        [5, 'term_evens_sum'],
         [6, 'term_odd_plus_even'],
         [7, 'term_odd_plus_odd'],
         [11, 'term_even_mul'],
