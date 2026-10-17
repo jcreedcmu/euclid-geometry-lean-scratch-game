@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Odd plus three",
+    "theoremName": "ParityPractice_1",
+    "theoremStatement": ": ∀ n : ℤ, IsOdd n → IsEven (n + 3)",
+    "goal": "∀ n : ℤ, IsOdd n → IsEven (n + 3)",
+    "introduction": "The previous world's boss is now a warmup. Fix n, assume it is odd, choose its witness, then find a witness for n + 3.",
+    "conclusion": "",
+    "index": 1
+  },
+  {
+    "name": "An even number's opposite",
+    "theoremName": "ParityPractice_2",
+    "theoremStatement": ": ∀ n : ℤ, IsEven n → IsEven (-n)",
+    "goal": "∀ n : ℤ, IsEven n → IsEven (-n)",
+    "introduction": "Prove that negating an even integer preserves evenness. The carefully chosen EvenNeg theorem joins the toolbox after this level.",
+    "conclusion": "",
+    "index": 2
+  },
+  {
+    "name": "An odd number's opposite",
+    "theoremName": "ParityPractice_3",
+    "theoremStatement": ": ∀ n : ℤ, IsOdd n → IsOdd (-n)",
+    "goal": "∀ n : ℤ, IsOdd n → IsOdd (-n)",
+    "introduction": "Negating an odd integer needs a correction of one in the witness. OddNeg joins the toolbox after this level.",
+    "conclusion": "",
+    "index": 3
+  },
+  {
+    "name": "Two evens make an even",
+    "theoremName": "ParityPractice_4",
+    "theoremStatement": ": ∀ m n : ℤ, IsEven m → IsEven n → IsEven (m + n)",
+    "goal": "∀ m n : ℤ, IsEven m → IsEven n → IsEven (m + n)",
+    "introduction": "This time you must fix two integers, assume two facts, and choose two witnesses. Nothing is automatically added to the theorem toolbox.",
+    "conclusion": "",
+    "index": 4
+  },
+  {
+    "name": "Odd plus even",
+    "theoremName": "ParityPractice_5",
+    "theoremStatement": ": ∀ m n : ℤ, IsOdd m → IsEven n → IsOdd (m + n)",
+    "goal": "∀ m n : ℤ, IsOdd m → IsEven n → IsOdd (m + n)",
+    "introduction": "Adapt the two-witness proof to an odd first summand. The named theorem OddPlusEven will be useful in later puzzles.",
+    "conclusion": "",
+    "index": 5
+  },
+  {
+    "name": "Two odds make an even",
+    "theoremName": "ParityPractice_6",
+    "theoremStatement": ": ∀ m n : ℤ, IsOdd m → IsOdd n → IsEven (m + n)",
+    "goal": "∀ m n : ℤ, IsOdd m → IsOdd n → IsEven (m + n)",
+    "introduction": "There are two extra ones. Account for both in your witness. This becomes the curated OddPlusOdd theorem.",
+    "conclusion": "",
+    "index": 6
+  },
+  {
+    "name": "Recover the missing odd",
+    "theoremName": "ParityPractice_7",
+    "theoremStatement": ": ∀ m n : ℤ, IsEven (m + n) → IsOdd m → IsOdd n",
+    "goal": "∀ m n : ℤ, IsEven (m + n) → IsOdd m → IsOdd n",
+    "introduction": "If m + n is even but m is odd, n must be odd. Work backwards from witnesses for the sum and for m.",
+    "conclusion": "",
+    "index": 7
+  },
+  {
+    "name": "A useful intermediate fact",
+    "theoremName": "ParityPractice_8",
+    "theoremStatement": ": ∀ m n p : ℤ, IsOdd m → IsOdd n → IsOdd p → IsOdd (p + (m + n))",
+    "goal": "∀ m n p : ℤ, IsOdd m → IsOdd n → IsOdd p → IsOdd (p + (m + n))",
+    "introduction": "The new Have block lets you name a result you need: first show m + n is even with OddPlusOdd, then use OddPlusEven with p.",
+    "conclusion": "",
+    "index": 8
+  },
+  {
+    "name": "Odd minus odd",
+    "theoremName": "ParityPractice_9",
+    "theoremStatement": ": ∀ m n : ℤ, IsOdd m → IsOdd n → IsEven (m - n)",
+    "goal": "∀ m n : ℤ, IsOdd m → IsOdd n → IsEven (m - n)",
+    "introduction": "Use Have to combine OddNeg, OddPlusOdd, and EvenNeg. Then rewrite a simple sign identity to reach m - n.",
+    "conclusion": "",
+    "index": 9
+  },
+  {
+    "name": "Even times anything",
+    "theoremName": "ParityPractice_10",
+    "theoremStatement": ": ∀ m n : ℤ, IsEven m → IsEven (m * n)",
+    "goal": "∀ m n : ℤ, IsEven m → IsEven (m * n)",
+    "introduction": "An even factor makes any integer product even. This result is selected for the theorem toolbox as EvenMul.",
+    "conclusion": "",
+    "index": 10
+  },
+  {
+    "name": "An odd square, minus one",
+    "theoremName": "ParityPractice_11",
+    "theoremStatement": ": ∀ n : ℤ, IsOdd n → IsEven (n ^ 2 - 1)",
+    "goal": "∀ n : ℤ, IsOdd n → IsEven (n ^ 2 - 1)",
+    "introduction": "First make n - 1 even, then multiply it by n + 1 using EvenMul. Use a ring identity to rewrite the result as n² - 1.",
+    "conclusion": "",
+    "index": 11
+  },
+  {
+    "name": "Big Boss: Odd times odd",
+    "theoremName": "ParityPractice_12",
+    "theoremStatement": ": ∀ m n : ℤ, IsOdd m → IsOdd n → IsOdd (m * n)",
+    "goal": "∀ m n : ℤ, IsOdd m → IsOdd n → IsOdd (m * n)",
+    "introduction": "Choose witnesses for two arbitrary odd integers. Construct a witness for their product and justify every term in the expansion.",
+    "conclusion": "",
+    "index": 12
+  }
+]

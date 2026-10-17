@@ -189,6 +189,26 @@ function blockToChunks(
       break;
     }
 
+    case 'term_even_neg': {
+      chunks = [chunk('EuclidArithmetic.EvenNeg', blockId)];
+      break;
+    }
+
+    case 'term_odd_neg': {
+      chunks = [chunk('EuclidArithmetic.OddNeg', blockId)];
+      break;
+    }
+
+    case 'term_odd_plus_even': {
+      chunks = [chunk('EuclidArithmetic.OddPlusEven', blockId)];
+      break;
+    }
+
+    case 'term_odd_plus_odd': {
+      chunks = [chunk('EuclidArithmetic.OddPlusOdd', blockId)];
+      break;
+    }
+
     case 'term_even_mul': {
       chunks = [chunk('EuclidArithmetic.even_mul', blockId)];
       break;
@@ -601,6 +621,11 @@ function blockToChunks(
 
     case 'tactic_fix': {
       chunks = [...indentChunk, chunk(`intro ${fields['NAME'] ?? 'n'}\n`, blockId)];
+      break;
+    }
+
+    case 'tactic_assume': {
+      chunks = [...indentChunk, chunk(`intro ${fields['NAME'] ?? 'h'}\n`, blockId)];
       break;
     }
 

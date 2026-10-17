@@ -4,12 +4,12 @@
     "blocks": [
       {
         "type": "lemma",
-        "id": "lemma-FirstProofs_19",
+        "id": "lemma-ParityPractice_1",
         "x": 61,
         "y": 61,
         "fields": {
-          "THEOREM_NAME": "FirstProofs_19",
-          "THEOREM_DECLARATION": "(f : ℤ → ℤ) (h : ∀ x : ℤ, ∃ a : ℤ, 2 * a = f x) : ∀ n : ℤ, IsEven (f (n - 1))"
+          "THEOREM_NAME": "ParityPractice_1",
+          "THEOREM_DECLARATION": ": ∀ n : ℤ, IsOdd n → IsEven (n + 3)"
         },
         "inputs": {
           "LEMMA_PROOF": {
@@ -20,24 +20,9 @@
               },
               "next": {
                 "block": {
-                  "type": "tactic_specialize",
-                  "inputs": {
-                    "HYP": {
-                      "block": {
-                        "type": "prop",
-                        "fields": {
-                          "PROP_NAME": "h"
-                        }
-                      }
-                    },
-                    "ARG": {
-                      "block": {
-                        "type": "prop",
-                        "fields": {
-                          "PROP_NAME": "n - 1"
-                        }
-                      }
-                    }
+                  "type": "tactic_assume",
+                  "fields": {
+                    "NAME": "hn"
                   },
                   "next": {
                     "block": {
@@ -54,7 +39,7 @@
                           "block": {
                             "type": "prop",
                             "fields": {
-                              "PROP_NAME": "h"
+                              "PROP_NAME": "hn"
                             }
                           }
                         }
@@ -80,20 +65,60 @@
                                   "block": {
                                     "type": "prop",
                                     "fields": {
-                                      "PROP_NAME": "a"
+                                      "PROP_NAME": "a + 2"
                                     }
                                   }
                                 }
                               },
                               "next": {
                                 "block": {
-                                  "type": "tactic_apply",
+                                  "type": "tactic_calc",
+                                  "extraState": {
+                                    "bubbleCounts": [
+                                      0
+                                    ]
+                                  },
+                                  "fields": {
+                                    "NAME": "hcalc",
+                                    "REL_0": "EQ"
+                                  },
                                   "inputs": {
-                                    "ARG": {
+                                    "LHS": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "2 * (a + 2)"
+                                        }
+                                      }
+                                    },
+                                    "RHS_0": {
+                                      "block": {
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "n + 3"
+                                        }
+                                      }
+                                    },
+                                    "CONCLUDE_0_0": {
                                       "block": {
                                         "type": "prop",
                                         "fields": {
                                           "PROP_NAME": "ha"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "tactic_apply",
+                                      "inputs": {
+                                        "ARG": {
+                                          "block": {
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "hcalc"
+                                            }
+                                          }
                                         }
                                       }
                                     }

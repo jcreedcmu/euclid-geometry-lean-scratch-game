@@ -54,6 +54,10 @@ const LeanTacticsCategory: CategoryItem = {
     },
     {
       kind: 'block',
+      type: 'tactic_assume',
+    },
+    {
+      kind: 'block',
       type: 'tactic_use',
       id: 'tutorial-toolbox-use',
     },
@@ -282,6 +286,10 @@ const LeanTheoremsCategory: CategoryItem = {
   kind: 'category',
   name: 'Theorems',
   contents: [
+    { kind: 'block', type: 'term_even_neg' },
+    { kind: 'block', type: 'term_odd_neg' },
+    { kind: 'block', type: 'term_odd_plus_even' },
+    { kind: 'block', type: 'term_odd_plus_odd' },
     { kind: 'block', type: 'term_even_mul' },
     {
       kind: 'block',

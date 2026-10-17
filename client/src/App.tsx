@@ -861,7 +861,7 @@ function App() {
           </div>
         ) : (
           <>
-            {!['FirstProofs', 'CenterInside'].includes(nav.worldId) && <GeometryDiagram key={`${nav.worldId}/${nav.levelIndex}`}
+            {!['FirstProofs', 'ParityPractice', 'CenterInside'].includes(nav.worldId) && <GeometryDiagram key={`${nav.worldId}/${nav.levelIndex}`}
               state={selectedGeometry} world={nav.worldId} level={currentLevel.levelNumber ?? nav.levelIndex + 1}
               workspace={blocklyRef.current?.saveWorkspace() as SerializedWorkspace | undefined}
               allowedBlocks={allowedBlocks} busy={evaluating || pillPending} complete={proofComplete === true}

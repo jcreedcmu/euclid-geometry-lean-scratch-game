@@ -9,7 +9,7 @@
         "y": 61,
         "fields": {
           "THEOREM_NAME": "FirstProofs_10",
-          "THEOREM_DECLARATION": "(n : ℤ) (hn : IsEven n) : IsOdd (n + 1)"
+          "THEOREM_DECLARATION": "(n : ℤ) (hn : IsEven n) : IsOdd (n - 1)"
         },
         "inputs": {
           "LEMMA_PROOF": {
@@ -81,7 +81,7 @@
                               "block": {
                                 "type": "prop",
                                 "fields": {
-                                  "PROP_NAME": "k"
+                                  "PROP_NAME": "k - 1"
                                 }
                               }
                             }
@@ -103,7 +103,7 @@
                                   "block": {
                                     "type": "prop",
                                     "fields": {
-                                      "PROP_NAME": "2 * k + 1"
+                                      "PROP_NAME": "2 * (k - 1) + 1"
                                     }
                                   }
                                 },
@@ -111,7 +111,7 @@
                                   "block": {
                                     "type": "prop",
                                     "fields": {
-                                      "PROP_NAME": "n + 1"
+                                      "PROP_NAME": "n - 1"
                                     }
                                   }
                                 },

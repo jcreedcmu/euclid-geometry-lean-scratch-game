@@ -17,4 +17,22 @@ describe('goal affordance fallbacks', () => {
     };
     expect(targetAffordancesForGoal(target, info)).toEqual([{ kind: 'use' }]);
   });
+
+  test('offers assume for an implication and fix for a universal goal', () => {
+    const allowed = new Set(['assume', 'fix']);
+    const implication = { text: 'IsEven n → IsOdd (n - 1)' } as InteractiveGoal['type'];
+    const universal = { text: '∀ n : ℤ, 2 * n = 2 * n' } as InteractiveGoal['type'];
+    expect(targetAffordancesForGoal(implication, undefined, allowed))
+      .toEqual([{ kind: 'assume', suggestedName: 'h' }]);
+    expect(targetAffordancesForGoal(implication))
+      .toEqual([{ kind: 'assume', suggestedName: 'h' }]);
+    expect(targetAffordancesForGoal(universal, undefined, allowed))
+      .toEqual([{ kind: 'fix', suggestedName: 'n' }]);
+  });
+
+  test('keeps assume off goals without a top-level implication', () => {
+    const allowed = new Set(['assume']);
+    const goal = { text: 'IsEven (f (n → n))' } as InteractiveGoal['type'];
+    expect(targetAffordancesForGoal(goal, undefined, allowed)).toEqual([]);
+  });
 });

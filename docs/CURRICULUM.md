@@ -1,69 +1,44 @@
 # The Integer Game curriculum
 
-## Implemented vertical slice
+## Implemented worlds
 
-### Your First Proofs (opening world)
+### Your First Proofs (12 levels)
 
-1. **Six equals six** — drag `rfl` into the proof of `(6 : ℤ) = 6`.
-2. **Use a named fact** — apply `h : 2 * 3 = n` to the matching goal.
-3. **Calculate, then apply** — use `hn : n = 3` in `calc` to prove `2 * n = 6`, then apply the named fact.
-4. **Supply a witness** — prove `∃ k : ℤ, 2 * k = 6` using `3`, `calc`, and `apply`.
-5. **Six is even** — unfold `IsEven n := ∃ k : ℤ, 2 * k = n`, then use the witness and calculation.
-6. **Introduce an arbitrary integer** — prove `∀ n : ℤ, 2 * n = 2 * n`
-   with the `fix n` block followed by `rfl`.
-7. **Specialize a general fact** — use `hf : ∀ x : ℤ, f x = x²` at `3`
-   to prove `f 3 = 3²` for an unknown function `f`.
-8. **Unpack an existence hypothesis** — given `h : ∃ l : ℤ, 2 * l = n`, choose `l` and its named fact `hl`, then use `l + 1` and `calc` to prove `∃ k : ℤ, 2 * k = n + 2`.
-9. **Build an oddness witness** — given integers `n` and `l` with `hl : 2 * l = n`,
-   unfold `IsOdd (n + 1)`, supply `l` as its witness, and use `calc` with `hl`.
-10. **Even plus one is odd** — given `n : ℤ` and `hn : IsEven n`, use the new `At` block
-    to unfold `IsEven` in `hn`, then combine witness extraction, `use`, and `calc`
-    to prove `IsOdd (n + 1)`.
+1. **Six equals six** — use `rfl` to prove `(6 : ℤ) = 6`.
+2. **Use a named fact** — apply a hypothesis matching the goal.
+3. **Calculate, then apply** — prove `2 * n = 6` from `n = 3` with `calc`.
+4. **Supply a witness** — prove `∃ k : ℤ, 2 * k = 6` with `use 3`.
+5. **Six is even** — unfold `IsEven`, then provide witness `3`.
+6. **Introduce an arbitrary integer** — use `fix n` to prove `∀ n : ℤ, 2 * n = 2 * n`.
+7. **Specialize a general fact** — use a rule about every integer at `3`.
+8. **Unpack an existence hypothesis** — use `choose` and adapt a witness for `n + 2`.
+9. **Build an oddness witness** — from `2 * l = n`, prove `IsOdd (n - 3)` with witness `l - 2`.
+10. **Even minus one is odd** — from `hn : IsEven n`, unfold at `hn`, choose its witness, and prove `IsOdd (n - 1)`.
+11. **Assume an even number** — given `n : ℤ`, introduce the assumption in `IsEven n → IsOdd (n - 1)` with the new `assume` block.
+12. **Big Boss: Every even integer minus one is odd** — prove `∀ n : ℤ, IsEven n → IsOdd (n - 1)` using `fix`, `assume`, `unfold` at the assumption, `choose`, `use`, and `calc`.
 
-11. **Below zero** — `IsEven (-6)`.
-12. **An odd negative number** — `IsOdd (-1)`.
-13. **Double anything** — `∀ n : ℤ, IsEven (2 * n)`.
-14. **One beyond a double** — `∀ n : ℤ, IsOdd (2 * n + 1)`.
-15. **One before a double** — `∀ n : ℤ, IsOdd (2 * n - 1)`.
-16. **The machine at minus three** — `(f : ℤ → ℤ) (hf : ∀ x : ℤ, f x = x ^ 2) : f (-3) = 9`.
-17. **Move the input** — `(f : ℤ → ℤ) (hf : ∀ x : ℤ, f x = x ^ 2) : ∀ n : ℤ, f (n + 1) = (n + 1) ^ 2`.
-18. **A machine with even outputs** — `(f : ℤ → ℤ) (h : ∀ x : ℤ, ∃ a : ℤ, 2 * a = f x) : IsEven (f 5)`.
-19. **Any input you like** — `(f : ℤ → ℤ) (h : ∀ x : ℤ, ∃ a : ℤ, 2 * a = f x) : ∀ n : ℤ, IsEven (f (n - 1))`.
-20. **An even number's opposite** — `(n : ℤ) (hn : IsEven n) : IsEven (-n)`.
-21. **An odd number takes two steps** — `(n : ℤ) (hn : IsOdd n) : IsOdd (n + 2)`.
-22. **Even plus even** — `(m n : ℤ) (hm : IsEven m) (hn : IsEven n) : IsEven (m + n)`.
-23. **Odd plus even** — `(m n : ℤ) (hm : IsOdd m) (hn : IsEven n) : IsOdd (m + n)`.
-24. **Two odds make an even** — `(m n : ℤ) (hm : IsOdd m) (hn : IsOdd n) : IsEven (m + n)`.
-25. **Even times anything** — `(m n : ℤ) (hm : IsEven m) : IsEven (m * n)`.
-26. **Even times even, with a shortcut** — `(m n : ℤ) (hm : IsEven m) (hn : IsEven n) : IsEven (m * n)`.
-27. **Even times odd** — `(m n : ℤ) (hm : IsEven m) (hn : IsOdd n) : IsEven (m * n)`.
-28. **An odd number's opposite** — `(n : ℤ) (hn : IsOdd n) : IsOdd (-n)`.
-29. **Decode the odd product** — `∀ a b : ℤ, 2 * (2 * a * b + a + b) + 1 = (2 * a + 1) * (2 * b + 1)`.
-30. **Big Boss: Odd times odd** — `(m n : ℤ) (hm : IsOdd m) (hn : IsOdd n) : IsOdd (m * n)`.
+### Parity World (12 levels)
 
-Levels 1–10 retain their identifiers and progress. Level 10 is now a checkpoint;
-level 30 is the final boss. Levels 11–15 explore negative integers and arbitrary
-witnesses, 16–19 combine specialization with fix, choose, and use, and 20–30
-build the parity rules. The even-product theorem unlocks at level 26, after the
-student proves it in level 25. Levels 26–27 contain an unnecessary second parity
-hypothesis so students can discover how a general theorem saves work.
+1. **Odd plus three** — `∀ n, IsOdd n → IsEven (n + 3)`; the earlier boss is now a warmup.
+2. **An even number's opposite** — build a negated witness; `EvenNeg` becomes a curated theorem card afterward.
+3. **An odd number's opposite** — correct the negated witness by one; `OddNeg` becomes a card afterward.
+4. **Two evens make an even** — introduce two variables and assumptions, then choose two witnesses; no theorem card is added.
+5. **Odd plus even** — adapt the two-witness proof; `OddPlusEven` is selected for later use.
+6. **Two odds make an even** — handle the two extra ones; `OddPlusOdd` is selected for later use.
+7. **Recover the missing odd** — reason backwards from an even sum and one odd summand.
+8. **A useful intermediate fact** — introduce the `Have` block to name an even sum, then combine `OddPlusOdd` and `OddPlusEven`.
+9. **Odd minus odd** — compose `OddNeg`, `OddPlusOdd`, and `EvenNeg` with `Have`, then introduce `Rewrite` for the final sign identity.
+10. **Even times anything** — prove the absorbing product rule; `EvenMul` becomes a card afterward.
+11. **An odd square, minus one** — reuse `Have`, `EvenMul`, a ring identity, and `Rewrite`.
+12. **Big Boss: Odd times odd** — choose witnesses and build the product witness.
 
-All arithmetic remains over integers, including subtraction at zero and below.
-Later challenges offer mathematical clues rather than a complete witness.
-Every level has a saved solution. Validation uses the same Lean prelude as the
-live client, including the calc justification tactic.
-
-Induction is planned for a later world: nonnegative integers, using a natural
-index internally and retaining integer arithmetic. No induction levels are
-implemented in this expansion.
-
-The existing geometry worlds remain available after this world.
-It has no diagram. Blocks unlock cumulatively; the boss introduces no new blocks.
-`IsEven` and `IsOdd` are shared definitions in `EuclidArithmetic`, available to
-both the authored Lean levels and the live player session.
-
-This world introduces `calc` in Level 3 and reuses it for the arithmetic in
-later witness proofs. The `ring` block is not available in this world.
+The first world ends with a proof about every even integer. Parity World
+practices negative integers, general rules, and parity of sums and products.
+Finishing a level never automatically adds a theorem card; each card above is
+an explicit curriculum choice.
+All arithmetic uses integers; induction over natural indices is planned for a later world.
+Every level has a saved Blockly solution checked against the live Lean prelude.
+The geometry worlds follow Parity World.
 
 ### Straightedge and Compass
 
