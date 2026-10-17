@@ -4,12 +4,12 @@
     "blocks": [
       {
         "type": "lemma",
-        "id": "lemma-FirstProofs_28",
+        "id": "lemma-ParityPractice_10",
         "x": 61,
         "y": 61,
         "fields": {
-          "THEOREM_NAME": "FirstProofs_28",
-          "THEOREM_DECLARATION": "(n : ℤ) (hn : IsOdd n) : IsOdd (-n)"
+          "THEOREM_NAME": "ParityPractice_10",
+          "THEOREM_DECLARATION": "(n : ℤ) (hn : IsOdd n) : IsOdd (n + 2)"
         },
         "inputs": {
           "LEMMA_PROOF": {
@@ -53,7 +53,7 @@
                           "block": {
                             "type": "prop",
                             "fields": {
-                              "PROP_NAME": "-a - 1"
+                              "PROP_NAME": "a + 1"
                             }
                           }
                         }
@@ -75,7 +75,7 @@
                               "block": {
                                 "type": "prop",
                                 "fields": {
-                                  "PROP_NAME": "2 * (-a - 1) + 1"
+                                  "PROP_NAME": "2 * (a + 1) + 1"
                                 }
                               }
                             },
@@ -83,7 +83,7 @@
                               "block": {
                                 "type": "prop",
                                 "fields": {
-                                  "PROP_NAME": "-n"
+                                  "PROP_NAME": "n + 2"
                                 }
                               }
                             },

@@ -1,0 +1,82 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "lemma",
+        "id": "lemma-ParityPractice_18",
+        "x": 61,
+        "y": 61,
+        "fields": {
+          "THEOREM_NAME": "ParityPractice_18",
+          "THEOREM_DECLARATION": ": ∀ a b : ℤ, 2 * (2 * a * b + a + b) + 1 = (2 * a + 1) * (2 * b + 1)"
+        },
+        "inputs": {
+          "LEMMA_PROOF": {
+            "block": {
+              "type": "tactic_fix",
+              "fields": {
+                "NAME": "a"
+              },
+              "next": {
+                "block": {
+                  "type": "tactic_fix",
+                  "fields": {
+                    "NAME": "b"
+                  },
+                  "next": {
+                    "block": {
+                      "type": "tactic_calc",
+                      "extraState": {
+                        "bubbleCounts": [
+                          0
+                        ]
+                      },
+                      "fields": {
+                        "NAME": "hcalc",
+                        "REL_0": "EQ"
+                      },
+                      "inputs": {
+                        "LHS": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "2 * (2 * a * b + a + b) + 1"
+                            }
+                          }
+                        },
+                        "RHS_0": {
+                          "block": {
+                            "type": "prop",
+                            "fields": {
+                              "PROP_NAME": "(2 * a + 1) * (2 * b + 1)"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_apply",
+                          "inputs": {
+                            "ARG": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "hcalc"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

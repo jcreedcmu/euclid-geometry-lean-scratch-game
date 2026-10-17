@@ -6,15 +6,18 @@ import { defineBlocks } from '../src/blocks';
 import { workspaceToLean } from '../src/workspaceToLean';
 import { DEFAULT_PRELUDE } from '../src/LevelEvaluator';
 
-const levels = Array.from({ length: 30 }, (_, i) => i + 1);
-const solution = (n: number) => JSON.parse(fs.readFileSync(
-  path.resolve(`EuclidGame/solutions/FirstProofs__${n}.json`), 'utf8'));
+const worlds = [{ id: 'FirstProofs', count: 12 }, { id: 'ParityPractice', count: 19 }];
+const levels = worlds.flatMap(world => Array.from({ length: world.count }, (_, i) => ({
+  worldId: world.id, index: i + 1,
+})));
+const solution = (worldId: string, n: number) => JSON.parse(fs.readFileSync(
+  path.resolve(`EuclidGame/solutions/${worldId}__${n}.json`), 'utf8'));
 
-describe('First Proofs saved solutions', () => {
+describe('integer world saved solutions', () => {
   beforeAll(() => defineBlocks());
 
-  test.each(levels)('level %i survives Blockly serialization', n => {
-    const state = solution(n);
+  test.each(levels)('$worldId level $index survives Blockly serialization', ({ worldId, index }) => {
+    const state = solution(worldId, index);
     const proof = state.blocks.blocks[0].inputs.LEMMA_PROOF.block;
     const workspace = new Blockly.Workspace();
     try {
@@ -32,15 +35,22 @@ describe('First Proofs saved solutions', () => {
   });
 
   test('the arithmetic lesson records a calculation and applies it', () => {
-    expect(workspaceToLean(solution(3)).leanCode).toMatch(/have h := \(calc[\s\S]*apply h/);
+    expect(workspaceToLean(solution('FirstProofs', 3)).leanCode).toMatch(/have h := \(calc[\s\S]*apply h/);
+  });
+
+  test('the opening boss combines fix, assume, unfold at, choose, use, and calc', () => {
+    const code = workspaceToLean(solution('FirstProofs', 12)).leanCode;
+    expect(code).toMatch(/intro n[\s\S]*intro h[\s\S]*unfold IsEven at h[\s\S]*choose k hk using h[\s\S]*unfold IsOdd[\s\S]*use_only k - 1[\s\S]*calc/);
   });
 
   test('committed browser metadata matches the saved solution statements', () => {
-    const metadata = JSON.parse(fs.readFileSync('client/src/levels/FirstProofs/levels.json', 'utf8'));
-    expect(metadata).toHaveLength(30);
-    for (const level of metadata) {
-      expect(solution(level.index).blocks.blocks[0].fields.THEOREM_DECLARATION)
-        .toBe(level.theoremStatement);
+    for (const world of worlds) {
+      const metadata = JSON.parse(fs.readFileSync(`client/src/levels/${world.id}/levels.json`, 'utf8'));
+      expect(metadata).toHaveLength(world.count);
+      for (const level of metadata) {
+        expect(solution(world.id, level.index).blocks.blocks[0].fields.THEOREM_DECLARATION)
+          .toBe(level.theoremStatement);
+      }
     }
   });
 
@@ -50,7 +60,7 @@ describe('First Proofs saved solutions', () => {
   leanTest('all generated solutions are checked by the live-session Lean environment', () => {
     const source = [
       DEFAULT_PRELUDE,
-      ...levels.map(n => workspaceToLean(solution(n)).leanCode),
+      ...levels.map(({ worldId, index }) => workspaceToLean(solution(worldId, index)).leanCode),
     ].join('\n');
     const result = spawnSync('lake', ['env', 'lean', '--stdin'], {
       cwd: path.resolve('Projects/MathlibDemo'), input: source, encoding: 'utf8', timeout: 120000,

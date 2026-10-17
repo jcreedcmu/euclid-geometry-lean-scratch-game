@@ -4,11 +4,11 @@
     "blocks": [
       {
         "type": "lemma",
-        "id": "lemma-FirstProofs_22",
+        "id": "lemma-ParityPractice_11",
         "x": 61,
         "y": 61,
         "fields": {
-          "THEOREM_NAME": "FirstProofs_22",
+          "THEOREM_NAME": "ParityPractice_11",
           "THEOREM_DECLARATION": "(m n : ℤ) (hm : IsEven m) (hn : IsEven n) : IsEven (m + n)"
         },
         "inputs": {

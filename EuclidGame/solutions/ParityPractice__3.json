@@ -4,12 +4,12 @@
     "blocks": [
       {
         "type": "lemma",
-        "id": "lemma-FirstProofs_17",
+        "id": "lemma-ParityPractice_3",
         "x": 61,
         "y": 61,
         "fields": {
-          "THEOREM_NAME": "FirstProofs_17",
-          "THEOREM_DECLARATION": "(f : ℤ → ℤ) (hf : ∀ x : ℤ, f x = x ^ 2) : ∀ n : ℤ, f (n + 1) = (n + 1) ^ 2"
+          "THEOREM_NAME": "ParityPractice_3",
+          "THEOREM_DECLARATION": ": ∀ n : ℤ, IsOdd (2 * n + 1)"
         },
         "inputs": {
           "LEMMA_PROOF": {
@@ -20,36 +20,33 @@
               },
               "next": {
                 "block": {
-                  "type": "tactic_specialize",
+                  "type": "tactic_unfold",
                   "inputs": {
-                    "HYP": {
-                      "block": {
-                        "type": "prop",
-                        "fields": {
-                          "PROP_NAME": "hf"
-                        }
-                      }
-                    },
                     "ARG": {
                       "block": {
                         "type": "prop",
                         "fields": {
-                          "PROP_NAME": "n + 1"
+                          "PROP_NAME": "IsOdd"
                         }
                       }
                     }
                   },
                   "next": {
                     "block": {
-                      "type": "tactic_apply",
+                      "type": "tactic_use",
                       "inputs": {
                         "ARG": {
                           "block": {
                             "type": "prop",
                             "fields": {
-                              "PROP_NAME": "hf"
+                              "PROP_NAME": "n"
                             }
                           }
+                        }
+                      },
+                      "next": {
+                        "block": {
+                          "type": "tactic_refl"
                         }
                       }
                     }

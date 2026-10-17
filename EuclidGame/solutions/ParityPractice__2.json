@@ -4,12 +4,12 @@
     "blocks": [
       {
         "type": "lemma",
-        "id": "lemma-FirstProofs_14",
+        "id": "lemma-ParityPractice_2",
         "x": 61,
         "y": 61,
         "fields": {
-          "THEOREM_NAME": "FirstProofs_14",
-          "THEOREM_DECLARATION": ": ∀ n : ℤ, IsOdd (2 * n + 1)"
+          "THEOREM_NAME": "ParityPractice_2",
+          "THEOREM_DECLARATION": ": ∀ n : ℤ, IsEven (2 * n)"
         },
         "inputs": {
           "LEMMA_PROOF": {
@@ -26,7 +26,7 @@
                       "block": {
                         "type": "prop",
                         "fields": {
-                          "PROP_NAME": "IsOdd"
+                          "PROP_NAME": "IsEven"
                         }
                       }
                     }

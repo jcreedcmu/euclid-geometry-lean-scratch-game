@@ -4,12 +4,12 @@
     "blocks": [
       {
         "type": "lemma",
-        "id": "lemma-FirstProofs_21",
+        "id": "lemma-ParityPractice_14",
         "x": 61,
         "y": 61,
         "fields": {
-          "THEOREM_NAME": "FirstProofs_21",
-          "THEOREM_DECLARATION": "(n : ℤ) (hn : IsOdd n) : IsOdd (n + 2)"
+          "THEOREM_NAME": "ParityPractice_14",
+          "THEOREM_DECLARATION": "(m n : ℤ) (hm : IsEven m) : IsEven (m * n)"
         },
         "inputs": {
           "LEMMA_PROOF": {
@@ -27,7 +27,7 @@
                   "block": {
                     "type": "prop",
                     "fields": {
-                      "PROP_NAME": "hn"
+                      "PROP_NAME": "hm"
                     }
                   }
                 }
@@ -40,7 +40,7 @@
                       "block": {
                         "type": "prop",
                         "fields": {
-                          "PROP_NAME": "IsOdd"
+                          "PROP_NAME": "IsEven"
                         }
                       }
                     }
@@ -53,7 +53,7 @@
                           "block": {
                             "type": "prop",
                             "fields": {
-                              "PROP_NAME": "a + 1"
+                              "PROP_NAME": "a * n"
                             }
                           }
                         }
@@ -63,19 +63,21 @@
                           "type": "tactic_calc",
                           "extraState": {
                             "bubbleCounts": [
+                              0,
                               0
                             ]
                           },
                           "fields": {
                             "NAME": "hcalc",
-                            "REL_0": "EQ"
+                            "REL_0": "EQ",
+                            "REL_1": "EQ"
                           },
                           "inputs": {
                             "LHS": {
                               "block": {
                                 "type": "prop",
                                 "fields": {
-                                  "PROP_NAME": "2 * (a + 1) + 1"
+                                  "PROP_NAME": "2 * (a * n)"
                                 }
                               }
                             },
@@ -83,11 +85,19 @@
                               "block": {
                                 "type": "prop",
                                 "fields": {
-                                  "PROP_NAME": "n + 2"
+                                  "PROP_NAME": "(2 * a) * n"
                                 }
                               }
                             },
-                            "CONCLUDE_0_0": {
+                            "RHS_1": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "m * n"
+                                }
+                              }
+                            },
+                            "CONCLUDE_1_0": {
                               "block": {
                                 "type": "prop",
                                 "fields": {

@@ -4,77 +4,72 @@
     "blocks": [
       {
         "type": "lemma",
-        "id": "lemma-FirstProofs_18",
+        "id": "lemma-ParityPractice_4",
         "x": 61,
         "y": 61,
         "fields": {
-          "THEOREM_NAME": "FirstProofs_18",
-          "THEOREM_DECLARATION": "(f : ℤ → ℤ) (h : ∀ x : ℤ, ∃ a : ℤ, 2 * a = f x) : IsEven (f 5)"
+          "THEOREM_NAME": "ParityPractice_4",
+          "THEOREM_DECLARATION": ": ∀ n : ℤ, IsOdd (2 * n - 1)"
         },
         "inputs": {
           "LEMMA_PROOF": {
             "block": {
-              "type": "tactic_specialize",
-              "inputs": {
-                "HYP": {
-                  "block": {
-                    "type": "prop",
-                    "fields": {
-                      "PROP_NAME": "h"
-                    }
-                  }
-                },
-                "ARG": {
-                  "block": {
-                    "type": "prop",
-                    "fields": {
-                      "PROP_NAME": "5"
-                    }
-                  }
-                }
+              "type": "tactic_fix",
+              "fields": {
+                "NAME": "n"
               },
               "next": {
                 "block": {
-                  "type": "tactic_choose",
-                  "extraState": {
-                    "argCount": 1
-                  },
-                  "fields": {
-                    "CHOSEN_NAME": "a",
-                    "CHOSEN_NAME_1": "ha"
-                  },
+                  "type": "tactic_unfold",
                   "inputs": {
-                    "SOURCE": {
+                    "ARG": {
                       "block": {
                         "type": "prop",
                         "fields": {
-                          "PROP_NAME": "h"
+                          "PROP_NAME": "IsOdd"
                         }
                       }
                     }
                   },
                   "next": {
                     "block": {
-                      "type": "tactic_unfold",
+                      "type": "tactic_use",
                       "inputs": {
                         "ARG": {
                           "block": {
                             "type": "prop",
                             "fields": {
-                              "PROP_NAME": "IsEven"
+                              "PROP_NAME": "n - 1"
                             }
                           }
                         }
                       },
                       "next": {
                         "block": {
-                          "type": "tactic_use",
+                          "type": "tactic_calc",
+                          "extraState": {
+                            "bubbleCounts": [
+                              0
+                            ]
+                          },
+                          "fields": {
+                            "NAME": "hcalc",
+                            "REL_0": "EQ"
+                          },
                           "inputs": {
-                            "ARG": {
+                            "LHS": {
                               "block": {
                                 "type": "prop",
                                 "fields": {
-                                  "PROP_NAME": "a"
+                                  "PROP_NAME": "2 * (n - 1) + 1"
+                                }
+                              }
+                            },
+                            "RHS_0": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "2 * n - 1"
                                 }
                               }
                             }
@@ -87,7 +82,7 @@
                                   "block": {
                                     "type": "prop",
                                     "fields": {
-                                      "PROP_NAME": "ha"
+                                      "PROP_NAME": "hcalc"
                                     }
                                   }
                                 }

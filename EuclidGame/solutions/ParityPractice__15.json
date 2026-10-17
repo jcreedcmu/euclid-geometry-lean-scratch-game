@@ -4,12 +4,12 @@
     "blocks": [
       {
         "type": "lemma",
-        "id": "lemma-FirstProofs_27",
+        "id": "lemma-ParityPractice_15",
         "x": 61,
         "y": 61,
         "fields": {
-          "THEOREM_NAME": "FirstProofs_27",
-          "THEOREM_DECLARATION": "(m n : ℤ) (hm : IsEven m) (hn : IsOdd n) : IsEven (m * n)"
+          "THEOREM_NAME": "ParityPractice_15",
+          "THEOREM_DECLARATION": "(m n : ℤ) (hm : IsEven m) (hn : IsEven n) : IsEven (m * n)"
         },
         "inputs": {
           "LEMMA_PROOF": {

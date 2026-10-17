@@ -24,7 +24,7 @@ const tutorial: TutorialStep[] = [
   },
   {
     target: '.world-3d-first-world-anchor',
-    content: 'Click Your First Proofs for thirty integer puzzles, from 6 = 6 to proving that odd times odd is odd.',
+    content: 'Click Your First Proofs for twelve puzzles, from 6 = 6 to proving that every even integer minus one is odd. Parity Practice follows.',
     placement: 'bottom',
   },
 ];

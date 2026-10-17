@@ -4,25 +4,39 @@
     "blocks": [
       {
         "type": "lemma",
-        "id": "lemma-FirstProofs_29",
+        "id": "lemma-ParityPractice_1",
         "x": 61,
         "y": 61,
         "fields": {
-          "THEOREM_NAME": "FirstProofs_29",
-          "THEOREM_DECLARATION": ": ∀ a b : ℤ, 2 * (2 * a * b + a + b) + 1 = (2 * a + 1) * (2 * b + 1)"
+          "THEOREM_NAME": "ParityPractice_1",
+          "THEOREM_DECLARATION": ": IsOdd (-1)"
         },
         "inputs": {
           "LEMMA_PROOF": {
             "block": {
-              "type": "tactic_fix",
-              "fields": {
-                "NAME": "a"
+              "type": "tactic_unfold",
+              "inputs": {
+                "ARG": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "IsOdd"
+                    }
+                  }
+                }
               },
               "next": {
                 "block": {
-                  "type": "tactic_fix",
-                  "fields": {
-                    "NAME": "b"
+                  "type": "tactic_use",
+                  "inputs": {
+                    "ARG": {
+                      "block": {
+                        "type": "prop",
+                        "fields": {
+                          "PROP_NAME": "-1"
+                        }
+                      }
+                    }
                   },
                   "next": {
                     "block": {
@@ -41,7 +55,7 @@
                           "block": {
                             "type": "prop",
                             "fields": {
-                              "PROP_NAME": "2 * (2 * a * b + a + b) + 1"
+                              "PROP_NAME": "(2 : ℤ) * (-1) + 1"
                             }
                           }
                         },
@@ -49,7 +63,7 @@
                           "block": {
                             "type": "prop",
                             "fields": {
-                              "PROP_NAME": "(2 * a + 1) * (2 * b + 1)"
+                              "PROP_NAME": "-1"
                             }
                           }
                         }

@@ -4,11 +4,11 @@
     "blocks": [
       {
         "type": "lemma",
-        "id": "lemma-FirstProofs_16",
+        "id": "lemma-ParityPractice_5",
         "x": 61,
         "y": 61,
         "fields": {
-          "THEOREM_NAME": "FirstProofs_16",
+          "THEOREM_NAME": "ParityPractice_5",
           "THEOREM_DECLARATION": "(f : ℤ → ℤ) (hf : ∀ x : ℤ, f x = x ^ 2) : f (-3) = 9"
         },
         "inputs": {

@@ -4,98 +4,90 @@
     "blocks": [
       {
         "type": "lemma",
-        "id": "lemma-FirstProofs_19",
+        "id": "lemma-ParityPractice_7",
         "x": 61,
         "y": 61,
         "fields": {
-          "THEOREM_NAME": "FirstProofs_19",
-          "THEOREM_DECLARATION": "(f : ℤ → ℤ) (h : ∀ x : ℤ, ∃ a : ℤ, 2 * a = f x) : ∀ n : ℤ, IsEven (f (n - 1))"
+          "THEOREM_NAME": "ParityPractice_7",
+          "THEOREM_DECLARATION": "(f : ℤ → ℤ) (h : ∀ x : ℤ, ∃ a : ℤ, 2 * a = f x) : IsEven (f 5)"
         },
         "inputs": {
           "LEMMA_PROOF": {
             "block": {
-              "type": "tactic_fix",
-              "fields": {
-                "NAME": "n"
+              "type": "tactic_specialize",
+              "inputs": {
+                "HYP": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "h"
+                    }
+                  }
+                },
+                "ARG": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "5"
+                    }
+                  }
+                }
               },
               "next": {
                 "block": {
-                  "type": "tactic_specialize",
+                  "type": "tactic_choose",
+                  "extraState": {
+                    "argCount": 1
+                  },
+                  "fields": {
+                    "CHOSEN_NAME": "a",
+                    "CHOSEN_NAME_1": "ha"
+                  },
                   "inputs": {
-                    "HYP": {
+                    "SOURCE": {
                       "block": {
                         "type": "prop",
                         "fields": {
                           "PROP_NAME": "h"
                         }
                       }
-                    },
-                    "ARG": {
-                      "block": {
-                        "type": "prop",
-                        "fields": {
-                          "PROP_NAME": "n - 1"
-                        }
-                      }
                     }
                   },
                   "next": {
                     "block": {
-                      "type": "tactic_choose",
-                      "extraState": {
-                        "argCount": 1
-                      },
-                      "fields": {
-                        "CHOSEN_NAME": "a",
-                        "CHOSEN_NAME_1": "ha"
-                      },
+                      "type": "tactic_unfold",
                       "inputs": {
-                        "SOURCE": {
+                        "ARG": {
                           "block": {
                             "type": "prop",
                             "fields": {
-                              "PROP_NAME": "h"
+                              "PROP_NAME": "IsEven"
                             }
                           }
                         }
                       },
                       "next": {
                         "block": {
-                          "type": "tactic_unfold",
+                          "type": "tactic_use",
                           "inputs": {
                             "ARG": {
                               "block": {
                                 "type": "prop",
                                 "fields": {
-                                  "PROP_NAME": "IsEven"
+                                  "PROP_NAME": "a"
                                 }
                               }
                             }
                           },
                           "next": {
                             "block": {
-                              "type": "tactic_use",
+                              "type": "tactic_apply",
                               "inputs": {
                                 "ARG": {
                                   "block": {
                                     "type": "prop",
                                     "fields": {
-                                      "PROP_NAME": "a"
-                                    }
-                                  }
-                                }
-                              },
-                              "next": {
-                                "block": {
-                                  "type": "tactic_apply",
-                                  "inputs": {
-                                    "ARG": {
-                                      "block": {
-                                        "type": "prop",
-                                        "fields": {
-                                          "PROP_NAME": "ha"
-                                        }
-                                      }
+                                      "PROP_NAME": "ha"
                                     }
                                   }
                                 }

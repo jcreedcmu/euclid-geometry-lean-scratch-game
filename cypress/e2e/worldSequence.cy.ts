@@ -1,5 +1,5 @@
 describe('Distance before constructions', () => {
-  it('starts with apply without a diagram, then introduces constructions in World 2', () => {
+  it('starts with apply without a diagram, then introduces geometric constructions', () => {
     cy.visit('/#CenterInside/0');
     cy.get('.modal-close').click();
     cy.contains('Apply a given fact');

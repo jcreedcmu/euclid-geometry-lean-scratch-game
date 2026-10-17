@@ -4,19 +4,33 @@
     "blocks": [
       {
         "type": "lemma",
-        "id": "lemma-FirstProofs_15",
+        "id": "lemma-ParityPractice_9",
         "x": 61,
         "y": 61,
         "fields": {
-          "THEOREM_NAME": "FirstProofs_15",
-          "THEOREM_DECLARATION": ": ∀ n : ℤ, IsOdd (2 * n - 1)"
+          "THEOREM_NAME": "ParityPractice_9",
+          "THEOREM_DECLARATION": "(n : ℤ) (hn : IsEven n) : IsEven (-n)"
         },
         "inputs": {
           "LEMMA_PROOF": {
             "block": {
-              "type": "tactic_fix",
+              "type": "tactic_choose",
+              "extraState": {
+                "argCount": 1
+              },
               "fields": {
-                "NAME": "n"
+                "CHOSEN_NAME": "a",
+                "CHOSEN_NAME_1": "ha"
+              },
+              "inputs": {
+                "SOURCE": {
+                  "block": {
+                    "type": "prop",
+                    "fields": {
+                      "PROP_NAME": "hn"
+                    }
+                  }
+                }
               },
               "next": {
                 "block": {
@@ -26,7 +40,7 @@
                       "block": {
                         "type": "prop",
                         "fields": {
-                          "PROP_NAME": "IsOdd"
+                          "PROP_NAME": "IsEven"
                         }
                       }
                     }
@@ -39,7 +53,7 @@
                           "block": {
                             "type": "prop",
                             "fields": {
-                              "PROP_NAME": "n - 1"
+                              "PROP_NAME": "-a"
                             }
                           }
                         }
@@ -61,7 +75,7 @@
                               "block": {
                                 "type": "prop",
                                 "fields": {
-                                  "PROP_NAME": "2 * (n - 1) + 1"
+                                  "PROP_NAME": "2 * (-a)"
                                 }
                               }
                             },
@@ -69,7 +83,15 @@
                               "block": {
                                 "type": "prop",
                                 "fields": {
-                                  "PROP_NAME": "2 * n - 1"
+                                  "PROP_NAME": "-n"
+                                }
+                              }
+                            },
+                            "CONCLUDE_0_0": {
+                              "block": {
+                                "type": "prop",
+                                "fields": {
+                                  "PROP_NAME": "ha"
                                 }
                               }
                             }

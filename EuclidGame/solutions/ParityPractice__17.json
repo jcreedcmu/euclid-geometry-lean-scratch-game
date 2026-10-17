@@ -4,12 +4,12 @@
     "blocks": [
       {
         "type": "lemma",
-        "id": "lemma-FirstProofs_20",
+        "id": "lemma-ParityPractice_17",
         "x": 61,
         "y": 61,
         "fields": {
-          "THEOREM_NAME": "FirstProofs_20",
-          "THEOREM_DECLARATION": "(n : ℤ) (hn : IsEven n) : IsEven (-n)"
+          "THEOREM_NAME": "ParityPractice_17",
+          "THEOREM_DECLARATION": "(n : ℤ) (hn : IsOdd n) : IsOdd (-n)"
         },
         "inputs": {
           "LEMMA_PROOF": {
@@ -40,7 +40,7 @@
                       "block": {
                         "type": "prop",
                         "fields": {
-                          "PROP_NAME": "IsEven"
+                          "PROP_NAME": "IsOdd"
                         }
                       }
                     }
@@ -53,7 +53,7 @@
                           "block": {
                             "type": "prop",
                             "fields": {
-                              "PROP_NAME": "-a"
+                              "PROP_NAME": "-a - 1"
                             }
                           }
                         }
@@ -75,7 +75,7 @@
                               "block": {
                                 "type": "prop",
                                 "fields": {
-                                  "PROP_NAME": "2 * (-a)"
+                                  "PROP_NAME": "2 * (-a - 1) + 1"
                                 }
                               }
                             },

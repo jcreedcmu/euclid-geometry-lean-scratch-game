@@ -4,11 +4,11 @@
     "blocks": [
       {
         "type": "lemma",
-        "id": "lemma-FirstProofs_30",
+        "id": "lemma-ParityPractice_19",
         "x": 61,
         "y": 61,
         "fields": {
-          "THEOREM_NAME": "FirstProofs_30",
+          "THEOREM_NAME": "ParityPractice_19",
           "THEOREM_DECLARATION": "(m n : ℤ) (hm : IsOdd m) (hn : IsOdd n) : IsOdd (m * n)"
         },
         "inputs": {
