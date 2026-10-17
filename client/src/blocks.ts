@@ -1127,6 +1127,13 @@ function defineTactics() {
       'tooltip': 'The negative of an odd integer is odd.',
     },
     {
+      'type': 'term_evens_sum',
+      'message0': 'EvensSum',
+      'output': 'proposition',
+      'style': 'logic_blocks',
+      'tooltip': 'The sum of two even integers is even.',
+    },
+    {
       'type': 'term_odd_plus_even',
       'message0': 'OddPlusEven',
       'output': 'proposition',

@@ -38,169 +38,112 @@
                           },
                           "next": {
                             "block": {
-                              "type": "tactic_have",
+                              "type": "tactic_choose",
+                              "extraState": {
+                                "argCount": 1
+                              },
                               "fields": {
-                                "NAME": "hNegM",
-                                "TYPE": "IsOdd (-m)"
+                                "CHOSEN_NAME": "a",
+                                "CHOSEN_NAME_1": "ha"
                               },
                               "inputs": {
-                                "PROOF": {
+                                "SOURCE": {
                                   "block": {
-                                    "type": "tactic_apply",
-                                    "inputs": {
-                                      "ARG": {
-                                        "block": {
-                                          "type": "term_odd_neg"
-                                        }
-                                      }
-                                    },
-                                    "next": {
-                                      "block": {
-                                        "type": "tactic_apply",
-                                        "inputs": {
-                                          "ARG": {
-                                            "block": {
-                                              "type": "prop",
-                                              "fields": {
-                                                "PROP_NAME": "hm"
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
+                                    "type": "prop",
+                                    "fields": {
+                                      "PROP_NAME": "hm"
                                     }
                                   }
                                 }
                               },
                               "next": {
                                 "block": {
-                                  "type": "tactic_have",
+                                  "type": "tactic_choose",
+                                  "extraState": {
+                                    "argCount": 1
+                                  },
                                   "fields": {
-                                    "NAME": "hSum",
-                                    "TYPE": "IsEven (n + -m)"
+                                    "CHOSEN_NAME": "b",
+                                    "CHOSEN_NAME_1": "hb"
                                   },
                                   "inputs": {
-                                    "PROOF": {
+                                    "SOURCE": {
                                       "block": {
-                                        "type": "tactic_apply",
-                                        "inputs": {
-                                          "ARG": {
-                                            "block": {
-                                              "type": "term_odd_plus_odd"
-                                            }
-                                          }
-                                        },
-                                        "next": {
-                                          "block": {
-                                            "type": "tactic_apply",
-                                            "inputs": {
-                                              "ARG": {
-                                                "block": {
-                                                  "type": "prop",
-                                                  "fields": {
-                                                    "PROP_NAME": "hn"
-                                                  }
-                                                }
-                                              }
-                                            },
-                                            "next": {
-                                              "block": {
-                                                "type": "tactic_apply",
-                                                "inputs": {
-                                                  "ARG": {
-                                                    "block": {
-                                                      "type": "prop",
-                                                      "fields": {
-                                                        "PROP_NAME": "hNegM"
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
+                                        "type": "prop",
+                                        "fields": {
+                                          "PROP_NAME": "hn"
                                         }
                                       }
                                     }
                                   },
                                   "next": {
                                     "block": {
-                                      "type": "tactic_have",
-                                      "fields": {
-                                        "NAME": "hNegSum",
-                                        "TYPE": "IsEven (-(n + -m))"
-                                      },
+                                      "type": "tactic_unfold",
                                       "inputs": {
-                                        "PROOF": {
+                                        "ARG": {
                                           "block": {
-                                            "type": "tactic_apply",
-                                            "inputs": {
-                                              "ARG": {
-                                                "block": {
-                                                  "type": "term_even_neg"
-                                                }
-                                              }
-                                            },
-                                            "next": {
-                                              "block": {
-                                                "type": "tactic_apply",
-                                                "inputs": {
-                                                  "ARG": {
-                                                    "block": {
-                                                      "type": "prop",
-                                                      "fields": {
-                                                        "PROP_NAME": "hSum"
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
+                                            "type": "prop",
+                                            "fields": {
+                                              "PROP_NAME": "IsEven"
                                             }
                                           }
                                         }
                                       },
                                       "next": {
                                         "block": {
-                                          "type": "tactic_calc",
-                                          "extraState": {
-                                            "bubbleCounts": [
-                                              0
-                                            ]
-                                          },
-                                          "fields": {
-                                            "NAME": "hIdentity",
-                                            "REL_0": "EQ"
-                                          },
+                                          "type": "tactic_use",
                                           "inputs": {
-                                            "LHS": {
+                                            "ARG": {
                                               "block": {
                                                 "type": "prop",
                                                 "fields": {
-                                                  "PROP_NAME": "-(n + -m)"
-                                                }
-                                              }
-                                            },
-                                            "RHS_0": {
-                                              "block": {
-                                                "type": "prop",
-                                                "fields": {
-                                                  "PROP_NAME": "m - n"
+                                                  "PROP_NAME": "a - b"
                                                 }
                                               }
                                             }
                                           },
                                           "next": {
                                             "block": {
-                                              "type": "tactic_rewrite",
+                                              "type": "tactic_calc",
+                                              "extraState": {
+                                                "bubbleCounts": [
+                                                  1
+                                                ]
+                                              },
                                               "fields": {
-                                                "DIRECTION_TYPE": "LEFT"
+                                                "NAME": "hcalc",
+                                                "REL_0": "EQ"
                                               },
                                               "inputs": {
-                                                "REWRITE_SOURCE": {
+                                                "LHS": {
                                                   "block": {
                                                     "type": "prop",
                                                     "fields": {
-                                                      "PROP_NAME": "hIdentity"
+                                                      "PROP_NAME": "2 * (a - b)"
+                                                    }
+                                                  }
+                                                },
+                                                "RHS_0": {
+                                                  "block": {
+                                                    "type": "prop",
+                                                    "fields": {
+                                                      "PROP_NAME": "m - n"
+                                                    }
+                                                  }
+                                                },
+                                                "CONCLUDE_0_0": {
+                                                  "block": {
+                                                    "type": "prop",
+                                                    "fields": {
+                                                      "PROP_NAME": "ha"
+                                                    }
+                                                  }
+                                                },
+                                                "CONCLUDE_0_1": {
+                                                  "block": {
+                                                    "type": "prop",
+                                                    "fields": {
+                                                      "PROP_NAME": "hb"
                                                     }
                                                   }
                                                 }
@@ -213,7 +156,7 @@
                                                       "block": {
                                                         "type": "prop",
                                                         "fields": {
-                                                          "PROP_NAME": "hNegSum"
+                                                          "PROP_NAME": "hcalc"
                                                         }
                                                       }
                                                     }

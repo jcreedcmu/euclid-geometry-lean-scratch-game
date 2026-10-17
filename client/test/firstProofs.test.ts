@@ -50,6 +50,30 @@ describe('integer world saved solutions', () => {
     expect(code).toContain('EuclidArithmetic.OddPlusEven');
   });
 
+  test('EvensSum card generates the selected Lean theorem', () => {
+    const code = workspaceToLean({
+      blocks: { languageVersion: 0, blocks: [{
+        type: 'lemma',
+        fields: {
+          THEOREM_NAME: 'evens_sum_card_check',
+          THEOREM_DECLARATION: '(m n : ℤ) (hm : IsEven m) (hn : IsEven n) : IsEven (m + n)',
+        },
+        inputs: { LEMMA_PROOF: { block: {
+          type: 'tactic_apply',
+          inputs: { ARG: { block: { type: 'term_evens_sum' } } },
+        } } },
+      }] },
+    }).leanCode;
+    expect(code).toContain('geometry_apply EuclidArithmetic.EvensSum');
+  });
+
+  test('neither opening world needs a Rewrite block', () => {
+    for (const { worldId, index } of levels) {
+      const blocks = JSON.stringify(solution(worldId, index));
+      expect(blocks).not.toMatch(/"type":"tactic_rewrite(?:_at)?"/);
+    }
+  });
+
   test('committed browser metadata matches the saved solution statements', () => {
     for (const world of worlds) {
       const metadata = JSON.parse(fs.readFileSync(`client/src/levels/${world.id}/levels.json`, 'utf8'));

@@ -286,13 +286,13 @@ function curriculumPermissions(worldId: string, levelNumber: number): LevelPermi
       ...([
         [3, 'term_even_neg'],
         [4, 'term_odd_neg'],
+        [5, 'term_evens_sum'],
         [6, 'term_odd_plus_even'],
         [7, 'term_odd_plus_odd'],
         [11, 'term_even_mul'],
       ] as const).filter(([firstLevel]) => levelNumber >= firstLevel)
         .map(([, tacticName]) => ({ t: 'allowTactic' as const, tacticName })),
       ...(levelNumber >= 8 ? [{ t: 'allowTactic' as const, tacticName: 'tactic_have' }] : []),
-      ...(levelNumber >= 9 ? [{ t: 'allowTactic' as const, tacticName: 'tactic_rewrite' }] : []),
     ];
   }
   if (worldId === 'CenterInside') {

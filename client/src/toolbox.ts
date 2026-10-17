@@ -63,10 +63,6 @@ const LeanTacticsCategory: CategoryItem = {
     },
     {
       kind: 'block',
-      type: 'tactic_rewrite',
-    },
-    {
-      kind: 'block',
       type: 'tactic_apply',
       id: 'tutorial-toolbox-apply',
     },
@@ -128,10 +124,6 @@ const LeanTacticsCategory: CategoryItem = {
     {
       kind: 'block',
       type: 'tactic_conclude',
-    },
-    {
-      kind: 'block',
-      type: 'tactic_rewrite_at',
     },
     {
       kind: 'block',
@@ -288,6 +280,7 @@ const LeanTheoremsCategory: CategoryItem = {
   contents: [
     { kind: 'block', type: 'term_even_neg' },
     { kind: 'block', type: 'term_odd_neg' },
+    { kind: 'block', type: 'term_evens_sum' },
     { kind: 'block', type: 'term_odd_plus_even' },
     { kind: 'block', type: 'term_odd_plus_odd' },
     { kind: 'block', type: 'term_even_mul' },

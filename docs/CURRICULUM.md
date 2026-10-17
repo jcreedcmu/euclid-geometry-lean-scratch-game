@@ -22,20 +22,20 @@
 1. **Odd plus three** — `∀ n, IsOdd n → IsEven (n + 3)`; the earlier boss is now a warmup.
 2. **An even number's opposite** — build a negated witness; `EvenNeg` becomes a curated theorem card afterward.
 3. **An odd number's opposite** — correct the negated witness by one; `OddNeg` becomes a card afterward.
-4. **Two evens make an even** — introduce two variables and assumptions, then choose two witnesses; no theorem card is added.
+4. **Two evens make an even** — introduce two variables and assumptions, then choose two witnesses; `EvensSum` is selected as a theorem card.
 5. **Odd plus even** — adapt the two-witness proof; `OddPlusEven` is selected for later use.
 6. **Two odds make an even** — handle the two extra ones; `OddPlusOdd` is selected for later use.
 7. **Recover the missing odd** — reason backwards from an even sum and one odd summand.
 8. **A useful intermediate fact** — introduce the `Have` block to name an even sum, then combine `OddPlusOdd` and `OddPlusEven`.
-9. **Odd minus odd** — compose `OddNeg`, `OddPlusOdd`, and `EvenNeg` with `Have`, then introduce `Rewrite` for the final sign identity.
+9. **Odd minus odd** — choose two oddness witnesses and use their difference as an evenness witness.
 10. **Even times anything** — prove the absorbing product rule; `EvenMul` becomes a card afterward.
-11. **An odd square, minus one** — reuse `Have`, `EvenMul`, a ring identity, and `Rewrite`.
+11. **An odd square, minus one** — find a direct witness and verify the expansion with `Calc`.
 12. **Big Boss: Odd times odd** — choose witnesses and build the product witness.
 
 The first world ends with a proof about every even integer. Parity World
 practices negative integers, general rules, and parity of sums and products.
 Finishing a level never automatically adds a theorem card; each card above is
-an explicit curriculum choice.
+an explicit curriculum choice. The opening worlds do not expose a Rewrite block.
 All arithmetic uses integers; induction over natural indices is planned for a later world.
 Every level has a saved Blockly solution checked against the live Lean prelude.
 The geometry worlds follow Parity World.
