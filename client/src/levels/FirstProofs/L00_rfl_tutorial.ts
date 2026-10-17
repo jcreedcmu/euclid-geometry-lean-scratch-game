@@ -6,14 +6,14 @@ export const levelIndex = 0;
 const tutorial: TutorialStep[] = [
   {
     target: '.goals-panel',
-    title: 'Your first goal',
-    content: 'The goal is 6 = 6. A proof explains why this statement is true. Here both sides are identical, so reflexivity, written rfl, is enough.',
+    title: 'Objects, assumptions, and a goal',
+    content: 'n : ℤ is an object: an integer you are given. hn : IsEven n is an assumption: a fact saying n is even. The goal is 2 * n + 1 = 2 * n + 1. Both sides match, so you can prove it without using hn.',
     placement: 'left',
   },
   {
     target: '.blocklyToolbox',
     title: 'Open Proof',
-    content: 'Open the Proof category and drag out rfl. Snap it into the open proof slot inside the theorem block.',
+    content: 'Open the Proof category and drag out rfl. Snap it into the theorem block. Reflexivity proves an equality when both sides are the same.',
     placement: 'right',
     conditions: [{ kind: 'workspaceHasBlock', block: { type: 'tactic_refl' }, location: 'theoremProof' }],
   },

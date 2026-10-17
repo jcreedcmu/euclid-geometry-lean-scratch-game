@@ -1,10 +1,12 @@
 [
   {
-    "name": "Six equals six",
+    "name": "The same expression on both sides",
     "theoremName": "FirstProofs_1",
-    "theoremStatement": ": (6 : ℤ) = 6",
-    "goal": "(6 : ℤ) = 6",
-    "introduction": "The goal says that 6 equals itself. Open Proof and drag the `rfl` block into the theorem. Reflexivity proves an equality whose two sides are the same.",
+    "theoremStatement": "(n : ℤ) (hn : IsEven n) : 2 * n + 1 = 2 * n + 1",
+    "objects": "(n : ℤ)",
+    "assumptions": "(hn : IsEven n)",
+    "goal": "2 * n + 1 = 2 * n + 1",
+    "introduction": "The object n is an integer. The assumption hn says n is even. Your goal is 2 * n + 1 = 2 * n + 1. Both sides are identical, so drag `rfl` into Proof. You do not need to use every assumption.",
     "conclusion": "",
     "index": 1
   },

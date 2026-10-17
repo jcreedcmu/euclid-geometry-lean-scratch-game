@@ -9,7 +9,7 @@
         "y": 61,
         "fields": {
           "THEOREM_NAME": "FirstProofs_1",
-          "THEOREM_DECLARATION": ": (6 : ℤ) = 6"
+          "THEOREM_DECLARATION": "(n : ℤ) (hn : IsEven n) : 2 * n + 1 = 2 * n + 1"
         },
         "inputs": {
           "LEMMA_PROOF": {

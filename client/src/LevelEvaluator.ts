@@ -54,6 +54,10 @@ open EuclidArithmetic
 -- unused-tactic linter would flag every one.
 set_option linter.unusedTactic false
 
+-- Introductory levels can include a named assumption to teach the context
+-- even when the shortest proof does not need it.
+set_option linter.unusedVariables false
+
 -- Some presentation-friendly blocks deliberately try symmetric alternatives
 -- so their inputs may be supplied in either order. Once the first alternative
 -- succeeds, Lean otherwise warns that the fallback was never executed.

@@ -4,7 +4,7 @@
 
 ### Your First Proofs (12 levels)
 
-1. **Six equals six** — use `rfl` to prove `(6 : ℤ) = 6`.
+1. **The same expression on both sides** — given the object `n : ℤ` and assumption `hn : IsEven n`, use `rfl` to prove `2 * n + 1 = 2 * n + 1`.
 2. **Use a named fact** — apply a hypothesis matching the goal.
 3. **Calculate, then apply** — prove `2 * n = 6` from `n = 3` with `calc`.
 4. **Supply a witness** — prove `∃ k : ℤ, 2 * k = 6` with `use 3`.

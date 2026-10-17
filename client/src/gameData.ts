@@ -341,20 +341,21 @@ for (const [path, data] of Object.entries(jsonLevelModules)) {
     levelNumber: levelIdx,
   });
 }
-// CI can build the client without a local Lake build. Keep the opening world
-// available there too; generated Lean metadata takes precedence when present.
-if (!levelsByWorld.FirstProofs?.length) {
-  levelsByWorld.FirstProofs = firstProofsFallback.map(level => ({
+// These authored integer-world cards are edited alongside the Lean source.
+// Overlay them on generated metadata so an older local Lake build cannot
+// shadow the current theorem statement, goal, or lesson text in the browser.
+for (const [worldId, authoredLevels] of [
+  ['FirstProofs', firstProofsFallback],
+  ['ParityPractice', parityPracticeFallback],
+] as const) {
+  const generatedByIndex = new Map(
+    (levelsByWorld[worldId] ?? []).map(level => [level.levelNumber, level]),
+  );
+  levelsByWorld[worldId] = authoredLevels.map(level => ({
+    ...generatedByIndex.get(level.index),
     ...level,
     levelNumber: level.index,
-    permissions: curriculumPermissions('FirstProofs', level.index),
-  }));
-}
-if (!levelsByWorld.ParityPractice?.length) {
-  levelsByWorld.ParityPractice = parityPracticeFallback.map(level => ({
-    ...level,
-    levelNumber: level.index,
-    permissions: curriculumPermissions('ParityPractice', level.index),
+    permissions: curriculumPermissions(worldId, level.index),
   }));
 }
 for (const worldId of Object.keys(levelsByWorld)) {
@@ -439,7 +440,7 @@ const redesignedWorlds: World[] = [
   {
     id: 'FirstProofs',
     name: 'Your First Proofs',
-    description: 'Twelve puzzles, from 6 = 6 to a proof about every even integer.',
+    description: 'Twelve puzzles, from a simple equality to a proof about every even integer.',
     levels: levelsFor('FirstProofs'),
     dependsOn: [],
   },

@@ -4,15 +4,17 @@ import Mathlib.Tactic.Use
 
 open EuclidArithmetic
 
+set_option linter.unusedVariables false
+
 World "FirstProofs"
 Title "Your First Proofs"
 
-Introduction "Twelve puzzles lead from 6 = 6 to a proof about every even integer. Learn to fix a variable, assume a fact, choose a witness, and calculate with it."
+Introduction "Twelve puzzles lead from a simple equality to a proof about every even integer. Learn to fix a variable, assume a fact, choose a witness, and calculate with it."
 
 Level 1
-Title "Six equals six"
-Introduction "The goal says that 6 equals itself. Open Proof and drag the `rfl` block into the theorem. Reflexivity proves an equality whose two sides are the same."
-Statement : (6 : ℤ) = 6 := by
+Title "The same expression on both sides"
+Introduction "The object n is an integer. The assumption hn says n is even. Your goal is 2 * n + 1 = 2 * n + 1. Both sides are identical, so drag `rfl` into Proof. You do not need to use every assumption."
+Statement (n : ℤ) (hn : IsEven n) : 2 * n + 1 = 2 * n + 1 := by
   rfl
 
 Level 2
