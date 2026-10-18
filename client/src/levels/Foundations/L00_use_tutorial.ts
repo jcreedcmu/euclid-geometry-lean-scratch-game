@@ -19,7 +19,7 @@ const tutorial: TutorialStep[] = [
   {
     target: '.goals-panel',
     title: 'Read the Infoview',
-    content: 'The Infoview lists the objects `A`, `B`, and `l`, the assumptions `hAl` and `hBl`, and the goal. The goal asks you to provide a line together with proofs that both points lie on it.',
+    content: 'The Infoview lists the objects `A`, `B`, and `l`, the hypotheses `hAl` and `hBl`, and the goal. The goal asks you to provide a line together with proofs that both points lie on it.',
     placement: 'left',
   },
   {
@@ -87,7 +87,7 @@ const tutorial: TutorialStep[] = [
   {
     target: '.tutorial-hyp-hAl',
     title: 'Supply the first fact',
-    content: 'Drag `hAl` from **Assumptions** into the second input. It proves that `A` lies on `l`.',
+    content: 'Drag `hAl` from **Hypotheses** into the second input. It proves that `A` lies on `l`.',
     placement: 'left',
     conditions: [{
       kind: 'workspaceHasBlock',

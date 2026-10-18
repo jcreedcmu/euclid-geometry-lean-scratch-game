@@ -8,7 +8,7 @@ const tutorial: TutorialStep[] = [
     target: ".tutorial-workspace-anchor",
     spotlightTarget: ".blocklySvg",
     title: "Welcome to Formal Theorem Proving with Blocks!",
-    content: "In this Game, every Level is an Escape Room: you move on when you've solved the Goal. Some will be easier than others. In this Tutorial World, we'll learn the basic language of formal theorem proving. This open workspace is called the Field. You'll drag Tactic Blocks here, fill them with Objects and Assumptions, and then snap the completed blocks into the Main Block to build your proof. Let's get started!",
+    content: "In this Game, every Level is an Escape Room: you move on when you've solved the Goal. Some will be easier than others. In this Tutorial World, we'll learn the basic language of formal theorem proving. This open workspace is called the Field. You'll drag Tactic Blocks here, fill them with Objects and Hypotheses, and then snap the completed blocks into the Main Block to build your proof. Let's get started!",
     placement: "bottom",
     offset: -50,
   },
@@ -21,7 +21,7 @@ const tutorial: TutorialStep[] = [
   {
     target: ".goals-panel",
     title: "Watch the Game Board",
-    content: "The Game Board on the right shows your current Proof State. At the start, it matches the Main Block: the same Objects, Assumptions, and Goal. As the game progresses, you'll add ever more complicated \"Tactic Blocks\" to the Main Block, and the Game Board will update after each move. Think of the analogy to chess: the Main Block records moves, like algebraic notation, `1. e4 e5 2. Nf3 Nf6`; meanwhile, the Game Board shows the actual positions those moves create. You'll soon be getting most of your information from the Game Board.",
+    content: "The Game Board on the right shows your current Proof State. At the start, it matches the Main Block: the same Objects, Hypotheses, and Goal. As the game progresses, you'll add ever more complicated \"Tactic Blocks\" to the Main Block, and the Game Board will update after each move. Think of the analogy to chess: the Main Block records moves, like algebraic notation, `1. e4 e5 2. Nf3 Nf6`; meanwhile, the Game Board shows the actual positions those moves create. You'll soon be getting most of your information from the Game Board.",
     placement: "left",
   },
   {

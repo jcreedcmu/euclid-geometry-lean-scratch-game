@@ -184,7 +184,7 @@ export function Goal({
     .filter(h => codeText(h.type).includes('→'))
     .flatMap(h => h.names);
 
-  // Split into objects vs assumptions if we have goalInfo for this goal
+  // Split into objects vs hypotheses if we have goalInfo for this goal
   const hasKindData = !!goalInfo && goalInfo.hyps.size > 0;
   const objectHyps = hasKindData ? hyps.filter(h => isAssumption(h, goalInfo) !== true) : hyps;
   const assumptionHyps = hasKindData ? hyps.filter(h => isAssumption(h, goalInfo) === true) : [];
@@ -196,7 +196,7 @@ export function Goal({
       {hasKindData ? (
         <>
           {renderHypGroup('Objects', objectHyps, interactionProps, goalInfo, functionNames)}
-          {renderHypGroup('Assumptions', assumptionHyps, interactionProps, goalInfo, functionNames)}
+          {renderHypGroup('Hypotheses', assumptionHyps, interactionProps, goalInfo, functionNames)}
         </>
       ) : (
         hyps.length > 0 && (

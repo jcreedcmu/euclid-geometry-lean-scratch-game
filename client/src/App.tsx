@@ -102,7 +102,7 @@ function App() {
   // subexpression view in place of the goal text; undefined ⇒ normal text.
   const [pillConvTargets, setPillConvTargets] = useState<Map<string, string[]> | undefined>(undefined);
   // Per-goal info (hypothesis kinds + affordances) for the queried pill goal,
-  // fetched alongside it so pill/conv goals split hyps into OBJECTS/ASSUMPTIONS
+  // fetched alongside it so pill/conv goals split hyps into OBJECTS/HYPOTHESES
   // just like leaf goals. Leaf goals read from `evaluation.goalInfoMap` instead.
   const [pillGoalInfo, setPillGoalInfo] = useState<GoalInfo | undefined>(undefined);
   const [pillGeometry, setPillGeometry] = useState<GeometryState | undefined>(undefined);
@@ -566,7 +566,7 @@ function App() {
         const goals = await ev.goalsAtContributionPosition(pos);
         if (markerSeqRef.current !== seq) return;
         const g = goals?.goals?.[0];
-        // Fetch hyp kinds/affordances (for the OBJECTS/ASSUMPTIONS split) and,
+        // Fetch hyp kinds/affordances (for the OBJECTS/HYPOTHESES split) and,
         // only when the pill is on a conv block, the conv drag targets — in
         // parallel. Ordinary pills skip the (heavy) getConvTargets RPC entirely,
         // which keeps switching between pills fast.
