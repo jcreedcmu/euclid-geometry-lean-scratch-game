@@ -415,6 +415,9 @@ function App() {
     if (!world) return;
     const initialState = makeLevelState(world.levels[levelIndex]);
     blocklyRef.current?.loadWorkspace(initialState);
+    blocklyRef.current?.setTheoremDisplays(new Map([
+      [world.levels[levelIndex].theoremName, formatDisplay(world.levels[levelIndex]) ?? null],
+    ]));
     tutorial.resetWorkspace(initialState);
     setLevelStates(prev => {
       const worldStates = [...prev[worldId]];
@@ -441,6 +444,9 @@ function App() {
     if (!solution) return;
     const solutionState = graftSolutionBody(level, solution);
     blocklyRef.current?.loadWorkspace(solutionState);
+    blocklyRef.current?.setTheoremDisplays(new Map([
+      [level.theoremName, formatDisplay(level) ?? null],
+    ]));
     tutorial.resetWorkspace(solutionState);
     setLevelStates(prev => {
       const worldStates = [...prev[worldId]];
@@ -717,7 +723,7 @@ function App() {
 
   const tutorial = useLevelTutorial(nav, proofComplete);
 
-  // Push the hand-authored decomposition onto the lemma block whenever
+  // Push the short claim onto the lemma block whenever
   // the current level changes. Clearing with null on transition ensures
   // an old level's display doesn't leak when the new level has none.
   useEffect(() => {

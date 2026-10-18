@@ -57,12 +57,10 @@ export type LevelDefinition = {
    *  Does NOT include the theorem keyword, name, or `:= by`.
    *  Example: "{ε : ℝ} (hε : 0 < ε) : ∃ (N : ℕ), 1 / ε < N" */
   theoremStatement: string;
-  /** Label shown on the lemma block. If absent, defaults to
-   *  "theorem <theoremName>".
-   *  Example: "Example", or "theorem ArchProp". */
+  /** Label shown on the lemma block. If absent, defaults to "Theorem:". */
   theoremBlockLabel?: string;
-  /** Optional display-only replacement for the formal theorem signature.
-   *  An empty string hides the signature while preserving it for codegen. */
+  /** Optional short claim shown beside the theorem label. An empty string
+   *  hides the claim while preserving the formal statement for codegen. */
   theoremDisplay?: string;
   /** Non-Prop binders for structured display. Example: "{ε : ℝ}" */
   objects?: string;
@@ -130,7 +128,7 @@ export function makeLevelState(level: LevelDefinition): BlocklyState {
         id: `lemma-${level.theoremName}`,
         x: 61, y: 61,
         fields: {
-          THEOREM_BLOCK_LABEL: level.theoremBlockLabel ?? `theorem ${level.theoremName}`,
+          THEOREM_BLOCK_LABEL: level.theoremBlockLabel ?? 'Theorem:',
           THEOREM_NAME: level.theoremName,
           THEOREM_DECLARATION: level.theoremStatement,
         },
@@ -139,26 +137,11 @@ export function makeLevelState(level: LevelDefinition): BlocklyState {
   };
 }
 
-/** Render the decomposed-signature sections with the label on its own
- * line and the content indented below it:
- *
- *     Objects:
- *       (x : ℝ)
- *     Assumptions:
- *       (h : x = x)
- *     Goal:
- *       x^2 - 1 = …
- *
- * Returns undefined if the level supplied none of the three sections.
- */
+/** Keep the pink theorem card brief; the infoview shows the full context. */
 export function formatDisplay(level: LevelDefinition): string | undefined {
   if (level.theoremDisplay !== undefined) return level.theoremDisplay;
-  if (!level.objects && !level.assumptions && !level.goal) return undefined;
-  const lines: string[] = [];
-  if (level.objects)     lines.push('Objects:',     `  ${studentFacingGeometryText(level.objects)}`);
-  if (level.assumptions) lines.push('Assumptions:', `  ${studentFacingGeometryText(level.assumptions)}`);
-  if (level.goal)        lines.push('Goal:',        `  ${studentFacingGeometryText(level.goal)}`);
-  return lines.join('\n');
+  const claim = studentFacingGeometryText(level.goal ?? level.name).trim();
+  return /[.!?]$/.test(claim) ? claim : `${claim}.`;
 }
 
 // ── Load levels from JSON emitted by MakeGame ─────────────────────

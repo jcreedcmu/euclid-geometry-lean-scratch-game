@@ -56,9 +56,8 @@ function defineBlocksWithoutMarkers(defs: Array<Record<string, unknown>>): void 
  *
  * The *serialized* value is the raw Lean declaration consumed by
  * `workspaceToLean` for codegen. The *displayed* text can be replaced
- * at runtime via `setDisplayOverride` — levels use this to swap in a
- * hand-authored decomposed view (`Objects: … / Assumptions: … / Goal:
- * …`) without touching the serialized value. When the displayed text
+ * at runtime via `setDisplayOverride` — levels use this to show a short
+ * claim without touching the serialized value. When the displayed text
  * contains `\n`, it's rendered as multiple lines via `<tspan>` elements
  * (SVG `<text>` itself ignores newlines).
  */
@@ -224,7 +223,7 @@ blockly.fieldRegistry.register('field_geometry_name', FieldGeometryName);
 blockly.Extensions.register('lemma_init', function(this: blockly.Block) {
   (this as blockly.BlockSvg).addClass('lemma-block');
   // THEOREM_NAME is used by codegen but not displayed; the user-visible
-  // label is THEOREM_BLOCK_LABEL (e.g. "theorem foo" or "Example").
+  // label is THEOREM_BLOCK_LABEL (normally "Theorem:").
   this.getField('THEOREM_NAME')?.setVisible(false);
 });
 
@@ -1009,20 +1008,17 @@ function defineLemma() {
     {
       'type': 'lemma',
       'extensions': ['lemma_init'],
-      'message0': '%1 %2 %3   %4 %5 Proof: %6 %7 %8',
+      'message0': '%1 %2 %3 %4 Proof: %5 %6 %7',
       'args0': [
         {
           'type': 'field_label_serializable',
           'name': 'THEOREM_BLOCK_LABEL',
-          'text': 'theorem',
+          'text': 'Theorem:',
         },
         {
           'type': 'field_label_serializable',
           'name': 'THEOREM_NAME',
           'text': 'theorem_name',
-        },
-        {
-          'type': 'input_dummy',
         },
         {
           'type': 'field_theorem_statement',
