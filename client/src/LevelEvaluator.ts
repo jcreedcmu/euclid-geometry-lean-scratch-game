@@ -39,6 +39,8 @@ const TAG = 'LevelEvaluator';
 const DEFAULT_URI = 'file:///blockly/Blockly.lean';
 const CALC_FAILURE_PREFIX = "I couldn't prove that ";
 const CALC_FAILURE_SUFFIX = ' from the information you gave me.';
+const RFL_FAILURE_PREFIX = "The two terms on the two sides of ";
+const RFL_FAILURE_SUFFIX = ' don\'t look identical to me.';
 
 // In-memory prelude prepended to the player's contribution. The stable
 // bits — `import Mathlib`, the per-goal info RPC, etc. — live in the
@@ -75,6 +77,14 @@ elab "calc_failure" : tactic => do
   let target ← (← Lean.Elab.Tactic.getMainGoal).getType
   let goalText ← Lean.Meta.ppExpr target
   throwError m!"${CALC_FAILURE_PREFIX}{goalText}${CALC_FAILURE_SUFFIX}"
+
+elab "rfl_failure" : tactic => do
+  let target ← (← Lean.Elab.Tactic.getMainGoal).getType
+  let goalText ← Lean.Meta.ppExpr target
+  throwError m!"${RFL_FAILURE_PREFIX}{goalText}${RFL_FAILURE_SUFFIX}"
+
+macro "friendly_rfl" : tactic =>
+  \`(tactic| first | rfl | rfl_failure)
 
 macro "conclude" "[" t:term,* "]" : tactic => do
   \`(tactic| first
@@ -375,6 +385,9 @@ export class LevelEvaluator {
       const calcFailureStart = message.indexOf(CALC_FAILURE_PREFIX);
       const calcFailureEnd = message.indexOf(CALC_FAILURE_SUFFIX, calcFailureStart);
       const isCalcFailure = calcFailureStart >= 0 && calcFailureEnd >= 0;
+      const rflFailureStart = message.indexOf(RFL_FAILURE_PREFIX);
+      const rflFailureEnd = message.indexOf(RFL_FAILURE_SUFFIX, rflFailureStart);
+      const isRflFailure = rflFailureStart >= 0 && rflFailureEnd >= 0;
       if (isCalcFailure) {
         const line = diag.range.start.line - this.preludeLineCount;
         failedCalcLines.push(line);
@@ -386,6 +399,8 @@ export class LevelEvaluator {
         severity: diag.severity,
         message: isCalcFailure
           ? message.slice(calcFailureStart, calcFailureEnd + CALC_FAILURE_SUFFIX.length)
+          : isRflFailure
+          ? message.slice(rflFailureStart, rflFailureEnd + RFL_FAILURE_SUFFIX.length)
           : studentFacingGeometryText(message),
       });
 

@@ -526,7 +526,7 @@ function blockToChunks(
     }
 
     case 'tactic_refl': {
-      chunks = [...indentChunk, chunk(`rfl\n`, blockId)];
+      chunks = [...indentChunk, chunk(`friendly_rfl\n`, blockId)];
       break;
     }
 
