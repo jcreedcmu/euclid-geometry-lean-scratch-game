@@ -580,6 +580,10 @@ function blockToChunks(
     case 'tactic_obtain': {
       const tacticName = tp === 'tactic_apply' ? 'geometry_apply' : tp.replace('tactic_', '');
       const argChunks = blockToChunks(inputBlock(inputs['ARG']), '');
+      if (tp === 'tactic_apply' && argChunks.map(c => c.text).join('').trim() === '') {
+        chunks = [...indentChunk, chunk(`apply_missing_fact\n`, blockId)];
+        break;
+      }
       chunks = [
         ...indentChunk,
         chunk(`${tacticName} `, blockId),

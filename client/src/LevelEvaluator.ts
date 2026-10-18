@@ -41,6 +41,7 @@ const CALC_FAILURE_PREFIX = "I couldn't prove that ";
 const CALC_FAILURE_SUFFIX = ' from the information you gave me.';
 const RFL_FAILURE_PREFIX = "The two terms on the two sides of ";
 const RFL_FAILURE_SUFFIX = ' don\'t look identical to me.';
+const APPLY_MISSING_FACT_MESSAGE = 'Put a named fact in the apply block.';
 
 // In-memory prelude prepended to the player's contribution. The stable
 // bits — `import Mathlib`, the per-goal info RPC, etc. — live in the
@@ -82,6 +83,9 @@ elab "rfl_failure" : tactic => do
   let target ← (← Lean.Elab.Tactic.getMainGoal).getType
   let goalText ← Lean.Meta.ppExpr target
   throwError m!"${RFL_FAILURE_PREFIX}{goalText}${RFL_FAILURE_SUFFIX}"
+
+elab "apply_missing_fact" : tactic => do
+  throwError "${APPLY_MISSING_FACT_MESSAGE}"
 
 macro "friendly_rfl" : tactic =>
   \`(tactic| first | rfl | rfl_failure)
@@ -385,6 +389,7 @@ export class LevelEvaluator {
       const rflFailureStart = message.indexOf(RFL_FAILURE_PREFIX);
       const rflFailureEnd = message.indexOf(RFL_FAILURE_SUFFIX, rflFailureStart);
       const isRflFailure = rflFailureStart >= 0 && rflFailureEnd >= 0;
+      const isMissingApplyFact = message.includes(APPLY_MISSING_FACT_MESSAGE);
       if (isCalcFailure) {
         const line = diag.range.start.line - this.preludeLineCount;
         const declaration = calcDeclarations.find(d => d.start <= line && line <= d.end);
@@ -397,6 +402,8 @@ export class LevelEvaluator {
           ? message.slice(calcFailureStart, calcFailureEnd + CALC_FAILURE_SUFFIX.length)
           : isRflFailure
           ? message.slice(rflFailureStart, rflFailureEnd + RFL_FAILURE_SUFFIX.length)
+          : isMissingApplyFact
+          ? APPLY_MISSING_FACT_MESSAGE
           : studentFacingGeometryText(message),
       });
 
