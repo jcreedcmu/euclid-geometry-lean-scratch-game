@@ -58,7 +58,7 @@ Statement : ∀ n : ℤ, 2 * n = 2 * n := by
   rfl
 
 Level 7
-Title "Unpack an existence hypothesis"
+Title "Existential instantiation: When a hypothesis starts with an existential quantifier, `choose` a witness"
 Introduction "The hypothesis h says that some integer l satisfies 2 * l = n. Use `choose` on h to name that witness l and its equation hl. Supply l + 1 with `use`. In `calc`, show 2 * (l + 1) = 2 * l + 2, then n + 2 using hl. Apply the resulting fact."
 Statement (n : ℤ) (h : ∃ l : ℤ, 2 * l = n) : ∃ k : ℤ, 2 * k = n + 2 := by
   choose l hl using h
@@ -77,7 +77,7 @@ Statement (f : ℤ → ℤ) (hf : ∀ x : ℤ, f x = x ^ 2) : f 3 = 3 ^ 2 := by
   apply hf
 
 Level 9
-Title "Build an oddness witness"
+Title "New definition: `IsOdd`"
 Introduction "We define `IsOdd m` to mean ∃ k : ℤ, 2 * k + 1 = m. Here n and l are integers, and hl says 2 * l = n. To prove that n - 3 is odd, find a witness two less than l. Unfold IsOdd, use l - 2, then use `calc` with hl to establish 2 * (l - 2) + 1 = n - 3. Apply the named calculation."
 Statement (n l : ℤ) (hl : 2 * l = n) : IsOdd (n - 3) := by
   unfold IsOdd
@@ -87,7 +87,7 @@ Statement (n l : ℤ) (hl : 2 * l = n) : IsOdd (n - 3) := by
   apply hcalc
 
 Level 10
-Title "Checkpoint: Even minus one is odd"
+Title "Taking action `at` a hypothesis (such as `unfolding` a definition)"
 Introduction "You are given an integer n and hn : IsEven n. Put `unfold IsEven` inside the new `At` block and set its hypothesis to hn. This reveals hn : ∃ k : ℤ, 2 * k = n. Use `choose` to name k and hk, unfold IsOdd in the goal, and supply k - 1. Use `calc` with hk to establish 2 * (k - 1) + 1 = n - 1, then apply the named calculation."
 Statement (n : ℤ) (hn : IsEven n) : IsOdd (n - 1) := by
   unfold IsEven at hn
@@ -101,7 +101,7 @@ Statement (n : ℤ) (hn : IsEven n) : IsOdd (n - 1) := by
 Conclusion "Subtracting one from an evenness witness for n gives an oddness witness for n - 1. The next two challenges add `assume` and `fix`."
 
 Level 11
-Title "Assume an even number"
+Title "Implication introduction: If the goal is P→Q, then `assume` P (and give a name to this hypothesis), and the goal will become Q"
 Introduction "You are given an integer n. To prove IsEven n → IsOdd (n - 1), drag the new `assume` hint from the goal and name the assumption h. Then choose its evenness witness and build an oddness witness for n - 1."
 Statement (n : ℤ) : IsEven n → IsOdd (n - 1) := by
   intro h

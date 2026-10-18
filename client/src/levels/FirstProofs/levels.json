@@ -66,10 +66,10 @@
     "index": 6
   },
   {
-    "name": "Unpack an existence hypothesis",
+    "name": "Existential instantiation: When a hypothesis starts with an existential quantifier, `choose` a witness",
     "theoremName": "FirstProofs_7",
     "theoremStatement": "(n : ℤ) (h : ∃ l : ℤ, 2 * l = n) : ∃ k : ℤ, 2 * k = n + 2",
-    "theoremDisplay": "If n is even, then n+2 is even.",
+    "theoremDisplay": "If n is even, then n + 2 is even.",
     "objects": "(n : ℤ)",
     "assumptions": "(h : ∃ l : ℤ, 2 * l = n)",
     "goal": "∃ k : ℤ, 2 * k = n + 2",
@@ -90,10 +90,10 @@
     "index": 8
   },
   {
-    "name": "Build an oddness witness",
+    "name": "New definition: `IsOdd`",
     "theoremName": "FirstProofs_9",
     "theoremStatement": "(n l : ℤ) (hl : 2 * l = n) : IsOdd (n - 3)",
-    "theoremDisplay": "If n is twice an integer, then n−3 is odd.",
+    "theoremDisplay": "If n is twice an integer, then n − 3 is odd.",
     "objects": "(n l : ℤ)",
     "assumptions": "(hl : 2 * l = n)",
     "goal": "IsOdd (n - 3)",
@@ -102,7 +102,7 @@
     "index": 9
   },
   {
-    "name": "Checkpoint: Even minus one is odd",
+    "name": "Taking action `at` a hypothesis (such as `unfolding` a definition)",
     "theoremName": "FirstProofs_10",
     "theoremStatement": "(n : ℤ) (hn : IsEven n) : IsOdd (n - 1)",
     "theoremDisplay": "One less than an even integer is odd.",
@@ -114,7 +114,7 @@
     "index": 10
   },
   {
-    "name": "Assume an even number",
+    "name": "Implication introduction: If the goal is P→Q, then `assume` P (and give a name to this hypothesis), and the goal will become Q",
     "theoremName": "FirstProofs_11",
     "theoremStatement": "(n : ℤ) : IsEven n → IsOdd (n - 1)",
     "theoremDisplay": "If n is even, then n−1 is odd.",
