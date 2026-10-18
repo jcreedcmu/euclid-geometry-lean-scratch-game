@@ -411,8 +411,10 @@ export class LevelEvaluator {
       const applyFailureEnd = message.indexOf(APPLY_FAILURE_END, applyFailureStart);
       const isApplyFailure = applyFailureStart >= 0 && applyFailureEnd >= 0;
       const unknownIdentifier = message.match(/Unknown identifier\s+[`'‘]([^`'’]+)[`'’]/i)?.[1];
+      const line = diag.range.start.line - this.preludeLineCount;
+      const isCalcLine = calcDeclarations.some(d => d.start < line && line <= d.end);
+      const isCalcSyntaxError = isCalcLine && /unexpected token/i.test(message);
       if (isCalcFailure) {
-        const line = diag.range.start.line - this.preludeLineCount;
         const declaration = calcDeclarations.find(d => d.start <= line && line <= d.end);
         if (declaration) failedCalcNames.add(declaration.name);
       }
@@ -429,6 +431,8 @@ export class LevelEvaluator {
           ? message.slice(applyFailureStart + APPLY_FAILURE_START.length, applyFailureEnd)
           : unknownIdentifier
           ? `I don't know what \`${unknownIdentifier}\` means here.`
+          : isCalcSyntaxError
+          ? "I don't understand this calc line yet. Check what you've entered."
           : studentFacingGeometryText(message),
       });
 
