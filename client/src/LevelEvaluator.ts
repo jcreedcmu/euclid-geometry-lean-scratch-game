@@ -42,6 +42,8 @@ const CALC_FAILURE_SUFFIX = ' from the information you gave me.';
 const RFL_FAILURE_PREFIX = "The two terms on the two sides of ";
 const RFL_FAILURE_SUFFIX = ' don\'t look identical to me.';
 const APPLY_MISSING_FACT_MESSAGE = 'Put a named fact in the apply block.';
+const APPLY_FAILURE_START = '__BLOCKLY_APPLY_FAILURE_START__';
+const APPLY_FAILURE_END = '__BLOCKLY_APPLY_FAILURE_END__';
 
 // In-memory prelude prepended to the player's contribution. The stable
 // bits — `import Mathlib`, the per-goal info RPC, etc. — live in the
@@ -52,6 +54,7 @@ export const DEFAULT_PRELUDE = `import MathlibDemo.Preamble
 
 open EuclidGeometry
 open EuclidArithmetic
+open Lean Meta Elab Tactic
 
 -- Generated proofs include no-op skip anchors (gap markers); without this the
 -- unused-tactic linter would flag every one.
@@ -86,6 +89,20 @@ elab "rfl_failure" : tactic => do
 
 elab "apply_missing_fact" : tactic => do
   throwError "${APPLY_MISSING_FACT_MESSAGE}"
+
+elab "apply_failure " t:term : tactic => do
+  let target ← (← Lean.Elab.Tactic.getMainGoal).getType
+  let goalText ← Lean.Meta.ppExpr target
+  let factType? ← observing? <| withoutModifyingStateWithInfoAndMessages <| withMainContext do
+    let proof ← Term.withoutErrToSorry <| elabTerm t none
+    Term.synthesizeSyntheticMVarsNoPostponing
+    let factType ← inferType (← instantiateMVars proof)
+    return (← ppExpr factType).pretty
+  let factText := factType?.getD (t.raw.reprint.getD "that fact")
+  throwError m!"${APPLY_FAILURE_START}I wasn't able to apply {factText} to the goal {goalText}.${APPLY_FAILURE_END}"
+
+macro "friendly_apply " t:term : tactic =>
+  \`(tactic| first | geometry_apply $t | apply_failure $t)
 
 macro "friendly_rfl" : tactic =>
   \`(tactic| first | rfl | rfl_failure)
@@ -390,6 +407,9 @@ export class LevelEvaluator {
       const rflFailureEnd = message.indexOf(RFL_FAILURE_SUFFIX, rflFailureStart);
       const isRflFailure = rflFailureStart >= 0 && rflFailureEnd >= 0;
       const isMissingApplyFact = message.includes(APPLY_MISSING_FACT_MESSAGE);
+      const applyFailureStart = message.indexOf(APPLY_FAILURE_START);
+      const applyFailureEnd = message.indexOf(APPLY_FAILURE_END, applyFailureStart);
+      const isApplyFailure = applyFailureStart >= 0 && applyFailureEnd >= 0;
       if (isCalcFailure) {
         const line = diag.range.start.line - this.preludeLineCount;
         const declaration = calcDeclarations.find(d => d.start <= line && line <= d.end);
@@ -404,6 +424,8 @@ export class LevelEvaluator {
           ? message.slice(rflFailureStart, rflFailureEnd + RFL_FAILURE_SUFFIX.length)
           : isMissingApplyFact
           ? APPLY_MISSING_FACT_MESSAGE
+          : isApplyFailure
+          ? message.slice(applyFailureStart + APPLY_FAILURE_START.length, applyFailureEnd)
           : studentFacingGeometryText(message),
       });
 
