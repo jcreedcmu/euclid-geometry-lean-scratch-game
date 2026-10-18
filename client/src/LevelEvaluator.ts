@@ -41,6 +41,8 @@ const CALC_FAILURE_PREFIX = "I couldn't prove that ";
 const CALC_FAILURE_SUFFIX = ' from the information you gave me.';
 const RFL_FAILURE_PREFIX = "The two terms on the two sides of ";
 const RFL_FAILURE_SUFFIX = ' don\'t look identical to me.';
+const RFL_NON_EQUALITY_START = '__BLOCKLY_RFL_NON_EQUALITY_START__';
+const RFL_NON_EQUALITY_END = '__BLOCKLY_RFL_NON_EQUALITY_END__';
 const APPLY_MISSING_FACT_MESSAGE = 'Put a named fact in the apply block.';
 const APPLY_FAILURE_START = '__BLOCKLY_APPLY_FAILURE_START__';
 const APPLY_FAILURE_END = '__BLOCKLY_APPLY_FAILURE_END__';
@@ -84,8 +86,11 @@ elab "calc_failure" : tactic => do
 
 elab "rfl_failure" : tactic => do
   let target ← (← Lean.Elab.Tactic.getMainGoal).getType
-  let goalText ← Lean.Meta.ppExpr target
-  throwError m!"${RFL_FAILURE_PREFIX}{goalText}${RFL_FAILURE_SUFFIX}"
+  if target.isAppOf \`\`Eq then
+    let goalText ← Lean.Meta.ppExpr target
+    throwError m!"${RFL_FAILURE_PREFIX}{goalText}${RFL_FAILURE_SUFFIX}"
+  else
+    throwError m!"${RFL_NON_EQUALITY_START}Reflexivity failed; the goal is not an equality.${RFL_NON_EQUALITY_END}"
 
 elab "apply_missing_fact" : tactic => do
   throwError "${APPLY_MISSING_FACT_MESSAGE}"
@@ -406,6 +411,9 @@ export class LevelEvaluator {
       const rflFailureStart = message.indexOf(RFL_FAILURE_PREFIX);
       const rflFailureEnd = message.indexOf(RFL_FAILURE_SUFFIX, rflFailureStart);
       const isRflFailure = rflFailureStart >= 0 && rflFailureEnd >= 0;
+      const rflNonEqualityStart = message.indexOf(RFL_NON_EQUALITY_START);
+      const rflNonEqualityEnd = message.indexOf(RFL_NON_EQUALITY_END, rflNonEqualityStart);
+      const isRflNonEquality = rflNonEqualityStart >= 0 && rflNonEqualityEnd >= 0;
       const isMissingApplyFact = message.includes(APPLY_MISSING_FACT_MESSAGE);
       const applyFailureStart = message.indexOf(APPLY_FAILURE_START);
       const applyFailureEnd = message.indexOf(APPLY_FAILURE_END, applyFailureStart);
@@ -425,6 +433,8 @@ export class LevelEvaluator {
           ? message.slice(calcFailureStart, calcFailureEnd + CALC_FAILURE_SUFFIX.length)
           : isRflFailure
           ? message.slice(rflFailureStart, rflFailureEnd + RFL_FAILURE_SUFFIX.length)
+          : isRflNonEquality
+          ? message.slice(rflNonEqualityStart + RFL_NON_EQUALITY_START.length, rflNonEqualityEnd)
           : isMissingApplyFact
           ? APPLY_MISSING_FACT_MESSAGE
           : isApplyFailure
