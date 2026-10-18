@@ -29,7 +29,7 @@ type CategoryItem = {
 
 const LeanTacticsCategory: CategoryItem = {
   kind: 'category',
-  name: 'Proof',
+  name: 'Tactics',
   cssconfig: {
     row: 'blocklyToolboxCategory tutorial-tactics-category-row',
     label: 'blocklyToolboxCategoryLabel tutorial-tactics-category-label',

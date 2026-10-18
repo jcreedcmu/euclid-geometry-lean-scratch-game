@@ -31,7 +31,7 @@ const tutorial: TutorialStep[] = [
   {
     target: '.tutorial-tactics-category-label',
     title: 'Open the toolbox',
-    content: 'Click **Proof** to open the toolbox. The tutorial will wait here until it is open.',
+    content: 'Click **Tactics** to open the toolbox. The tutorial will wait here until it is open.',
     placement: 'right',
     conditions: [{
       kind: 'elementExists',

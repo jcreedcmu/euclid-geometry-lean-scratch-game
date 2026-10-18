@@ -12,8 +12,8 @@ const tutorial: TutorialStep[] = [
   },
   {
     target: '.blocklyToolbox',
-    title: 'Open Proof',
-    content: 'Open the Proof category and drag out rfl. Snap it into the theorem block. Reflexivity proves an equality when both sides are the same.',
+    title: 'Open Tactics',
+    content: 'Open the Tactics category and drag out rfl. Snap it into the theorem block. Reflexivity proves an equality when both sides are the same.',
     placement: 'right',
     conditions: [{ kind: 'workspaceHasBlock', block: { type: 'tactic_refl' }, location: 'theoremProof' }],
   },
