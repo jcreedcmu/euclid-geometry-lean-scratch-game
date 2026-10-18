@@ -218,6 +218,16 @@
   border-radius: 2px;
 }
 
+.draggable-definition {
+  color: #001080;
+  font-weight: bold;
+  user-select: none;
+}
+
+.draggable-definition:hover {
+  background-color: rgba(0, 122, 204, 0.1);
+}
+
 /* Subexpression-hierarchy proof-of-concept */
 /* Renders the goal as plain inline text; the subexpression hierarchy is latent
    in nested spans (no borders), so by default it reads like the normal goal. */

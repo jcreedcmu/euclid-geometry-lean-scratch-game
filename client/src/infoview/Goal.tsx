@@ -230,7 +230,7 @@ export function Goal({
           ) : (
             <>
               <span className="goal-type">
-                <InteractiveCode fmt={goal.type} onSubexprClick={interactionProps.onSubexprClick} functionNames={functionNames} />
+                <InteractiveCode fmt={goal.type} onSubexprClick={interactionProps.onSubexprClick} onDefinitionDragStart={interactionProps.onHypDragStart} functionNames={functionNames} />
               </span>
               {interactionProps.onGoalDragStart && targetAffordances.map((a) => {
                 if (a.kind !== 'use' && a.kind !== 'intro' && a.kind !== 'fix' && a.kind !== 'assume') return null;

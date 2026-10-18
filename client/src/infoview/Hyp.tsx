@@ -85,13 +85,13 @@ export function Hyp({ hyp, displayType, affordances, allowedAffordances, onHypNa
       <span className="hyp-cell hyp-colon">:</span>
       <span className="hyp-cell hyp-type-cell">
         <span className="hyp-type">
-          {displayType ?? <InteractiveCode fmt={hyp.type} onSubexprClick={onSubexprClick} functionNames={functionNames} />}
+          {displayType ?? <InteractiveCode fmt={hyp.type} onSubexprClick={onSubexprClick} onDefinitionDragStart={onHypDragStart} functionNames={functionNames} />}
         </span>
         {hyp.val && (
           <>
             <span className="hyp-assign"> := </span>
             <span className="hyp-val">
-              <InteractiveCode fmt={hyp.val} onSubexprClick={onSubexprClick} functionNames={functionNames} />
+              <InteractiveCode fmt={hyp.val} onSubexprClick={onSubexprClick} onDefinitionDragStart={onHypDragStart} functionNames={functionNames} />
             </span>
           </>
         )}
