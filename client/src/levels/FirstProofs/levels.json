@@ -66,26 +66,26 @@
     "index": 6
   },
   {
-    "name": "Universal instantiation: for a universal quantifier in a hypothesis, `specialize` to a particular term",
-    "theoremName": "FirstProofs_7",
-    "theoremStatement": "(f : ℤ → ℤ) (hf : ∀ x : ℤ, f x = x ^ 2) : f 3 = 3 ^ 2",
-    "theoremDisplay": "If f squares every integer, then f squares 3.",
-    "objects": "(f : ℤ → ℤ)",
-    "assumptions": "(hf : ∀ x : ℤ, f x = x ^ 2)",
-    "goal": "f 3 = 3 ^ 2",
-    "introduction": "The function f is unknown, but hf tells you that f x = x² for every integer x. Put hf and 3 into the two `specialize` inputs, then apply the resulting fact to prove f 3 = 3².",
-    "conclusion": "",
-    "index": 7
-  },
-  {
     "name": "Unpack an existence hypothesis",
-    "theoremName": "FirstProofs_8",
+    "theoremName": "FirstProofs_7",
     "theoremStatement": "(n : ℤ) (h : ∃ l : ℤ, 2 * l = n) : ∃ k : ℤ, 2 * k = n + 2",
     "theoremDisplay": "If n is even, then n+2 is even.",
     "objects": "(n : ℤ)",
     "assumptions": "(h : ∃ l : ℤ, 2 * l = n)",
     "goal": "∃ k : ℤ, 2 * k = n + 2",
     "introduction": "The hypothesis h says that some integer l satisfies 2 * l = n. Use `choose` on h to name that witness l and its equation hl. Supply l + 1 with `use`. In `calc`, show 2 * (l + 1) = 2 * l + 2, then n + 2 using hl. Apply the resulting fact.",
+    "conclusion": "",
+    "index": 7
+  },
+  {
+    "name": "Universal instantiation: for a universal quantifier in a hypothesis, `specialize` to a particular term",
+    "theoremName": "FirstProofs_8",
+    "theoremStatement": "(f : ℤ → ℤ) (hf : ∀ x : ℤ, f x = x ^ 2) : f 3 = 3 ^ 2",
+    "theoremDisplay": "If f squares every integer, then f squares 3.",
+    "objects": "(f : ℤ → ℤ)",
+    "assumptions": "(hf : ∀ x : ℤ, f x = x ^ 2)",
+    "goal": "f 3 = 3 ^ 2",
+    "introduction": "The function f is unknown, but hf tells you that f x = x² for every integer x. Put hf and 3 into the two `specialize` inputs, then apply the resulting fact to prove f 3 = 3².",
     "conclusion": "",
     "index": 8
   },

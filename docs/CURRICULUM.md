@@ -10,8 +10,8 @@
 4. **Existential generalization: For an existential quantifier in the goal, say which witness to `use`** — prove `∃ k : ℤ, 2 * k = 6` with `use 3`.
 5. **Unfold a definition** — unfold `IsEven`, then provide witness `3`.
 6. **Universal generalization: For a universal quantifier in the goal, `fix` (and name) an arbitrary  term** — use `fix n` to prove `∀ n : ℤ, 2 * n = 2 * n`.
-7. **Universal instantiation: for a universal quantifier in a hypothesis, `specialize` to a particular term** — use a rule about every integer at `3`.
-8. **Unpack an existence hypothesis** — use `choose` and adapt a witness for `n + 2`.
+7. **Unpack an existence hypothesis** — use `choose` and adapt a witness for `n + 2`.
+8. **Universal instantiation: for a universal quantifier in a hypothesis, `specialize` to a particular term** — use a rule about every integer at `3`.
 9. **Build an oddness witness** — from `2 * l = n`, prove `IsOdd (n - 3)` with witness `l - 2`.
 10. **Even minus one is odd** — from `hn : IsEven n`, unfold at `hn`, choose its witness, and prove `IsOdd (n - 1)`.
 11. **Assume an even number** — given `n : ℤ`, introduce the assumption in `IsEven n → IsOdd (n - 1)` with the new `assume` block.

@@ -58,13 +58,6 @@ Statement : ∀ n : ℤ, 2 * n = 2 * n := by
   rfl
 
 Level 7
-Title "Universal instantiation: for a universal quantifier in a hypothesis, `specialize` to a particular term"
-Introduction "The function f is unknown, but hf tells you that f x = x² for every integer x. Put hf and 3 into the two `specialize` inputs, then apply the resulting fact to prove f 3 = 3²."
-Statement (f : ℤ → ℤ) (hf : ∀ x : ℤ, f x = x ^ 2) : f 3 = 3 ^ 2 := by
-  specialize hf 3
-  apply hf
-
-Level 8
 Title "Unpack an existence hypothesis"
 Introduction "The hypothesis h says that some integer l satisfies 2 * l = n. Use `choose` on h to name that witness l and its equation hl. Supply l + 1 with `use`. In `calc`, show 2 * (l + 1) = 2 * l + 2, then n + 2 using hl. Apply the resulting fact."
 Statement (n : ℤ) (h : ∃ l : ℤ, 2 * l = n) : ∃ k : ℤ, 2 * k = n + 2 := by
@@ -75,6 +68,13 @@ Statement (n : ℤ) (h : ∃ l : ℤ, 2 * l = n) : ∃ k : ℤ, 2 * k = n + 2 :=
       2 * (l + 1) = 2 * l + 2 := by ring
       _ = n + 2 := by rw [hl]
   apply hcalc
+
+Level 8
+Title "Universal instantiation: for a universal quantifier in a hypothesis, `specialize` to a particular term"
+Introduction "The function f is unknown, but hf tells you that f x = x² for every integer x. Put hf and 3 into the two `specialize` inputs, then apply the resulting fact to prove f 3 = 3²."
+Statement (f : ℤ → ℤ) (hf : ∀ x : ℤ, f x = x ^ 2) : f 3 = 3 ^ 2 := by
+  specialize hf 3
+  apply hf
 
 Level 9
 Title "Build an oddness witness"

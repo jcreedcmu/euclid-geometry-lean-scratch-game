@@ -248,17 +248,17 @@ function curriculumPermissions(worldId: string, levelNumber: number): LevelPermi
       ['tactic_use'],
       ['tactic_unfold'],
       ['tactic_fix'],
-      ['tactic_specialize'],
       ['tactic_choose'],
+      ['tactic_specialize'],
     ];
     const blocks = unlocks.slice(0, levelNumber).flat();
     if (levelNumber >= 10) blocks.push('tactic_at');
     if (levelNumber >= 11) blocks.push('tactic_assume');
     return [
-      ...permissionsForBlocks(blocks, levelNumber >= 8, false),
+      ...permissionsForBlocks(blocks, levelNumber >= 7, false),
       ...(levelNumber >= 6 ? [{ t: 'allowAffordance' as const, affordance: 'fix' as const }] : []),
       ...(levelNumber >= 11 ? [{ t: 'allowAffordance' as const, affordance: 'assume' as const }] : []),
-      ...(levelNumber >= 7 ? [{ t: 'allowAffordance' as const, affordance: 'specialize' as const }] : []),
+      ...(levelNumber >= 8 ? [{ t: 'allowAffordance' as const, affordance: 'specialize' as const }] : []),
     ];
   }
   if (worldId === 'ParityPractice') {
