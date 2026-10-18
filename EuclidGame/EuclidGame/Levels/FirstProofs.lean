@@ -12,13 +12,13 @@ Title "First Proofs"
 Introduction "Twelve puzzles lead from a simple equality to a proof about every even integer. Learn to fix a variable, assume a fact, choose a witness, and calculate with it."
 
 Level 1
-Title "The same expression on both sides"
-Introduction "The object n is an integer. The assumption hn says n is even. Your goal is 2 * n + 1 = 2 * n + 1. Both sides are identical, so drag `rfl` into Proof. You do not need to use every assumption."
-Statement (n : ℤ) (hn : IsEven n) : 2 * n + 1 = 2 * n + 1 := by
+Title "Applying the reflexive property of equality"
+Introduction "The object n is an integer. The assumption hn says n is even. Your goal is 3 * n + 1 = 3 * n + 1. Both sides are identical, so drag `rfl` into Proof. You do not need to use every assumption."
+Statement (n : ℤ) (hn : IsEven n) : 3 * n + 1 = 3 * n + 1 := by
   rfl
 
 Level 2
-Title "Use a named fact"
+Title "When a hypothesis matches the goal, `apply` it"
 Introduction "You are given an integer n and a named fact h : 2 * 3 = n. This fact is exactly the goal. Put h in the `apply` block. A fact is evidence you can reuse."
 Statement (n : ℤ) (h : 2 * 3 = n) : 2 * 3 = n := by
   apply h
@@ -34,7 +34,7 @@ Statement (n : ℤ) (hn : n = 3) : 2 * n = 6 := by
   apply h
 
 Level 4
-Title "Supply a witness"
+Title "Existential generalization: For an existential quantifier in the goal, say which witness to `use`"
 Introduction "The symbol ∃ means ‘there exists’. To prove ∃ k : ℤ, 2 * k = 6, provide an integer witness. Drag a term from Values, change it to `3`, and plug it into `use`. Then use `calc` to establish 2 * 3 = 6 and apply the named fact."
 Statement : ∃ k : ℤ, 2 * k = 6 := by
   use 3
@@ -42,7 +42,7 @@ Statement : ∃ k : ℤ, 2 * k = 6 := by
   apply h
 
 Level 5
-Title "Six is even"
+Title "Unfold a definition"
 Introduction "We define `IsEven n` to mean ∃ k : ℤ, 2 * k = n. Prove `IsEven 6`. Use `unfold` to reveal the definition, supply witness `3`, then use `calc` and `apply` as before."
 Statement : IsEven 6 := by
   unfold IsEven
@@ -51,14 +51,14 @@ Statement : IsEven 6 := by
   apply h
 
 Level 6
-Title "Introduce an arbitrary integer"
+Title "Universal generalization: For a universal quantifier in the goal, `fix` (and name) an arbitrary  term"
 Introduction "The goal begins with ∀ n : ℤ, meaning you must prove the statement for every integer. Use `fix n` to name an arbitrary integer. The remaining goal is 2 * n = 2 * n, so finish with `rfl`."
 Statement : ∀ n : ℤ, 2 * n = 2 * n := by
   intro n
   rfl
 
 Level 7
-Title "Specialize a general fact"
+Title "Universal instantiation: for a universal quantifier in a hypothesis, `specialize` to a particular term"
 Introduction "The function f is unknown, but hf tells you that f x = x² for every integer x. Put hf and 3 into the two `specialize` inputs, then apply the resulting fact to prove f 3 = 3²."
 Statement (f : ℤ → ℤ) (hf : ∀ x : ℤ, f x = x ^ 2) : f 3 = 3 ^ 2 := by
   specialize hf 3

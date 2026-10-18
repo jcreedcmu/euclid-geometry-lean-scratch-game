@@ -4,13 +4,13 @@
 
 ### First Proofs (12 levels)
 
-1. **The same expression on both sides** — given the object `n : ℤ` and assumption `hn : IsEven n`, use `rfl` to prove `2 * n + 1 = 2 * n + 1`.
-2. **Use a named fact** — apply a hypothesis matching the goal.
+1. **Applying the reflexive property of equality** — given the object `n : ℤ` and assumption `hn : IsEven n`, use `rfl` to prove `3 * n + 1 = 3 * n + 1`.
+2. **When a hypothesis matches the goal, `apply` it** — apply a hypothesis matching the goal.
 3. **Calculate, then apply** — prove `2 * n = 6` from `n = 3` with `calc`.
-4. **Supply a witness** — prove `∃ k : ℤ, 2 * k = 6` with `use 3`.
-5. **Six is even** — unfold `IsEven`, then provide witness `3`.
-6. **Introduce an arbitrary integer** — use `fix n` to prove `∀ n : ℤ, 2 * n = 2 * n`.
-7. **Specialize a general fact** — use a rule about every integer at `3`.
+4. **Existential generalization: For an existential quantifier in the goal, say which witness to `use`** — prove `∃ k : ℤ, 2 * k = 6` with `use 3`.
+5. **Unfold a definition** — unfold `IsEven`, then provide witness `3`.
+6. **Universal generalization: For a universal quantifier in the goal, `fix` (and name) an arbitrary  term** — use `fix n` to prove `∀ n : ℤ, 2 * n = 2 * n`.
+7. **Universal instantiation: for a universal quantifier in a hypothesis, `specialize` to a particular term** — use a rule about every integer at `3`.
 8. **Unpack an existence hypothesis** — use `choose` and adapt a witness for `n + 2`.
 9. **Build an oddness witness** — from `2 * l = n`, prove `IsOdd (n - 3)` with witness `l - 2`.
 10. **Even minus one is odd** — from `hn : IsEven n`, unfold at `hn`, choose its witness, and prove `IsOdd (n - 1)`.

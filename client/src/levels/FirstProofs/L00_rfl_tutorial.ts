@@ -7,7 +7,7 @@ const tutorial: TutorialStep[] = [
   {
     target: '.goals-panel',
     title: 'Objects, assumptions, and a goal',
-    content: 'n : ℤ is an object: an integer you are given. hn : IsEven n is an assumption: a fact saying n is even. The goal is 2 * n + 1 = 2 * n + 1. Both sides match, so you can prove it without using hn.',
+    content: 'n : ℤ is an object: an integer you are given. hn : IsEven n is an assumption: a fact saying n is even. The goal is 3 * n + 1 = 3 * n + 1. Both sides match, so you can prove it without using hn.',
     placement: 'left',
   },
   {

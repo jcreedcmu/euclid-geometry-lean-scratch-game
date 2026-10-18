@@ -1,21 +1,21 @@
 [
   {
-    "name": "The same expression on both sides",
+    "name": "Applying the reflexive property of equality",
     "theoremName": "FirstProofs_1",
-    "theoremStatement": "(n : ℤ) (hn : IsEven n) : 2 * n + 1 = 2 * n + 1",
-    "theoremDisplay": "2n+1=2n+1.",
+    "theoremStatement": "(n : ℤ) (hn : IsEven n) : 3 * n + 1 = 3 * n + 1",
+    "theoremDisplay": "3 n + 1 = 3 n + 1.",
     "objects": "(n : ℤ)",
     "assumptions": "(hn : IsEven n)",
-    "goal": "2 * n + 1 = 2 * n + 1",
-    "introduction": "The object n is an integer. The assumption hn says n is even. Your goal is 2 * n + 1 = 2 * n + 1. Both sides are identical, so drag `rfl` into Proof. You do not need to use every assumption.",
+    "goal": "3 * n + 1 = 3 * n + 1",
+    "introduction": "The object n is an integer. The assumption hn says n is even. Your goal is 3 * n + 1 = 3 * n + 1. Both sides are identical, so drag `rfl` into Proof. You do not need to use every assumption.",
     "conclusion": "",
     "index": 1
   },
   {
-    "name": "Use a named fact",
+    "name": "When a hypothesis matches the goal, `apply` it",
     "theoremName": "FirstProofs_2",
     "theoremStatement": "(n : ℤ) (h : 2 * 3 = n) : 2 * 3 = n",
-    "theoremDisplay": "If 2×3=n, then 2×3=n.",
+    "theoremDisplay": "If 2 × 3 = n, then 2 × 3 = n.",
     "objects": "(n : ℤ)",
     "assumptions": "(h : 2 * 3 = n)",
     "goal": "2 * 3 = n",
@@ -27,7 +27,7 @@
     "name": "Calculate, then apply",
     "theoremName": "FirstProofs_3",
     "theoremStatement": "(n : ℤ) (hn : n = 3) : 2 * n = 6",
-    "theoremDisplay": "If n=3, then 2n=6.",
+    "theoremDisplay": "If n = 3, then 2 n = 6.",
     "objects": "(n : ℤ)",
     "assumptions": "(hn : n = 3)",
     "goal": "2 * n = 6",
@@ -36,7 +36,7 @@
     "index": 3
   },
   {
-    "name": "Supply a witness",
+    "name": "Existential generalization: For an existential quantifier in the goal, say which witness to `use`",
     "theoremName": "FirstProofs_4",
     "theoremStatement": ": ∃ k : ℤ, 2 * k = 6",
     "theoremDisplay": "Six is twice an integer.",
@@ -46,7 +46,7 @@
     "index": 4
   },
   {
-    "name": "Six is even",
+    "name": "Unfold a definition",
     "theoremName": "FirstProofs_5",
     "theoremStatement": ": IsEven 6",
     "theoremDisplay": "Six is even.",
@@ -56,7 +56,7 @@
     "index": 5
   },
   {
-    "name": "Introduce an arbitrary integer",
+    "name": "Universal generalization: For a universal quantifier in the goal, `fix` (and name) an arbitrary  term",
     "theoremName": "FirstProofs_6",
     "theoremStatement": ": ∀ n : ℤ, 2 * n = 2 * n",
     "theoremDisplay": "Every integer doubled equals itself doubled.",
@@ -66,10 +66,10 @@
     "index": 6
   },
   {
-    "name": "Specialize a general fact",
+    "name": "Universal instantiation: for a universal quantifier in a hypothesis, `specialize` to a particular term",
     "theoremName": "FirstProofs_7",
     "theoremStatement": "(f : ℤ → ℤ) (hf : ∀ x : ℤ, f x = x ^ 2) : f 3 = 3 ^ 2",
-    "theoremDisplay": "If f squares every integer, then f(3)=3².",
+    "theoremDisplay": "If f squares every integer, then f squares 3.",
     "objects": "(f : ℤ → ℤ)",
     "assumptions": "(hf : ∀ x : ℤ, f x = x ^ 2)",
     "goal": "f 3 = 3 ^ 2",
