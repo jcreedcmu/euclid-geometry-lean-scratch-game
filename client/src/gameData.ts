@@ -422,7 +422,7 @@ const sidednessFallback: LevelDefinition[] = [
 const redesignedWorlds: World[] = [
   {
     id: 'FirstProofs',
-    name: 'Your First Proofs',
+    name: 'First Proofs',
     description: 'Twelve puzzles, from a simple equality to a proof about every even integer.',
     levels: levelsFor('FirstProofs'),
     dependsOn: [],

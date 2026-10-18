@@ -1,7 +1,7 @@
 describe('Integer worlds', () => {
   it('places First Proofs and Parity World before geometry in the world overview', () => {
     cy.visit('/#');
-    cy.contains('Your First Proofs');
+    cy.contains('First Proofs');
     cy.contains('Parity World');
     cy.contains('The Center Is Inside');
   });

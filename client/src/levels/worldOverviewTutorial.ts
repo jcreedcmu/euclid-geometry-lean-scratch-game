@@ -24,7 +24,7 @@ const tutorial: TutorialStep[] = [
   },
   {
     target: '.world-3d-first-world-anchor',
-    content: 'Click Your First Proofs for twelve puzzles, from a simple equality to proving that every even integer minus one is odd. Parity World follows.',
+    content: 'Click First Proofs for twelve puzzles, from a simple equality to proving that every even integer minus one is odd. Parity World follows.',
     placement: 'bottom',
   },
 ];

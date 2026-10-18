@@ -2,7 +2,7 @@
 
 ## Implemented worlds
 
-### Your First Proofs (12 levels)
+### First Proofs (12 levels)
 
 1. **The same expression on both sides** — given the object `n : ℤ` and assumption `hn : IsEven n`, use `rfl` to prove `2 * n + 1 = 2 * n + 1`.
 2. **Use a named fact** — apply a hypothesis matching the goal.

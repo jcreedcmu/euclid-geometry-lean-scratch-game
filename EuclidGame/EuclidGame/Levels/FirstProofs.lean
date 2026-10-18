@@ -7,7 +7,7 @@ open EuclidArithmetic
 set_option linter.unusedVariables false
 
 World "FirstProofs"
-Title "Your First Proofs"
+Title "First Proofs"
 
 Introduction "Twelve puzzles lead from a simple equality to a proof about every even integer. Learn to fix a variable, assume a fact, choose a witness, and calculate with it."
 
