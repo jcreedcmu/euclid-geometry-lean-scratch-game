@@ -11,7 +11,7 @@ import './infoview/infoview.css';
 import type { InteractiveGoals } from '@leanprover/infoview-api';
 import { leanSession } from './LeanSession';
 import { LevelEvaluator, type EvaluationResult } from './LevelEvaluator';
-import { resolveProofStatuses, isGoalStateDiagnostic, locateDiagnostic, pillForPosition } from './proofStatusResolve';
+import { resolveProofStatuses, isGoalStateDiagnostic, locateDiagnostic, pillForPosition, failedTacticBlocks } from './proofStatusResolve';
 import type { Pill } from './proofStatusResolve';
 import type { ContributionDiagnostic, GoalInfo, GeometryState } from './LevelEvaluator';
 import { resolveMarkerLocation, type MarkerLocation } from './markerResolve';
@@ -158,7 +158,7 @@ function App() {
     const seq = ++evalSeqRef.current;
     setEvaluating(true);
     blocklyRef.current?.clearProofStatuses();
-    blocklyRef.current?.setCalcFailures([]);
+    blocklyRef.current?.setTacticFailures([]);
 
     let result: EvaluationResult | null = null;
     let finishedScene: GeometryState | undefined;
@@ -190,13 +190,12 @@ function App() {
     setEvaluating(false);
     setEvaluation(result);
     setCompletedGeometry(finishedScene);
-    if (result) {
-      const calcRanges = sourceInfo.filter(s => blocklyRef.current?.getBlockType(s.id) === 'tactic_calc');
-      const failedBlocks = calcRanges
-        .filter(s => result.failedCalcLines.some(line =>
-          s.startLineCol[0] <= line && line <= s.endLineCol[0]))
-        .map(s => s.id);
-      blocklyRef.current?.setCalcFailures(failedBlocks);
+    const workspaceForFailures = blocklyRef.current?.saveWorkspace();
+    if (result && workspaceForFailures && blocklyRef.current) {
+      const { blockRanges } = workspaceToLean(workspaceForFailures);
+      blocklyRef.current.setTacticFailures(failedTacticBlocks(
+        blockRanges, result.diagnostics, blockId => !!blocklyRef.current?.isTacticBlock(blockId),
+      ));
     }
 
     // The pill the user had selected, by stable (blockId, target) identity, so

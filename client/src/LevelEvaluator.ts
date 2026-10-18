@@ -191,8 +191,6 @@ export interface EvaluationResult {
   /** Names introduced by calc blocks whose justifications failed. Lean may
    * leave these declarations in later goal contexts despite the error. */
   failedCalcNames: string[];
-  /** Contribution lines where a calc justification failed. */
-  failedCalcLines: number[];
   /** Server-extracted info about each leaf goal (hypothesis kinds and
    * target syntax), keyed by mvarId. */
   goalInfoMap: GoalInfoMap;
@@ -368,7 +366,6 @@ export class LevelEvaluator {
     const diagnostics: ContributionDiagnostic[] = [];
     const leafGoals: LeafGoal[] = [];
     const failedCalcNames = new Set<string>();
-    const failedCalcLines: number[] = [];
     for (const diag of interactiveDiagnostics) {
       // Skip anything entirely inside the preamble.
       if (diag.range.end.line < this.preludeLineCount) continue;
@@ -390,7 +387,6 @@ export class LevelEvaluator {
       const isRflFailure = rflFailureStart >= 0 && rflFailureEnd >= 0;
       if (isCalcFailure) {
         const line = diag.range.start.line - this.preludeLineCount;
-        failedCalcLines.push(line);
         const declaration = calcDeclarations.find(d => d.start <= line && line <= d.end);
         if (declaration) failedCalcNames.add(declaration.name);
       }
@@ -447,7 +443,7 @@ export class LevelEvaluator {
       });
     }
 
-    return { diagnostics, leafGoals, failedCalcNames: [...failedCalcNames], failedCalcLines,
+    return { diagnostics, leafGoals, failedCalcNames: [...failedCalcNames],
       goalInfoMap, geometryStateMap, complete };
   }
 

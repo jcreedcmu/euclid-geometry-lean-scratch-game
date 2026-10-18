@@ -42,14 +42,16 @@ export type BlocklyHandle = {
   saveWorkspace: () => BlocklyState | null;
   /** The block type for a given id (e.g. `tactic_conv`), or undefined. */
   getBlockType: (blockId: string) => string | undefined;
+  /** Whether this block is a statement tactic that can receive an error badge. */
+  isTacticBlock: (blockId: string) => boolean;
   /** Enumerate the live proof-status pills (block id + governed target).
    * Read from the live workspace because pill fields aren't serialized. */
   getProofStatusPills: () => Pill[];
   /** Apply per-pill statuses, addressing each pill by (blockId, target). */
   updateProofStatuses: (statuses: PillStatus[]) => void;
   clearProofStatuses: () => void;
-  /** Show a red X on calc blocks with a failed justification. */
-  setCalcFailures: (blockIds: string[]) => void;
+  /** Show a red X on tactic blocks with an attributed Lean error. */
+  setTacticFailures: (blockIds: string[]) => void;
   /** Briefly flash the source a diagnostic was attributed to — either a
    * specific status pill or (fallback) a whole block. */
   flashDiagnosticSource: (source: DiagnosticSource) => void;
@@ -251,6 +253,7 @@ export const Blockly = forwardRef<BlocklyHandle, BlocklyProps>((props, ref) => {
       return null;
     },
     getBlockType: (blockId: string) => wsRef.current?.getBlockById(blockId)?.type,
+    isTacticBlock: (blockId: string) => !!wsRef.current?.getBlockById(blockId)?.previousConnection,
     getProofStatusPills: () => {
       const pills: Pill[] = [];
       if (!wsRef.current) return pills;
@@ -291,20 +294,20 @@ export const Blockly = forwardRef<BlocklyHandle, BlocklyProps>((props, ref) => {
         }
       }
     },
-    setCalcFailures: (blockIds: string[]) => {
+    setTacticFailures: (blockIds: string[]) => {
       if (!wsRef.current) return;
       const failed = new Set(blockIds);
       for (const block of wsRef.current.getAllBlocks(false)) {
-        if (block.type !== 'tactic_calc') continue;
+        if (!block.previousConnection) continue;
         const svg = (block as BlockSvg).getSvgRoot();
         if (!svg) continue;
-        svg.querySelector('.calc-failure-badge')?.remove();
+        svg.querySelector('.tactic-failure-badge')?.remove();
         if (!failed.has(block.id)) continue;
         // BlockSvg.width/height describe this block alone; getHeightWidth()
         // includes the whole chain stacked beneath it.
         const { width, height } = block as BlockSvg;
         const badge = blockly.utils.dom.createSvgElement(blockly.utils.Svg.G, {
-          class: 'calc-failure-badge',
+          class: 'tactic-failure-badge',
           transform: `translate(${Math.max(4, width - 32)}, ${Math.max(4, height - 24)})`,
           'pointer-events': 'none',
         }, svg);

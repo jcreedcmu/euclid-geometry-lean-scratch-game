@@ -207,6 +207,23 @@ function narrowestContaining(ranges: SourceInfo[], p: Point): SourceInfo | undef
   return best;
 }
 
+/** Attribute actual Lean errors to the innermost tactic block that emitted
+ * the failing source. An unfinished goal alone is not a tactic failure. */
+export function failedTacticBlocks(
+  blockRanges: SourceInfo[],
+  diagnostics: DiagnosticLike[],
+  isTacticBlock: (blockId: string) => boolean,
+): string[] {
+  const tacticRanges = blockRanges.filter(r => isTacticBlock(r.id));
+  const failed = new Set<string>();
+  for (const diagnostic of diagnostics) {
+    if ((diagnostic.severity ?? 1) !== 1 || isGoalStateDiagnostic(diagnostic)) continue;
+    const block = narrowestContaining(tacticRanges, diagnostic.range.start);
+    if (block) failed.add(block.id);
+  }
+  return [...failed];
+}
+
 /**
  * Locate the source of a diagnostic for the click-to-highlight affordance:
  *
