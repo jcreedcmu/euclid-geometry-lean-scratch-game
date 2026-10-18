@@ -750,9 +750,15 @@ function App() {
   const selectedGeometry = selection?.kind === 'leaf'
     ? evaluation?.geometryStateMap.get(evaluation.leafGoals[selection.index]?.goal.mvarId)
     : selection?.kind === 'pill' ? pillGeometry : evaluation?.complete ? completedGeometry : undefined;
-  const diagnostics = (evaluation?.diagnostics ?? []).filter(
+  const availableDiagnostics = (evaluation?.diagnostics ?? []).filter(
     d => showUnsolvedGoalErrors || !isGoalStateDiagnostic(d),
   );
+  // Show one actionable error at a time. Keep all diagnostics in `evaluation`
+  // for proof status, red X badges, and the optional goal-error debugger.
+  const firstError = availableDiagnostics.find(
+    d => (d.severity ?? 1) === 1 && !isGoalStateDiagnostic(d),
+  ) ?? availableDiagnostics.find(d => (d.severity ?? 1) === 1);
+  const diagnostics = firstError ? [firstError] : availableDiagnostics;
 
   return <div className="app-root">
     <Tutorial

@@ -410,6 +410,7 @@ export class LevelEvaluator {
       const applyFailureStart = message.indexOf(APPLY_FAILURE_START);
       const applyFailureEnd = message.indexOf(APPLY_FAILURE_END, applyFailureStart);
       const isApplyFailure = applyFailureStart >= 0 && applyFailureEnd >= 0;
+      const unknownIdentifier = message.match(/Unknown identifier\s+[`'‘]([^`'’]+)[`'’]/i)?.[1];
       if (isCalcFailure) {
         const line = diag.range.start.line - this.preludeLineCount;
         const declaration = calcDeclarations.find(d => d.start <= line && line <= d.end);
@@ -426,6 +427,8 @@ export class LevelEvaluator {
           ? APPLY_MISSING_FACT_MESSAGE
           : isApplyFailure
           ? message.slice(applyFailureStart + APPLY_FAILURE_START.length, applyFailureEnd)
+          : unknownIdentifier
+          ? `I don't know what \`${unknownIdentifier}\` means here.`
           : studentFacingGeometryText(message),
       });
 
