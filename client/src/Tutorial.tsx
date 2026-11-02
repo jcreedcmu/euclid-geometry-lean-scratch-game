@@ -28,7 +28,7 @@ export interface TutorialProps {
   onDone: () => void;
 }
 
-function TutorialContent({ markdown }: { markdown: string }) {
+function TutorialContent({ markdown, youtubeVideoId }: { markdown: string; youtubeVideoId?: string }) {
   return (
     <div className="tutorial-markdown">
       <ReactMarkdown
@@ -37,6 +37,16 @@ function TutorialContent({ markdown }: { markdown: string }) {
       >
         {markdown}
       </ReactMarkdown>
+      {youtubeVideoId && (
+        <iframe
+          className="tutorial-video"
+          src={`https://www.youtube-nocookie.com/embed/${youtubeVideoId}`}
+          title="How to play this game"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+      )}
     </div>
   );
 }
@@ -134,6 +144,7 @@ export function Tutorial({
           actions: _actions,
           conditions: _conditions,
           advanceDelayMs: _advanceDelayMs,
+          youtubeVideoId,
           content,
           ...joyrideStep
         } = step;
@@ -141,7 +152,8 @@ export function Tutorial({
           closeButtonAction: 'skip' as const,
           skipBeacon: true,
           overlayClickAction: false as const,
-          content: <TutorialContent markdown={content} />,
+          content: <TutorialContent markdown={content} youtubeVideoId={youtubeVideoId} />,
+          ...(youtubeVideoId ? { styles: { options: { width: 'min(640px, calc(100vw - 32px))' } } } : {}),
           ...(step.conditions?.length ? { buttons: ['back', 'close'] as const, hideOverlay: true } : {}),
           ...joyrideStep,
         };

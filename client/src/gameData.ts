@@ -18,6 +18,7 @@ export type TutorialStep = {
   spotlightTarget?: string;
   title?: string;
   content: string;
+  youtubeVideoId?: string;
   placement?: 'top' | 'right' | 'bottom' | 'left' | 'auto' | 'center';
   offset?: number;
   targetWaitTimeout?: number;
