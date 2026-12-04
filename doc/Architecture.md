@@ -153,7 +153,7 @@ The preamble is split into two pieces:
 
 The first time you set up the project (or whenever you change
 `Preamble.lean`) you must run `lake build MathlibDemo.Preamble`
-inside `Projects/MathlibDemo/`. Subsequent edits to the player's
+at the repository root. Subsequent edits to the player's
 contribution are fast because they only re-elaborate the small
 in-memory file.
 

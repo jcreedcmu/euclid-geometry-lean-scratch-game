@@ -109,8 +109,9 @@ const wss = new WebSocketServer({ server })
 // The path to the projects folder relative to the server
 let projectsBasePath = path.join(__dirname, '..', 'Projects')
 
-function startServerProcess(project) {
-  let projectPath = path.join(projectsBasePath, project)
+// The repository root is the one Lake workspace, whichever project the client names.
+function startServerProcess() {
+  let projectPath = path.join(__dirname, '..')
 
   let serverProcess
   // Bubblewrap is Linux-only. Local production builds on macOS/Windows still
@@ -182,10 +183,9 @@ wss.addListener("connection", function(ws, req) {
   const urlRegEx = /^\/websocket\/([\w.-]+)$/
   const reRes = urlRegEx.exec(req.url)
   if (!reRes) { console.error(`Connection refused because of invalid URL: ${req.url}`); return; }
-  const project = reRes[1]
 
   const ip = anonymize(req.headers['x-forwarded-for'] || req.socket.remoteAddress)
-  const ps = startServerProcess(project)
+  const ps = startServerProcess()
 
   const socket = {
       onMessage: (cb) => { ws.on("message", cb) },

@@ -5,7 +5,7 @@ This is an experimental, pedagogically-oriented web app that uses
 for constructing tactic proofs in [Lean 4](https://lean-lang.org/). Users
 assemble blocks representing tactics; the app translates the workspace into
 Lean tactic source, sends it via LSP to a `lake serve` subprocess running
-against `Projects/MathlibDemo/`, and renders back the goal state and
+at the repository root, and renders back the goal state and
 diagnostics. It is derived from
 [Lean4Web](https://github.com/leanprover-community/lean4web) and currently
 hosts level content adapted from Alex Kontorovich's Real Analysis course.
@@ -43,7 +43,8 @@ method used to classify hypotheses as objects vs. assumptions.
     starting workspace and goal.
 - `server/index.mjs` — Express + WebSocket relay; spawns `lake serve` per
   client and rewrites virtual `file:///blockly/...` URIs to real paths.
-- `Projects/MathlibDemo/` — The Lake project the server runs. Contains
+- `lakefile.toml` — The one Lake workspace, which the server runs `lake serve` in.
+- `Projects/MathlibDemo/` — Sources of its `MathlibDemo` library. Contains
   `MathlibDemo/Preamble.lean` (the on-disk part of the preamble — defines
   the `getHypKinds` `@[server_rpc_method]` and imports Mathlib).
 - `doc/` — `Architecture.md`, `Development.md`, `Installation.md`, `Usage.md`.

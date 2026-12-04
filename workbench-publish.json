@@ -1,1 +1,1 @@
-{ "app": { "dir": "client/dist", "lakeRoot": "Projects/MathlibDemo" } }
+{ "app": { "dir": "client/dist" } }

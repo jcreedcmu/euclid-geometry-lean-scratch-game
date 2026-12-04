@@ -151,7 +151,7 @@ export function formatDisplay(level: LevelDefinition): string | undefined {
 // into a synchronous map of path → module.
 
 const jsonLevelModules = import.meta.glob<LevelDefinition & { index?: number }>(
-  '../../EuclidGame/.lake/gamedata/level__*__*.json',
+  '../../.lake/gamedata/level__*__*.json',
   { eager: true },
 );
 

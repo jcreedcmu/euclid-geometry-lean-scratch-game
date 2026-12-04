@@ -23,16 +23,8 @@ build Mathlib from source.
 ```sh
 nvm use
 npm install
-cd Projects/MathlibDemo
-lake update
-lake exe cache get
-lake build MathlibDemo.Preamble
-cd ../..
-cd EuclidGame
-lake update
 lake exe cache get
 lake build
-cd ..
 npm start
 ```
 
@@ -53,8 +45,7 @@ is retained for Linux production hosts.
 npm run typecheck
 npm run test:unit
 npm run build
-cd EuclidGame && lake build
-cd ../Projects/MathlibDemo && lake build MathlibDemo.Preamble
+lake build
 ```
 
 In the browser, press `Ctrl-Shift-D` to expose the developer controls. Open

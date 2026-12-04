@@ -1,0 +1,33 @@
+name = "EuclidBlocks"
+defaultTargets = ["MathlibDemo", "EuclidGame"]
+
+# Package-wide options also apply to the client's in-memory `Blockly.lean`.
+[leanOptions]
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.28.0"
+
+[[require]]
+name = "LeanBlocksGame"
+path = "LeanBlocksGame"
+
+[[require]]
+name = "EuclidGeometry"
+path = "EuclidGeometry"
+
+# What the client's Lean code imports, notably `MathlibDemo.Preamble`.
+[[lean_lib]]
+name = "MathlibDemo"
+srcDir = "Projects/MathlibDemo"
+
+# The game's levels. Building it writes `.lake/gamedata`, which the client bundles.
+[[lean_lib]]
+name = "EuclidGame"
+srcDir = "EuclidGame"
+leanOptions = [
+  { name = "linter.all", value = false },
+  { name = "tactic.hygienic", value = false },
+]

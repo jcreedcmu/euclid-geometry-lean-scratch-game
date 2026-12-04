@@ -85,7 +85,7 @@ describe('integer world saved solutions', () => {
     }
   });
 
-  // Run after `cd Projects/MathlibDemo && lake build MathlibDemo.Preamble`:
+  // Run after `lake build MathlibDemo.Preamble`:
   // CHECK_LEAN_SOLUTIONS=1 npm run test:unit -- --runInBand firstProofs
   const leanTest = process.env.CHECK_LEAN_SOLUTIONS === '1' ? test : test.skip;
   leanTest('all generated solutions are checked by the live-session Lean environment', () => {
@@ -94,7 +94,7 @@ describe('integer world saved solutions', () => {
       ...levels.map(({ worldId, index }) => workspaceToLean(solution(worldId, index)).leanCode),
     ].join('\n');
     const result = spawnSync('lake', ['env', 'lean', '--stdin'], {
-      cwd: path.resolve('Projects/MathlibDemo'), input: source, encoding: 'utf8', timeout: 120000,
+      input: source, encoding: 'utf8', timeout: 120000,
     });
     if (result.error) throw result.error;
     if (result.status !== 0) throw new Error(result.stdout + result.stderr);
