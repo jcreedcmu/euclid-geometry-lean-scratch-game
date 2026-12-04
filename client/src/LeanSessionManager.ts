@@ -93,8 +93,12 @@ export class LeanSessionManager {
   private uriStates = new Map<string, UriState>();
   private disposables: Array<{ dispose(): void }> = [];
 
-  constructor(connection: MessageConnection) {
+  /** URI of the directory `lake serve` runs in; documents' URIs go under it. */
+  readonly rootUri: string;
+
+  constructor(connection: MessageConnection, rootUri: string) {
     this.connection = connection;
+    this.rootUri = rootUri;
 
     // fileProgress notifications. Used both by `waitForProcessing` (to
     // know when the server has finished elaborating a given version)

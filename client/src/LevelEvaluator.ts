@@ -36,7 +36,6 @@ import {
 import { log, logError } from './log';
 
 const TAG = 'LevelEvaluator';
-const DEFAULT_URI = 'file:///blockly/Blockly.lean';
 const CALC_FAILURE_PREFIX = "I couldn't prove that ";
 const CALC_FAILURE_SUFFIX = ' from the information you gave me.';
 const RFL_FAILURE_PREFIX = "The two terms on the two sides of ";
@@ -324,7 +323,7 @@ export class LevelEvaluator {
 
   constructor(session: LeanSessionManager, opts: LevelEvaluatorOptions = {}) {
     this.session = session;
-    this.uri = opts.uri ?? DEFAULT_URI;
+    this.uri = opts.uri ?? `${session.rootUri}/blockly/Blockly.lean`;
     this.prelude = opts.prelude ?? DEFAULT_PRELUDE;
     // The prelude ends in `\n`, so split('\n').length - 1 is the number
     // of lines it occupies and also the 0-indexed line where the

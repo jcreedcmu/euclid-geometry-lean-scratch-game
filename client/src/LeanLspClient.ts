@@ -17,7 +17,7 @@ export type MessageConnection = Parameters<ListenOptions['onConnection']>[0];
  * Open a WebSocket to `wsUrl`, perform LSP `initialize` + `initialized`,
  * and return the live `MessageConnection`.
  */
-export function connect(wsUrl: string): Promise<MessageConnection> {
+export function connect(wsUrl: string, rootUri: string): Promise<MessageConnection> {
   return new Promise((resolve, reject) => {
     const webSocket = new WebSocket(wsUrl);
 
@@ -42,7 +42,7 @@ export function connect(wsUrl: string): Promise<MessageConnection> {
           const initResult = await connection.sendRequest('initialize', {
             processId: null,
             capabilities: {},
-            rootUri: 'file:///',
+            rootUri,
             initializationOptions: {
               editDelay: 200,
               hasWidgets: true,

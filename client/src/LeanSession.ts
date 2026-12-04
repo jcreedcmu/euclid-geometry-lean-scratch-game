@@ -16,6 +16,26 @@ import { log, logError } from './log';
 
 const TAG = 'LeanSession';
 
+/**
+ * Where to reach `lake serve`, and the URI of its project directory.
+ *
+ * Under the Lean Workbench, the page's origin serves `/_lsp` and `/_workbench.json`,
+ * and document URIs must be real paths under `rootUri`.
+ * Under `server/index.mjs`, the relay maps `file:///...` URIs into the project itself.
+ */
+async function locateServer(): Promise<{ wsPath: string; rootUri: string }> {
+  try {
+    const response = await fetch('/_workbench.json');
+    if (response.ok) {
+      const { rootUri } = await response.json();
+      if (typeof rootUri === 'string') return { wsPath: '/_lsp', rootUri };
+    }
+  } catch {
+    // Not under the workbench; the Vite dev server answers with index.html.
+  }
+  return { wsPath: '/websocket/MathlibDemo', rootUri: 'file://' };
+}
+
 class LeanSessionHolder {
   private manager: LeanSessionManager | null = null;
   private connecting = false;
@@ -27,12 +47,13 @@ class LeanSessionHolder {
     this.connecting = true;
 
     const wsProto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsUrl = `${wsProto}//${window.location.host}/websocket/MathlibDemo`;
 
     log(TAG, 'Connecting to Lean server...');
 
-    lspConnect(wsUrl).then((conn) => {
-      const manager = new LeanSessionManager(conn);
+    locateServer().then(async ({ wsPath, rootUri }) => {
+      const conn = await lspConnect(`${wsProto}//${window.location.host}${wsPath}`, rootUri);
+      return new LeanSessionManager(conn, rootUri);
+    }).then((manager) => {
       this.manager = manager;
       this.connecting = false;
       log(TAG, 'Session ready');
