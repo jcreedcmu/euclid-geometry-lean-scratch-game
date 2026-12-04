@@ -1,5 +1,6 @@
 name = "EuclidGame"
 defaultTargets = ["EuclidGame"]
+packagesDir = "../.lake/packages"
 
 leanOptions = [
   { name = "linter.all", value = false },

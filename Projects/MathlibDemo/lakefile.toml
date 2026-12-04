@@ -1,5 +1,6 @@
 name = "MathlibDemo"
 defaultTargets = ["MathlibDemo"]
+packagesDir = "../../.lake/packages"
 
 [leanOptions]
 pp.unicode.fun = true
