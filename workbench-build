@@ -1,0 +1,8 @@
+#!/bin/bash
+# Builds what the Lean Workbench serves as this project's app.
+# See workbench-publish.json.
+set -e
+lake build
+# The workbench image has Node 24; package.json asks for 25.
+npm install --engine-strict=false
+npm run build:client
