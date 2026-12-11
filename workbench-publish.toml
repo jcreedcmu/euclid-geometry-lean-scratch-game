@@ -1,0 +1,3 @@
+[app]
+dir = "client/dist"
+build = "./workbench-build"

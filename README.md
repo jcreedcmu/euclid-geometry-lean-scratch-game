@@ -52,6 +52,23 @@ In the browser, press `Ctrl-Shift-D` to expose the developer controls. Open
 Euclid I.1 level 2 and choose **See Solution**; Lean should report **Proof
 complete!**.
 
+## Running on the Lean Workbench
+
+The repository can be a Lean Workbench project whose app view is the game.
+`workbench-publish.toml` declares the app, served from `client/dist`,
+and `workbench-build` builds it.
+
+1. Create a project from the workbench's Mathlib `v4.28.0` template.
+2. In the project's terminal, replace its files with this repository:
+   ```sh
+   git init && git remote add origin <repository URL> && git fetch origin && git checkout --force -B main origin/main
+   ```
+3. On the project's publish page (⚙ → **Publish**), press the app's **Build**.
+4. Open the app from the **App** link in the project list.
+
+The client detects the workbench by fetching `/_workbench.json`;
+elsewhere it connects to the relay in `server/` as before.
+
 ## Where the pieces live
 
 - `EuclidGame/`: game metadata, worlds, levels, and authored block solutions.
